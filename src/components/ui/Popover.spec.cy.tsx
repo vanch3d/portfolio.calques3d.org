@@ -80,8 +80,8 @@ describe('Popover', () => {
     cy.mountAccessible(<Fixture />)
     cy.findByTestId('trigger').click()
     cy.findByTestId('panel').should('be.visible')
-    // The popup is portalled to <body>, outside the scaffold's <main> by construction;
-    // axe `region` flags it. Every other rule still runs.
+    // The portalled popup sits outside <main>, so axe `region` flags it; every other rule runs.
+    // Ticket: .docs/issues/site-nav/01-axe-region-exclusion-for-portalled-popups.md
     cy.checkA11y(undefined, { rules: { region: { enabled: false } } })
   })
 })

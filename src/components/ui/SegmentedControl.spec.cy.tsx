@@ -145,6 +145,15 @@ describe('SegmentedControl', () => {
     })
   })
 
+  it('lifts the keyboard-focused segment above its neighbours so the ring is not overlapped', () => {
+    cy.mountAccessible(
+      <SegmentedControl label="Motion" options={MOTION_OPTIONS} defaultValue="full" />
+    )
+    cy.findByRole('radio', { name: 'Full' }).focus().type('{rightarrow}')
+    cy.findByRole('radio', { name: 'Reduced' }).should('have.css', 'position', 'relative')
+    cy.findByRole('radio', { name: 'Full' }).should('have.css', 'position', 'static')
+  })
+
   it('ignores a disabled option', () => {
     cy.mountAccessible(
       <SegmentedControl label="Motion" options={MOTION_OPTIONS} defaultValue="full" disabled />
