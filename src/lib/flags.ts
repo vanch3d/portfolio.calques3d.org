@@ -21,6 +21,11 @@ export const FLAGS = {
     description:
       'Sticky chapter rail on case-study chapter pages (off: plain "Chapter n of N" label).',
   },
+  siteNav: {
+    default: false,
+    description:
+      'App-wide site navigation built on shared atoms (off: the legacy home-only fixed bar). ADR 030.',
+  },
 } as const satisfies Record<string, FlagDefinition>
 
 export type FlagKey = keyof typeof FLAGS
@@ -29,6 +34,8 @@ function readEnv(key: FlagKey): string | undefined {
   switch (key) {
     case 'chapterRail':
       return process.env.NEXT_PUBLIC_FLAG_CHAPTER_RAIL
+    case 'siteNav':
+      return process.env.NEXT_PUBLIC_FLAG_SITE_NAV
   }
 }
 
