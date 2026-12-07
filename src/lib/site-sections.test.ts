@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { isCurrentSection, SITE_SECTIONS } from './site-sections'
+import { isCurrentSection, navPlacementFor, SITE_SECTIONS } from './site-sections'
+
+describe('navPlacementFor', () => {
+  it('pins the bar on the home route', () => {
+    expect(navPlacementFor('/')).toBe('fixed')
+  })
+
+  it('puts the bar in flow on section, nested and unknown routes', () => {
+    expect(navPlacementFor('/research')).toBe('inline')
+    expect(navPlacementFor('/case-studies/hivemq/data-hub')).toBe('inline')
+    expect(navPlacementFor('/this-page-does-not-exist')).toBe('inline')
+  })
+
+  it('puts the bar in flow when the pathname is unknown', () => {
+    expect(navPlacementFor(null)).toBe('inline')
+  })
+})
 
 describe('SITE_SECTIONS', () => {
   it('lists the five primary sections in nav order', () => {

@@ -13,6 +13,13 @@ export const SITE_SECTIONS: readonly SiteSection[] = [
   { key: 'lab', href: '/lab' },
 ]
 
+export type NavPlacement = 'fixed' | 'inline'
+
+/** The home route gets the fixed, hero-revealed bar; every other route (404 included) the in-flow bar. */
+export function navPlacementFor(pathname: string | null): NavPlacement {
+  return pathname === '/' ? 'fixed' : 'inline'
+}
+
 /** True when `pathname` is the section root or any route beneath it. */
 export function isCurrentSection(pathname: string | null, href: string): boolean {
   if (!pathname) return false
