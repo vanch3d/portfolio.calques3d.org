@@ -318,6 +318,7 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
 - [ ] PR A1 — atoms (`feat/site-nav-atoms`)
   - [x] prettier pass on three unrelated files
   - [x] cn() keeps type-scale sizes next to colour classes
+  - [x] NavLink current state, NavItem
 - [ ] PR A2 — SiteNav refactor on the atoms, behind the flag
 - [ ] PR B — root-layout mount, context row in PageShell, phone Menu
 - [ ] PR C — reading preference store, inline script, Reading control

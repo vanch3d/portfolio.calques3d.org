@@ -42,6 +42,13 @@
     text-decoration-color: var(--color-ink);
     text-decoration-thickness: var(--line-medium);
   }
+
+  /* Current page: ink at heavy weight, no colour change to red. */
+  &[aria-current='page'] {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-ink);
+    text-decoration-thickness: var(--line-heavy);
+  }
 }
 
 /* Filter input — the bordered container for a search/filter text input.

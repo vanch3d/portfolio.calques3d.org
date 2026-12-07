@@ -121,6 +121,9 @@
   /* Tier 2 — Checkbox / Radio control tokens (atom/interaction-system Track I, PR 3) */
   --control-size: 1.25rem; /* 20px: checkbox/radio box */
   --control-dot-size: 0.5rem; /* 8px: radio selected-state dot */
+
+  /* Tier 2 — site nav atoms (tap targets) */
+  --tap: 2.75rem; /* 44px: minimum touch target */
 }
 
 /* Tier 3 — Tailwind bridge
@@ -237,4 +240,7 @@
   /* Checkbox / Radio control size → h-control, w-control, h-control-dot, w-control-dot */
   --spacing-control: var(--control-size);
   --spacing-control-dot: var(--control-dot-size);
+
+  /* Tap target → min-h-tap, min-w-tap */
+  --spacing-tap: var(--tap);
 }

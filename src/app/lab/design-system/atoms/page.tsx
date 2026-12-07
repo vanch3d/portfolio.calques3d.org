@@ -8,6 +8,7 @@ import { Field } from '@/components/ui/Field'
 import { Fieldset } from '@/components/ui/Fieldset'
 import { NamedRuleCard } from '../_components/NamedRuleCard'
 import { FilterInputDemo } from './_components/FilterInputDemo'
+import { NavigationAtomsSpecimens } from './_components/NavigationAtomsSpecimens'
 
 export const metadata = {
   title: 'Atoms · Design System',
@@ -436,6 +437,10 @@ export default async function AtomsPage() {
           </RadioGroup>
         </Fieldset>
       </section>
+
+      <hr className="my-2xl border-t-ghost border-none border-ink-ghost" aria-hidden="true" />
+
+      <NavigationAtomsSpecimens />
     </div>
   )
 }

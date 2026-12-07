@@ -482,6 +482,14 @@
   "SkipNav": {
     "label": "Skip to content"
   },
+  "LabNavAtoms": {
+    "nav_item_heading": "NavItem",
+    "nav_item_intro": "The site-row item: NavLink at the 44px tap size, plus a home variant for the display-italic name. The current section takes aria-current=page and a heavy ink underline, never red.",
+    "nav_item_aria": "NavItem specimen",
+    "nav_item_home": "Dr Nicolas Van Labeke",
+    "nav_item_rest": "Research",
+    "nav_item_current": "Engineering"
+  },
   "ProjectDetail": {
     "breadcrumb_home": "Nicolas Van Labeke",
     "breadcrumb_research": "Research",
