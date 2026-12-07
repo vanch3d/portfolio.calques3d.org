@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { DialogContent, DialogRoot, DialogTrigger } from './Dialog'
+import { MenuContent, MenuItem, MenuRoot, MenuTrigger } from './Menu'
 
 function Fixture() {
   return (
@@ -14,7 +16,38 @@ function Fixture() {
   )
 }
 
+function MenuOpenedFixture() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <MenuRoot>
+        <MenuTrigger data-testid="menu-trigger">Menu</MenuTrigger>
+        <MenuContent>
+          <MenuItem data-testid="menu-row" onClick={() => setOpen(true)}>
+            Open dialog
+          </MenuItem>
+        </MenuContent>
+      </MenuRoot>
+      <DialogRoot open={open} onOpenChange={setOpen}>
+        <DialogContent title="Dialog title" data-testid="dialog">
+          <p>Dialog body</p>
+        </DialogContent>
+      </DialogRoot>
+    </>
+  )
+}
+
 describe('Dialog', () => {
+  it('opened from a menu item (row unmounts), Escape leaves focus on a live element', () => {
+    cy.mountAccessible(<MenuOpenedFixture />)
+    cy.findByTestId('menu-trigger').click()
+    cy.findByTestId('menu-row').click()
+    cy.findByTestId('dialog').should('be.visible')
+    cy.get('body').type('{esc}')
+    cy.findByTestId('dialog').should('not.exist')
+    cy.focused().should('have.attr', 'data-testid', 'menu-trigger')
+  })
+
   it('renders only the trigger while closed', () => {
     cy.mountAccessible(<Fixture />)
     cy.findByTestId('trigger').should('be.visible')
