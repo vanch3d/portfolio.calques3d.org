@@ -1,8 +1,6 @@
 /**
- * SegmentedControl — two-or-more option single-choice control on Base UI RadioGroup/Radio.
- * Radio semantics (one tab stop, arrow keys move and select) fit a choice that applies
- * immediately; ToggleGroup would announce each option as a pressed button instead.
- * The chosen segment is filled ink; segments share one border at the seams.
+ * SegmentedControl — single-choice control on Base UI RadioGroup/Radio.
+ * Segments overlap by one border width at the seams.
  */
 
 'use client'
@@ -11,6 +9,13 @@ import { useId } from 'react'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { cn } from '@/lib/utils'
+import {
+  checkedFillClasses,
+  disabledBorderClasses,
+  disabledCheckedFillClasses,
+  labelTypeClasses,
+  restBorderClasses,
+} from './controlClasses'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 type SegmentedControlOption = {
@@ -31,10 +36,7 @@ export function SegmentedControl({ label, options, className, ...rest }: Segment
 
   return (
     <div className="flex flex-col gap-xs">
-      <span
-        id={labelId}
-        className="font-label text-label leading-label tracking-label text-ink-secondary uppercase"
-      >
+      <span id={labelId} className={cn(labelTypeClasses, 'text-ink-secondary')}>
         {label}
       </span>
       <BaseRadioGroup aria-labelledby={labelId} className={cn('flex', className)} {...rest}>
@@ -44,13 +46,18 @@ export function SegmentedControl({ label, options, className, ...rest }: Segment
             value={option.value}
             className={cn(
               'flex min-h-tap flex-1 cursor-pointer items-center justify-center px-sm', // geometry
-              'font-label text-label leading-label tracking-label text-ink uppercase', // type
-              'border-medium border-ink-secondary bg-transparent transition-colors duration-150', // rest
+              labelTypeClasses,
+              'text-ink', // colour
+              restBorderClasses,
               'not-first:-ml-line-medium', // shared seam
               'hover:relative hover:border-ink', // hover
-              'data-[checked]:border-ink data-[checked]:bg-ink data-[checked]:text-ground', // selected
-              'data-[disabled]:pointer-events-none data-[disabled]:border-ink-ghost data-[disabled]:text-ink-ghost', // disabled
-              'data-[disabled]:data-[checked]:bg-ink-ghost data-[disabled]:data-[checked]:text-ground' // disabled + selected
+              'focus-visible:relative', // focus ring stays above the neighbours' seam borders
+              checkedFillClasses,
+              'data-[checked]:text-ground', // selected
+              disabledBorderClasses,
+              'data-[disabled]:text-ink-ghost', // disabled
+              disabledCheckedFillClasses,
+              'data-[disabled]:data-[checked]:text-ground' // disabled + selected
             )}
           >
             {option.label}

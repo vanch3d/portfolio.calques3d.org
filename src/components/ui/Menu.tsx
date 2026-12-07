@@ -1,9 +1,7 @@
 /**
  * Menu — Base UI-backed action/link menu (role="menu", roving focus, typeahead).
- * MenuContent draws a flat panel at least as wide as its anchor: ground, heavy ink
- * bottom rule. Rows are 44px with ghost dividers; the current link carries a heavy
- * ink bar at its leading edge, never red.
  * `--anchor-width` and `--available-height` are supplied by Base UI's positioner.
+ * MenuContent portals to <body>, so it sits outside any page landmark.
  */
 
 'use client'
@@ -11,13 +9,14 @@
 import Link from 'next/link'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
 import { cn } from '@/lib/utils'
-import { triggerClasses } from './triggerClasses'
+import { boxedButtonClasses, labelTypeClasses } from './controlClasses'
 import type { ComponentProps, ComponentPropsWithoutRef } from 'react'
 
 const menuRowClasses = [
   'relative flex min-h-tap cursor-pointer items-center justify-between gap-md px-page', // geometry
   'border-t-ghost border-ink-ghost first:border-t-0', // divider
-  'font-label text-label leading-label tracking-label text-ink-secondary uppercase tabular-nums', // type
+  labelTypeClasses,
+  'text-ink-secondary tabular-nums', // colour
   'data-[highlighted]:bg-ink-wash data-[highlighted]:text-ink', // highlighted (hover / arrow keys)
   'aria-[current=page]:text-ink', // current: ink
   'aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-0 aria-[current=page]:before:left-0 aria-[current=page]:before:w-line-heavy aria-[current=page]:before:bg-ink', // current: heavy bar
@@ -33,7 +32,7 @@ export function MenuRoot(props: MenuRootProps) {
 type MenuTriggerProps = ComponentPropsWithoutRef<typeof BaseMenu.Trigger>
 
 export function MenuTrigger({ className, ...rest }: MenuTriggerProps) {
-  return <BaseMenu.Trigger className={cn(triggerClasses, className)} {...rest} />
+  return <BaseMenu.Trigger className={cn(boxedButtonClasses, className)} {...rest} />
 }
 
 type MenuContentProps = ComponentPropsWithoutRef<typeof BaseMenu.Popup> &

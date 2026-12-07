@@ -1,7 +1,6 @@
 /**
- * Switch — Base UI-backed on/off atom (role="switch", hidden input) with a labelled row.
- * Owns Switch.* strings for the On/Off readout. The track fills ink when on; the thumb
- * sits at the leading edge when off and the trailing edge when on.
+ * Switch — Base UI-backed on/off atom (role="switch") with a labelled row.
+ * Owns the Switch.* strings for the On/Off readout.
  */
 
 'use client'
@@ -10,6 +9,13 @@ import { useId } from 'react'
 import { Switch as BaseSwitch } from '@base-ui/react/switch'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
+import {
+  checkedFillClasses,
+  disabledBorderClasses,
+  disabledCheckedFillClasses,
+  labelTypeClasses,
+  restBorderClasses,
+} from './controlClasses'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 type SwitchProps = Omit<ComponentPropsWithoutRef<typeof BaseSwitch.Root>, 'children'> & {
@@ -24,7 +30,7 @@ export function Switch({ label, className, ...rest }: SwitchProps) {
     <label className="group flex min-h-tap w-full cursor-pointer items-center justify-between gap-md has-[[data-disabled]]:cursor-not-allowed">
       <span
         id={labelId}
-        className="font-label text-label leading-label tracking-label text-ink uppercase group-has-[[data-disabled]]:text-ink-ghost"
+        className={cn(labelTypeClasses, 'text-ink group-has-[[data-disabled]]:text-ink-ghost')}
       >
         {label}
       </span>
@@ -33,11 +39,11 @@ export function Switch({ label, className, ...rest }: SwitchProps) {
           aria-labelledby={labelId}
           className={cn(
             'flex h-switch-h w-switch-w shrink-0 items-center p-2xs', // geometry
-            'border-medium border-ink-secondary bg-transparent transition-colors duration-150', // rest
+            restBorderClasses,
             'group-hover:border-ink', // hover
-            'data-[checked]:border-ink data-[checked]:bg-ink', // on
-            'data-[disabled]:pointer-events-none data-[disabled]:border-ink-ghost', // disabled
-            'data-[disabled]:data-[checked]:bg-ink-ghost', // disabled + on
+            checkedFillClasses,
+            disabledBorderClasses,
+            disabledCheckedFillClasses,
             className
           )}
           {...rest}
@@ -46,7 +52,10 @@ export function Switch({ label, className, ...rest }: SwitchProps) {
         </BaseSwitch.Root>
         <span
           aria-hidden="true"
-          className="min-w-lg font-label text-label leading-label tracking-label text-ink uppercase group-has-[[data-disabled]]:text-ink-ghost"
+          className={cn(
+            labelTypeClasses,
+            'min-w-lg text-ink group-has-[[data-disabled]]:text-ink-ghost'
+          )}
         >
           <span className="group-has-[[data-checked]]:hidden">{t('off')}</span>
           <span className="hidden group-has-[[data-checked]]:inline">{t('on')}</span>

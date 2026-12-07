@@ -10,7 +10,7 @@ import { useRef } from 'react'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
-import { triggerClasses } from './triggerClasses'
+import { boxedButtonClasses } from './controlClasses'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 type DialogRootProps = ComponentPropsWithoutRef<typeof BaseDialog.Root>
@@ -38,7 +38,7 @@ export function DialogRoot({ onOpenChange, onOpenChangeComplete, ...rest }: Dial
 type DialogTriggerProps = ComponentPropsWithoutRef<typeof BaseDialog.Trigger>
 
 export function DialogTrigger({ className, ...rest }: DialogTriggerProps) {
-  return <BaseDialog.Trigger className={cn(triggerClasses, className)} {...rest} />
+  return <BaseDialog.Trigger className={cn(boxedButtonClasses, className)} {...rest} />
 }
 
 type DialogContentProps = Omit<ComponentPropsWithoutRef<typeof BaseDialog.Popup>, 'title'> & {
@@ -65,7 +65,7 @@ export function DialogContent({ title, className, children, ...rest }: DialogCon
             <BaseDialog.Title className="font-display text-title leading-headline font-normal text-ink italic">
               {title}
             </BaseDialog.Title>
-            <BaseDialog.Close className={cn(triggerClasses)}>{t('close')}</BaseDialog.Close>
+            <BaseDialog.Close className={boxedButtonClasses}>{t('close')}</BaseDialog.Close>
           </div>
           <div className="flex-1 p-md">{children}</div>
         </BaseDialog.Popup>

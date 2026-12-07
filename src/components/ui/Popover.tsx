@@ -1,15 +1,17 @@
 /**
- * Popover — Base UI-backed disclosure panel (non-modal by default).
- * PopoverTrigger is the boxed 44px trigger; PopoverContent portals, positions and
- * draws the panel: medium ink border with a heavy top rule, flat, no shadow.
+ * Popover — Base UI-backed non-modal disclosure panel.
+ * PopoverContent portals to <body>, so it sits outside any page landmark.
  */
 
 'use client'
 
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import { cn } from '@/lib/utils'
-import { triggerClasses } from './triggerClasses'
+import { boxedButtonClasses, labelTypeClasses } from './controlClasses'
 import type { ComponentPropsWithoutRef } from 'react'
+
+// The sm spacing step (0.5rem); Base UI takes pixels.
+const PANEL_GAP_PX = 8
 
 type PopoverRootProps = ComponentPropsWithoutRef<typeof BasePopover.Root>
 
@@ -20,7 +22,7 @@ export function PopoverRoot(props: PopoverRootProps) {
 type PopoverTriggerProps = ComponentPropsWithoutRef<typeof BasePopover.Trigger>
 
 export function PopoverTrigger({ className, ...rest }: PopoverTriggerProps) {
-  return <BasePopover.Trigger className={cn(triggerClasses, className)} {...rest} />
+  return <BasePopover.Trigger className={cn(boxedButtonClasses, className)} {...rest} />
 }
 
 type PopoverContentProps = ComponentPropsWithoutRef<typeof BasePopover.Popup> &
@@ -33,7 +35,7 @@ export function PopoverContent({
   anchor,
   align = 'end',
   side = 'bottom',
-  sideOffset = 8,
+  sideOffset = PANEL_GAP_PX,
   positionMethod,
   className,
   ...rest
@@ -66,7 +68,7 @@ type PopoverTitleProps = ComponentPropsWithoutRef<typeof BasePopover.Title>
 export function PopoverTitle({ className, ...rest }: PopoverTitleProps) {
   return (
     <BasePopover.Title
-      className={cn('font-label text-label tracking-wide text-ink-secondary uppercase', className)}
+      className={cn(labelTypeClasses, 'text-ink-secondary', className)}
       {...rest}
     />
   )
@@ -75,5 +77,5 @@ export function PopoverTitle({ className, ...rest }: PopoverTitleProps) {
 type PopoverCloseProps = ComponentPropsWithoutRef<typeof BasePopover.Close>
 
 export function PopoverClose({ className, ...rest }: PopoverCloseProps) {
-  return <BasePopover.Close className={cn(triggerClasses, className)} {...rest} />
+  return <BasePopover.Close className={cn(boxedButtonClasses, className)} {...rest} />
 }
