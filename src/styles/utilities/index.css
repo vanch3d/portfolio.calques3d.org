@@ -159,6 +159,11 @@
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Bottom safe-area inset for full-height sheets on notched phones. */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
 /* Nav name fade — used on the STIX italic name span inside SiteNav.
    Transition fires when nav-visible is toggled onto the parent nav. */
 @utility duration-nav-fade {
