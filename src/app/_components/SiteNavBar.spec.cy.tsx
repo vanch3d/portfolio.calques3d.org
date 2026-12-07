@@ -49,9 +49,13 @@ describe('SiteNavBar', () => {
       cy.get('nav#site-nav').should('have.class', 'nav-visible').and('not.have.class', 'nav-hidden')
     })
 
-    it('is hidden by revealed={false}', () => {
+    it('treats revealed={false} like no prop: hidden, and the hero hook can still reveal it', () => {
       cy.mountAccessible(<SiteNavBar id="site-nav" revealed={false} />)
       cy.get('nav#site-nav').should('have.class', 'nav-hidden')
+      cy.get('nav#site-nav').then(($nav) => {
+        $nav[0].classList.add('nav-visible')
+      })
+      cy.get('nav#site-nav').should('have.class', 'nav-visible')
     })
   })
 

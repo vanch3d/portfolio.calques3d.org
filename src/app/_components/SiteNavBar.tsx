@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils'
 
 type SiteNavBarProps = {
   id?: string
-  /** Controls the bar directly; leave undefined to let the hero scroll hook drive it. */
+  /** true shows the bar. Otherwise it starts hidden and the hero scroll hook reveals it. */
   revealed?: boolean
 }
 
