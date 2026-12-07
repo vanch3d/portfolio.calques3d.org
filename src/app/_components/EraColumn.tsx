@@ -141,7 +141,7 @@ export function EraColumn({
             <span className="pt-xs label text-ink-secondary tabular">{entry.year}</span>
             <Link
               href={entry.href}
-              className="font-body text-caption leading-body text-ink-secondary nav-link hover:text-ink"
+              className="font-body text-caption leading-body nav-link text-ink-secondary hover:text-ink"
             >
               {entry.label}
             </Link>

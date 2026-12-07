@@ -23,4 +23,15 @@ describe('cn', () => {
   it('keeps a font-size tag-scale token alongside a text color class', () => {
     expect(cn('text-tag-w1 text-ink-ghost')).toBe('text-tag-w1 text-ink-ghost')
   })
+
+  it.each(['display', 'headline', 'title', 'body', 'caption', 'positioning'])(
+    'keeps the %s type-scale token alongside a text color class',
+    (step) => {
+      expect(cn(`text-${step} text-ink`)).toBe(`text-${step} text-ink`)
+    }
+  )
+
+  it('lets a later type-scale token replace an earlier one', () => {
+    expect(cn('text-body', 'text-caption')).toBe('text-caption')
+  })
 })

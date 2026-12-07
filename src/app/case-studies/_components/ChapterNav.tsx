@@ -32,7 +32,7 @@ function PagerLink({ href, label, title, align = 'start' }: PagerLinkProps) {
   return (
     <Link
       href={href as Route}
-      className={`block border-b-ghost border-ink-ghost py-md text-ink nav-link ${
+      className={`block border-b-ghost border-ink-ghost py-md nav-link text-ink ${
         align === 'end' ? 'sm:text-right' : ''
       }`}
     >
