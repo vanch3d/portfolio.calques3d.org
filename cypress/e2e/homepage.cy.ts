@@ -94,6 +94,62 @@ describe('/ — homepage', () => {
     })
   })
 
+  // The flag is inlined at build time, so these run only against a server started with
+  // NEXT_PUBLIC_FLAG_SITE_NAV=true, and Cypress started with --expose SITE_NAV=true.
+  const siteNavFlagOn = String(Cypress.expose('SITE_NAV')) === 'true'
+  const describeFlagOn = siteNavFlagOn ? describe : describe.skip
+
+  describeFlagOn('site nav (siteNav flag on)', () => {
+    it('keeps the hidden-on-load contract on nav#site-nav', () => {
+      cy.get('nav#site-nav').should('have.class', 'nav-hidden')
+      cy.get('nav#site-nav').should('not.have.class', 'nav-visible')
+    })
+
+    it('reveals after scrolling past 30% of hero height', () => {
+      cy.get('#hero').then(($hero) => {
+        cy.scrollTo(0, Math.floor($hero[0].offsetHeight * 0.35))
+      })
+      cy.get('nav#site-nav').should('have.class', 'nav-visible')
+    })
+
+    it('reveals when keyboard focus enters it', () => {
+      cy.viewport(1280, 800)
+      cy.get('nav#site-nav a[href="/research"]').focus()
+      cy.get('nav#site-nav').should(($nav) => {
+        expect($nav[0].getBoundingClientRect().top).to.be.gte(0)
+      })
+    })
+
+    it('lists the five sections with no current item on home', () => {
+      cy.viewport(1280, 800)
+      cy.get('nav#site-nav ul a').should('have.length', 5)
+      cy.get('nav#site-nav [aria-current="page"]').should('not.exist')
+    })
+
+    it('does not render the contact item yet', () => {
+      cy.get('nav#site-nav a[href="/contact"]').should('not.exist')
+    })
+
+    it('keeps Case studies reachable on a phone through the Menu panel', () => {
+      cy.viewport(375, 667)
+      cy.visit('/')
+      cy.get('#hero').then(($hero) => {
+        cy.scrollTo(0, Math.floor($hero[0].offsetHeight * 0.35))
+      })
+      cy.contains('nav#site-nav button', 'Menu').click()
+      cy.findByRole('menuitem', { name: 'Case studies' }).should('be.visible')
+    })
+
+    it('has no axe violations with the nav revealed', () => {
+      cy.viewport(1280, 800)
+      cy.get('#hero').then(($hero) => {
+        cy.scrollTo(0, Math.floor($hero[0].offsetHeight * 0.35))
+      })
+      cy.get('nav#site-nav').should('have.class', 'nav-visible')
+      cy.checkA11y()
+    })
+  })
+
   // Canvas must never crop/scroll and must never overlap IdentityBlock — CT specs
   // mount CareerArc alone, so only this page-composition test catches the latter.
   // ERA II / the engineering sprinkle are exempt from the overlap check (always

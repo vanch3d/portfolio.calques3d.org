@@ -1,0 +1,201 @@
+/**
+ * SiteNavBar — Cypress CT spec (the flag-on bar).
+ *
+ * Coverage: nav#site-nav reveal contract (nav-hidden / nav-visible, focus-within,
+ * `revealed` prop); five items in order; the current section; width behaviour at
+ * 1280, 768 and 375 (no item hidden by width alone); the Menu panel; no red; axe.
+ */
+
+import { SiteNavBar } from './SiteNavBar'
+
+const SECTION_ORDER = ['Research', 'Engineering', 'Case studies', 'Publications', 'Lab']
+
+describe('SiteNavBar', () => {
+  describe('reveal', () => {
+    it('is nav#site-nav, hidden by default and hero-linked', () => {
+      cy.mountAccessible(<SiteNavBar id="site-nav" />)
+      cy.get('nav#site-nav')
+        .should('have.attr', 'aria-label', 'Site navigation')
+        .and('have.class', 'nav-hidden')
+        .and('not.have.class', 'nav-visible')
+    })
+
+    it('slides in when the hero hook adds nav-visible', () => {
+      cy.mountAccessible(<SiteNavBar id="site-nav" />)
+      cy.get('nav#site-nav').then(($nav) => {
+        $nav[0].classList.add('nav-visible')
+      })
+      cy.get('nav#site-nav').should('have.css', 'transform', 'matrix(1, 0, 0, 1, 0, 0)')
+    })
+
+    it('stays above the viewport while hidden', () => {
+      cy.mountAccessible(<SiteNavBar id="site-nav" />)
+      cy.get('nav#site-nav').then(($nav) => {
+        expect($nav[0].getBoundingClientRect().bottom).to.be.lte(0)
+      })
+    })
+
+    it('reveals while focus is inside it', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar id="site-nav" />)
+      cy.get("a[href='/research']").focus()
+      cy.get('nav#site-nav').should(($nav) => {
+        expect($nav[0].getBoundingClientRect().top).to.be.gte(0)
+      })
+    })
+
+    it('is shown by revealed={true} with no hero link', () => {
+      cy.mountAccessible(<SiteNavBar id="site-nav" revealed />)
+      cy.get('nav#site-nav').should('have.class', 'nav-visible').and('not.have.class', 'nav-hidden')
+    })
+
+    it('is hidden by revealed={false}', () => {
+      cy.mountAccessible(<SiteNavBar id="site-nav" revealed={false} />)
+      cy.get('nav#site-nav').should('have.class', 'nav-hidden')
+    })
+  })
+
+  describe('desktop (1280)', () => {
+    beforeEach(() => {
+      cy.viewport(1280, 800)
+    })
+
+    it('shows the name as the home link', () => {
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.contains('a', 'Dr Nicolas Van Labeke').should('have.attr', 'href', '/')
+    })
+
+    it('shows the five items in order, including Case studies', () => {
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.get('nav ul a').then(($links) => {
+        expect($links.toArray().map((a) => a.textContent)).to.deep.equal(SECTION_ORDER)
+      })
+      cy.get("nav a[href='/case-studies']").should('be.visible')
+    })
+
+    it('shows no Menu button, contact item or "···" widget', () => {
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.contains('button', 'Menu').should('not.be.visible')
+      cy.get("a[href='/contact']").should('not.exist')
+      cy.contains('···').should('not.exist')
+    })
+
+    it('marks the current section with aria-current and a heavy ink underline', () => {
+      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/engineering' })
+      cy.get("nav a[aria-current='page']")
+        .should('have.length', 1)
+        .and('contain.text', 'Engineering')
+        .and('have.css', 'text-decoration-thickness', '1.5px')
+    })
+
+    it('treats a route beneath a section as current', () => {
+      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/case-studies/hivemq/data-hub' })
+      cy.get("nav a[aria-current='page']").should('contain.text', 'Case studies')
+    })
+
+    it('has no current item on the home route', () => {
+      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/' })
+      cy.get("nav a[aria-current='page']").should('not.exist')
+    })
+
+    it('adds no red anywhere in the bar', () => {
+      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/lab' })
+      cy.get('nav *').each(($el) => {
+        const style = getComputedStyle($el[0])
+        expect(style.color, 'color').not.to.equal('rgb(192, 57, 43)')
+        expect(style.borderTopColor, 'border').not.to.equal('rgb(192, 57, 43)')
+      })
+    })
+
+    it('gives every item a 44px tap target', () => {
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.get('nav ul a').each(($a) => {
+        expect($a.outerHeight()).to.be.gte(44)
+      })
+    })
+  })
+
+  describe('tablet (768)', () => {
+    it('shows the five items in the row without overflow', () => {
+      cy.viewport(768, 900)
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.get('nav ul a').should('have.length', 5).and('be.visible')
+      cy.document().then((doc) => {
+        expect(doc.documentElement.scrollWidth).to.be.lte(768)
+      })
+    })
+  })
+
+  describe('phone (375)', () => {
+    beforeEach(() => {
+      cy.viewport(375, 667)
+    })
+
+    it('shows the name and a Menu button, with the item row hidden', () => {
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.contains('a', 'Dr Nicolas Van Labeke').should('be.visible')
+      cy.contains('button', 'Menu').should('be.visible')
+      cy.get('nav ul').should('not.be.visible')
+    })
+
+    it('opens a panel with all five items, Case studies included', () => {
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.contains('button', 'Menu').click()
+      cy.findAllByRole('menuitem').then(($rows) => {
+        expect($rows.toArray().map((a) => a.textContent)).to.deep.equal(SECTION_ORDER)
+      })
+      cy.findByRole('menuitem', { name: 'Case studies' }).should('be.visible')
+    })
+
+    it('gives every panel row a 44px tap target', () => {
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.contains('button', 'Menu').click()
+      cy.findAllByRole('menuitem').each(($row) => {
+        expect($row.outerHeight()).to.be.gte(44)
+      })
+    })
+
+    it('marks the current section in the panel', () => {
+      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/publications' })
+      cy.contains('button', 'Menu').click()
+      cy.findByRole('menuitem', { name: 'Publications' }).should(
+        'have.attr',
+        'aria-current',
+        'page'
+      )
+    })
+
+    it('does not scroll horizontally', () => {
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.document().then((doc) => {
+        expect(doc.documentElement.scrollWidth).to.be.lte(375)
+      })
+    })
+  })
+
+  describe('accessibility', () => {
+    it('has no axe violations (desktop, current section)', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar id="site-nav" revealed />, { pathname: '/research' })
+      cy.get("nav a[aria-current='page']").should('contain.text', 'Research')
+      cy.checkA11y()
+    })
+
+    it('has no axe violations (phone, closed)', () => {
+      cy.viewport(375, 667)
+      cy.mountAccessible(<SiteNavBar id="site-nav" revealed />)
+      cy.contains('button', 'Menu').should('be.visible')
+      cy.checkA11y()
+    })
+
+    it('has no axe violations (phone, panel open)', () => {
+      cy.viewport(375, 667)
+      cy.mountAccessible(<SiteNavBar id="site-nav" revealed />, { pathname: '/lab' })
+      cy.contains('button', 'Menu').click()
+      cy.findAllByRole('menuitem').should('have.length', 5)
+      // The panel is portalled to <body>, outside the scaffold's <main> by construction;
+      // axe `region` flags it. Every other rule still runs.
+      cy.checkA11y(undefined, { rules: { region: { enabled: false } } })
+    })
+  })
+})

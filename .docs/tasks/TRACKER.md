@@ -324,8 +324,9 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
   - [x] review fixes: shared control class fragments, NavItem on cn()
   - [x] review fixes: Dialog focus return and dvh sheet
   - [x] review fixes: SegmentedControl focus stacking, axe ticket cited
-- [ ] PR A2 — SiteNav refactor on the atoms, behind the flag
+- [x] PR A2 — SiteNav refactor on the atoms, behind the flag
   - [x] siteNav flag, site sections
+  - [x] SiteNav on atoms, flag-on E2E
 - [ ] PR B — root-layout mount, context row in PageShell, phone Menu
 - [ ] PR C — reading preference store, inline script, Reading control
 - [ ] PR D — shortcut provider, global switch, help dialog
