@@ -493,6 +493,8 @@
     "aria_label": "Site navigation",
     "name": "Dr Nicolas Van Labeke",
     "menu": "Menu",
+    "panel_label": "Site menu",
+    "panel_sections_label": "Sections",
     "section_research": "Research",
     "section_engineering": "Engineering",
     "section_case_studies": "Case studies",

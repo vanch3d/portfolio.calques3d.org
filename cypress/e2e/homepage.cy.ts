@@ -136,8 +136,17 @@ describe('/ — homepage', () => {
       cy.get('#hero').then(($hero) => {
         cy.scrollTo(0, Math.floor($hero[0].offsetHeight * 0.35))
       })
+      // A click before React hydrates the button does nothing; wait for the props React attaches.
+      cy.contains('nav#site-nav button', 'Menu').should(($button) => {
+        expect(
+          Object.keys($button[0]).some((key) => key.startsWith('__reactProps')),
+          'button is hydrated'
+        ).to.equal(true)
+      })
       cy.contains('nav#site-nav button', 'Menu').click()
-      cy.findByRole('menuitem', { name: 'Case studies' }).should('be.visible')
+      cy.findByRole('dialog', { name: 'Site menu' })
+        .findByRole('link', { name: 'Case studies' })
+        .should('be.visible')
     })
 
     it('has no axe violations with the nav revealed', () => {
