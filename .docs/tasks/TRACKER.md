@@ -324,10 +324,14 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
   - [x] review fixes: shared control class fragments, NavItem on cn()
   - [x] review fixes: Dialog focus return and dvh sheet
   - [x] review fixes: SegmentedControl focus stacking, axe ticket cited
-- [ ] PR A2 — SiteNav refactor on the atoms, behind the flag
+- [x] PR A2 — SiteNav refactor on the atoms, behind the flag
+  - [x] siteNav flag, site sections
+  - [x] SiteNav on atoms, flag-on E2E
+  - [x] review fixes: revealed prop wording and test
 - [ ] PR B — root-layout mount, context row in PageShell, phone Menu
 - [ ] PR C — reading preference store, inline script, Reading control
 - [ ] PR D — shortcut provider, global switch, help dialog
+- [ ] Flag retirement — delete the `siteNav` flag, `LegacySiteNav`, the `SiteNav` selector and the `HomePage.nav_*` strings once the new bar ships (after PR D)
 - [ ] PR 0 — design record (ADRs 030 and 031, comps, surface brief, plan, ticket 20, comps-structure ticket)
 - [ ] PR T — Cypress assertion sweep, last PR of the epic (`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`; rule in `.claude/rules/cypress-tests.md`)
 - [ ] Retrospective per surface (ticket 20), after the case pages ship

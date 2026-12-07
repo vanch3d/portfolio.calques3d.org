@@ -489,6 +489,16 @@
     "on": "On",
     "off": "Off"
   },
+  "SiteNav": {
+    "aria_label": "Site navigation",
+    "name": "Dr Nicolas Van Labeke",
+    "menu": "Menu",
+    "section_research": "Research",
+    "section_engineering": "Engineering",
+    "section_case_studies": "Case studies",
+    "section_publications": "Publications",
+    "section_lab": "Lab"
+  },
   "LabNavAtoms": {
     "nav_item_heading": "NavItem",
     "nav_item_intro": "The site-row item: NavLink at the 44px tap size, plus a home variant for the display-italic name. The current section takes aria-current=page and a heavy ink underline, never red.",
