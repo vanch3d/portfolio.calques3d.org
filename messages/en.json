@@ -516,7 +516,19 @@
     "switch_heading": "Switch",
     "switch_intro": "A role=switch with a hidden input and a visible On/Off readout. The track fills ink when on; the thumb never turns red.",
     "switch_label": "Keyboard shortcuts",
-    "switch_label_disabled": "Disabled switch"
+    "switch_label_disabled": "Disabled switch",
+    "segmented_heading": "SegmentedControl",
+    "segmented_intro": "A single-choice control for two or more options, built on a radio group: one tab stop, arrow keys move and select. The chosen segment fills ink; segments share one border at the seams. The third example shows three options.",
+    "segmented_label_motion": "Motion",
+    "segmented_option_full": "Full",
+    "segmented_option_reduced": "Reduced",
+    "segmented_label_layout": "Layout",
+    "segmented_option_narrative": "Narrative",
+    "segmented_option_plain": "Plain column",
+    "segmented_label_size": "Text size",
+    "segmented_option_small": "Small",
+    "segmented_option_medium": "Medium",
+    "segmented_option_large": "Large"
   },
   "ProjectDetail": {
     "breadcrumb_home": "Nicolas Van Labeke",

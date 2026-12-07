@@ -11,6 +11,7 @@ import {
 import { MenuContent, MenuLinkItem, MenuRoot, MenuTrigger } from '@/components/ui/Menu'
 import { DialogContent, DialogRoot, DialogTrigger } from '@/components/ui/Dialog'
 import { Switch } from '@/components/ui/Switch'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
 
 export async function NavigationAtomsSpecimens() {
   const t = await getTranslations('LabNavAtoms')
@@ -121,6 +122,44 @@ export async function NavigationAtomsSpecimens() {
           <Switch label={t('switch_label')} defaultChecked />
           <Switch label={t('switch_label_disabled')} disabled />
           <Switch label={t('switch_label_disabled')} disabled defaultChecked />
+        </div>
+      </section>
+
+      <hr className="my-2xl border-t-ghost border-none border-ink-ghost" aria-hidden="true" />
+
+      <section aria-labelledby="atom-segmented-heading">
+        <SectionLabel as="h2" id="atom-segmented-heading" className="mb-md">
+          {t('segmented_heading')}
+        </SectionLabel>
+        <p className="mb-lg max-w-prose font-body text-body leading-body text-ink-secondary">
+          {t('segmented_intro')}
+        </p>
+        <div className="flex max-w-popover flex-col gap-md border-t-ghost border-ink-ghost pt-lg">
+          <SegmentedControl
+            label={t('segmented_label_motion')}
+            defaultValue="full"
+            options={[
+              { value: 'full', label: t('segmented_option_full') },
+              { value: 'reduced', label: t('segmented_option_reduced') },
+            ]}
+          />
+          <SegmentedControl
+            label={t('segmented_label_layout')}
+            defaultValue="plain"
+            options={[
+              { value: 'narrative', label: t('segmented_option_narrative') },
+              { value: 'plain', label: t('segmented_option_plain') },
+            ]}
+          />
+          <SegmentedControl
+            label={t('segmented_label_size')}
+            defaultValue="medium"
+            options={[
+              { value: 'small', label: t('segmented_option_small') },
+              { value: 'medium', label: t('segmented_option_medium') },
+              { value: 'large', label: t('segmented_option_large') },
+            ]}
+          />
         </div>
       </section>
     </>
