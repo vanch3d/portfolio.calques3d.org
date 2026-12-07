@@ -68,7 +68,7 @@ export function PublicationsBlock({
                   {hasProject && (
                     <li>
                       <Link href={projectHref(pub.project ?? '') as Route}>
-                        <span className="label text-micro text-ink-secondary nav-link transition-colors hover:text-ink">
+                        <span className="label text-micro nav-link text-ink-secondary transition-colors hover:text-ink">
                           {t('publications_go_to_project')}
                         </span>
                       </Link>
@@ -82,7 +82,7 @@ export function PublicationsBlock({
                         rel="noopener noreferrer"
                         aria-label={t('publications_doi_aria', { doi: pub.doi })}
                       >
-                        <span className="label text-micro text-ink-secondary nav-link transition-colors hover:text-ink">
+                        <span className="label text-micro nav-link text-ink-secondary transition-colors hover:text-ink">
                           {t('publications_doi_label')}
                         </span>
                       </a>
@@ -97,7 +97,7 @@ export function PublicationsBlock({
                         aria-label={t('publications_pdf_aria')}
                       >
                         <span
-                          className="label text-micro text-ink-secondary nav-link transition-colors hover:text-ink"
+                          className="label text-micro nav-link text-ink-secondary transition-colors hover:text-ink"
                           aria-hidden="true"
                         >
                           {t('publications_pdf_label')}
