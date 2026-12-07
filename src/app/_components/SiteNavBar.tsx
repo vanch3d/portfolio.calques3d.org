@@ -36,6 +36,7 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
   const panelActionsRef: PanelActions = useRef(null)
   const navRef = useRef<HTMLElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const inline = placement === 'inline'
 
   function closePanelOnLink(event: MouseEvent<HTMLUListElement>) {
@@ -87,10 +88,12 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
         actionsRef={panelActionsRef}
         onOpenChange={(open, details) => {
           if (open || details.reason === 'outside-press') return
-          requestAnimationFrame(() => navRef.current?.querySelector('button')?.focus())
+          requestAnimationFrame(() => triggerRef.current?.focus())
         }}
       >
-        <PopoverTrigger className="md:hidden">{t('menu')}</PopoverTrigger>
+        <PopoverTrigger ref={triggerRef} className="md:hidden">
+          {t('menu')}
+        </PopoverTrigger>
         <PopoverContent
           anchor={inline ? wrapRef : navRef}
           align="start"

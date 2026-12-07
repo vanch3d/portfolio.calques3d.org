@@ -333,6 +333,7 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
   - [x] in-flow bar, Popover phone panel
   - [x] SiteNav mounted in the layout
   - [x] flag-on E2E
+  - [x] review fixes: focus return through a trigger ref
 - [ ] PR B2 — context row in PageShell, leading crumb dropped, ink-current prop (case chapter page), ADR 029 amendment, page-shell E2E
 - [ ] PR C — reading preference store, inline script, Reading control
 - [ ] PR D — shortcut provider, global switch, help dialog

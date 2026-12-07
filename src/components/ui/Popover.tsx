@@ -8,7 +8,7 @@
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import { cn } from '@/lib/utils'
 import { boxedButtonClasses, labelTypeClasses } from './controlClasses'
-import type { ComponentPropsWithoutRef } from 'react'
+import type { ComponentProps, ComponentPropsWithoutRef } from 'react'
 
 // The sm spacing step (0.5rem); Base UI takes pixels.
 const PANEL_GAP_PX = 8
@@ -19,7 +19,8 @@ export function PopoverRoot(props: PopoverRootProps) {
   return <BasePopover.Root {...props} />
 }
 
-type PopoverTriggerProps = ComponentPropsWithoutRef<typeof BasePopover.Trigger>
+// Keeps `ref`: callers (the site nav) need the trigger element to return focus to it.
+type PopoverTriggerProps = ComponentProps<typeof BasePopover.Trigger>
 
 export function PopoverTrigger({ className, ...rest }: PopoverTriggerProps) {
   return <BasePopover.Trigger className={cn(boxedButtonClasses, className)} {...rest} />
