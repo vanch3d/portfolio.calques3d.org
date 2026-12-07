@@ -72,6 +72,7 @@ state AND key variants (e.g. optional fields populated, empty states).
 ```tsx
 it("has no axe accessibility violations (default state)", () => {
   cy.mountAccessible(<ProjectCard project={base} labels={labels} />);
+  cy.findByRole("article").should("be.visible");
   cy.checkA11y();
 });
 
@@ -79,9 +80,13 @@ it("has no axe accessibility violations (with optional fields)", () => {
   cy.mountAccessible(
     <ProjectCard project={{ ...base, funding: "EPSRC" }} labels={labels} />
   );
+  cy.contains("EPSRC").should("be.visible");
   cy.checkA11y();
 });
 ```
+
+`cy.checkA11y()` alone is not an assertion as far as SonarCloud is concerned: assert the state under test
+first. See `cypress-tests.md`.
 
 Use `cy.mountAccessible()` (defined in `cypress/support/commands.ts`) rather than
 `cy.mount()` + `cy.injectAxe()` — it's a single call.

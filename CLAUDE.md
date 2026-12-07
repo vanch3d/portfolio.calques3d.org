@@ -93,6 +93,8 @@ npm run test:zotero      # test live Zotero API fetch + transformation
 - **Component naming:** PascalCase files, named function declaration exports.
 - **Test co-location:** `ResearchProjectDetail.spec.cy.tsx` beside `ResearchProjectDetail.tsx`.
   Extract any sub-component from `page.tsx` the moment it needs a test.
+- **Cypress assertions:** every `it()` has an explicit `.should`/`expect`/`assert`; `cy.checkA11y()` alone does
+  not count (SonarCloud S2699). Assert the state first, then run axe. See @.claude/rules/cypress-tests.md.
 - **Mermaid:** use the `/mermaid` skill when authoring any diagram. Run `/validate` before committing.
 - **Content changes:** always run `/validate` after editing MDX/JSON.
 - **ADRs:** one per significant decision, `NNN-short-title.md`, frontmatter required. Use `adr-skill`.

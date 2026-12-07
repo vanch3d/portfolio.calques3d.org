@@ -329,6 +329,7 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
 - [ ] PR C — reading preference store, inline script, Reading control
 - [ ] PR D — shortcut provider, global switch, help dialog
 - [ ] PR 0 — design record (ADRs 030 and 031, comps, surface brief, plan, ticket 20, comps-structure ticket)
+- [ ] PR T — Cypress assertion sweep, last PR of the epic (`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`; rule in `.claude/rules/cypress-tests.md`)
 - [ ] Retrospective per surface (ticket 20), after the case pages ship
 
 ---
