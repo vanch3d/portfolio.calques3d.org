@@ -2,47 +2,71 @@
 
 /**
  * SiteNavBar — the site row of the app-wide nav (ADR 030), built from shared atoms.
- * Fixed and hidden until `nav-visible` is set (by HomepageScrollHandler, or by the
- * `revealed` prop); also slides in while focus is inside it. From md: name, five
- * section items. Below md: name and a Menu button opening a panel of 44px rows.
- * The current section carries aria-current and a heavy ink rule, never red.
- * Strings: SiteNav namespace.
+ * `placement="fixed"` (home): fixed and hidden until `nav-visible` is set (by
+ * HomepageScrollHandler, or by the `revealed` prop); also slides in while focus is inside it.
+ * `placement="inline"` (every other route): normal flow inside `page-wrap`, scrolls away,
+ * always visible. From md: name and five section items. Below md: name and a Menu button
+ * opening a non-modal Popover panel of 44px rows. The current section carries aria-current
+ * and a heavy ink rule, never red. Strings: SiteNav namespace.
  */
 
 import { useRef } from 'react'
+import type { ComponentProps, MouseEvent } from 'react'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { NavItem } from '@/components/ui/NavItem'
-import { MenuContent, MenuLinkItem, MenuRoot, MenuTrigger } from '@/components/ui/Menu'
+import { PopoverContent, PopoverRoot, PopoverTrigger } from '@/components/ui/Popover'
 import { isCurrentSection, SITE_SECTIONS } from '@/lib/site-sections'
+import type { NavPlacement } from '@/lib/site-sections'
 import { cn } from '@/lib/utils'
+
+type PanelActions = NonNullable<ComponentProps<typeof PopoverRoot>['actionsRef']>
 
 type SiteNavBarProps = {
   id?: string
-  /** true shows the bar. Otherwise it starts hidden and the hero scroll hook reveals it. */
+  /** Fixed hero-revealed bar (default) or in-flow bar for inner pages. */
+  placement?: NavPlacement
+  /** Fixed placement only: true shows the bar. Otherwise it starts hidden and the hero scroll hook reveals it. */
   revealed?: boolean
 }
 
-export function SiteNavBar({ id, revealed }: SiteNavBarProps) {
+export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProps) {
   const t = useTranslations('SiteNav')
   const pathname = usePathname()
-  const barRef = useRef<HTMLElement>(null)
+  const panelActionsRef: PanelActions = useRef(null)
+  const navRef = useRef<HTMLElement>(null)
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const inline = placement === 'inline'
 
-  return (
+  function closePanelOnLink(event: MouseEvent<HTMLUListElement>) {
+    if (event.target instanceof Element && event.target.closest('a'))
+      panelActionsRef.current?.close()
+  }
+
+  const nav = (
     <nav
-      ref={barRef}
+      ref={navRef}
       id={id}
       aria-label={t('aria_label')}
       className={cn(
-        'fixed inset-x-0 top-0 z-nav flex h-nav items-center gap-md px-page', // frame
-        'border-b-medium border-ink-ghost bg-ground', // rule
-        revealed === true ? 'nav-visible' : 'nav-hidden nav-focus-reveal' // reveal
+        'flex items-center gap-md', // frame
+        inline
+          ? 'min-h-nav border-b-ghost border-ink-ghost py-xs' // in flow: ghost rule under the row
+          : [
+              'fixed inset-x-0 top-0 z-nav h-nav px-page', // pinned to the viewport
+              'border-b-medium border-ink-ghost bg-ground', // rule
+              revealed === true ? 'nav-visible' : 'nav-hidden nav-focus-reveal', // reveal
+            ]
       )}
     >
       <NavItem
         href="/"
         variant="home"
-        className="flex-1 opacity-0 transition-opacity delay-nav-name duration-nav-fade ease-linear md:flex-none md:whitespace-nowrap [.nav-visible_&]:opacity-100 [nav:focus-within_&]:opacity-100"
+        className={cn(
+          'flex-1 md:flex-none md:whitespace-nowrap',
+          !inline &&
+            'opacity-0 transition-opacity delay-nav-name duration-nav-fade ease-linear [.nav-visible_&]:opacity-100 [nav:focus-within_&]:opacity-100'
+        )}
       >
         {t('name')}
       </NavItem>
@@ -59,21 +83,60 @@ export function SiteNavBar({ id, revealed }: SiteNavBarProps) {
         ))}
       </ul>
 
-      <MenuRoot>
-        <MenuTrigger className="md:hidden">{t('menu')}</MenuTrigger>
-        <MenuContent anchor={barRef} positionMethod="fixed">
-          {SITE_SECTIONS.map((section) => (
-            <MenuLinkItem
-              key={section.key}
-              href={section.href}
-              current={isCurrentSection(pathname, section.href)}
-              closeOnClick
-            >
-              {t(`section_${section.key}`)}
-            </MenuLinkItem>
-          ))}
-        </MenuContent>
-      </MenuRoot>
+      <PopoverRoot
+        actionsRef={panelActionsRef}
+        onOpenChange={(open, details) => {
+          if (open || details.reason === 'outside-press') return
+          requestAnimationFrame(() => navRef.current?.querySelector('button')?.focus())
+        }}
+      >
+        <PopoverTrigger className="md:hidden">{t('menu')}</PopoverTrigger>
+        <PopoverContent
+          anchor={inline ? wrapRef : navRef}
+          align="start"
+          sideOffset={0}
+          collisionPadding={0}
+          positionMethod="fixed"
+          aria-label={t('panel_label')}
+          className={cn(
+            'max-w-none min-w-(--anchor-width) md:hidden', // full width of the bar, phone only
+            'max-h-(--available-height) overflow-y-auto overscroll-contain', // never taller than the viewport
+            'border-x-0 border-t-0 border-b-heavy' // heavy bottom rule only
+          )}
+        >
+          <ul
+            aria-label={t('panel_sections_label')}
+            className="list-none"
+            onClick={closePanelOnLink}
+          >
+            {SITE_SECTIONS.map((section) => (
+              <li
+                key={section.key}
+                className={cn(
+                  'relative border-t-ghost border-ink-ghost first:border-t-0', // divider
+                  'has-[[aria-current=page]]:before:absolute has-[[aria-current=page]]:before:inset-y-0 has-[[aria-current=page]]:before:left-0 has-[[aria-current=page]]:before:w-line-heavy has-[[aria-current=page]]:before:bg-ink' // current: heavy bar
+                )}
+              >
+                <NavItem
+                  href={section.href}
+                  current={isCurrentSection(pathname, section.href)}
+                  className="w-full px-page"
+                >
+                  {t(`section_${section.key}`)}
+                </NavItem>
+              </li>
+            ))}
+          </ul>
+        </PopoverContent>
+      </PopoverRoot>
     </nav>
+  )
+
+  if (!inline) return nav
+
+  return (
+    <div ref={wrapRef}>
+      <div className="page-wrap">{nav}</div>
+    </div>
   )
 }

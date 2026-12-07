@@ -28,7 +28,7 @@ export function PopoverTrigger({ className, ...rest }: PopoverTriggerProps) {
 type PopoverContentProps = ComponentPropsWithoutRef<typeof BasePopover.Popup> &
   Pick<
     ComponentPropsWithoutRef<typeof BasePopover.Positioner>,
-    'anchor' | 'align' | 'side' | 'sideOffset' | 'positionMethod'
+    'anchor' | 'align' | 'side' | 'sideOffset' | 'positionMethod' | 'collisionPadding'
   >
 
 export function PopoverContent({
@@ -37,6 +37,7 @@ export function PopoverContent({
   side = 'bottom',
   sideOffset = PANEL_GAP_PX,
   positionMethod,
+  collisionPadding,
   className,
   ...rest
 }: PopoverContentProps) {
@@ -48,6 +49,7 @@ export function PopoverContent({
         side={side}
         sideOffset={sideOffset}
         positionMethod={positionMethod}
+        collisionPadding={collisionPadding}
         className="z-nav"
       >
         <BasePopover.Popup

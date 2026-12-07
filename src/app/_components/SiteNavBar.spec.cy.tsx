@@ -3,7 +3,8 @@
  *
  * Coverage: nav#site-nav reveal contract (nav-hidden / nav-visible, focus-within,
  * `revealed` prop); five items in order; the current section; width behaviour at
- * 1280, 768 and 375 (no item hidden by width alone); the Menu panel; no red; axe.
+ * 1280, 768 and 375 (no item hidden by width alone); the Popover phone panel; the in-flow
+ * placement used on inner pages; no red; axe in each mode.
  */
 
 import { SiteNavBar } from './SiteNavBar'
@@ -142,31 +143,68 @@ describe('SiteNavBar', () => {
       cy.get('nav ul').should('not.be.visible')
     })
 
-    it('opens a panel with all five items, Case studies included', () => {
+    it('opens a panel of links, not a menu, with all five items', () => {
       cy.mountAccessible(<SiteNavBar revealed />)
       cy.contains('button', 'Menu').click()
-      cy.findAllByRole('menuitem').then(($rows) => {
-        expect($rows.toArray().map((a) => a.textContent)).to.deep.equal(SECTION_ORDER)
-      })
-      cy.findByRole('menuitem', { name: 'Case studies' }).should('be.visible')
+      cy.findByRole('dialog', { name: 'Site menu' }).should('be.visible')
+      cy.findAllByRole('menuitem').should('have.length', 0)
+      cy.findByRole('list', { name: 'Sections' })
+        .find('a')
+        .then(($rows) => {
+          expect($rows.toArray().map((a) => a.textContent)).to.deep.equal(SECTION_ORDER)
+        })
     })
 
-    it('gives every panel row a 44px tap target', () => {
+    it('gives every panel row a 44px tap target and spans the bar width', () => {
       cy.mountAccessible(<SiteNavBar revealed />)
       cy.contains('button', 'Menu').click()
-      cy.findAllByRole('menuitem').each(($row) => {
-        expect($row.outerHeight()).to.be.gte(44)
+      cy.findByRole('list', { name: 'Sections' })
+        .find('a')
+        .each(($row) => {
+          expect($row.outerHeight()).to.be.gte(44)
+        })
+      cy.findByRole('dialog', { name: 'Site menu' }).should(($panel) => {
+        const box = $panel[0].getBoundingClientRect()
+        expect(box.width, 'width').to.be.gte(374)
+        expect(box.left, 'starts at the viewport edge, not inset by collision padding').to.equal(0)
       })
     })
 
     it('marks the current section in the panel', () => {
       cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/publications' })
       cy.contains('button', 'Menu').click()
-      cy.findByRole('menuitem', { name: 'Publications' }).should(
-        'have.attr',
-        'aria-current',
-        'page'
-      )
+      cy.findByRole('list', { name: 'Sections' })
+        .contains('a', 'Publications')
+        .should('have.attr', 'aria-current', 'page')
+    })
+
+    it('closes on Escape and returns focus to the trigger', () => {
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.contains('button', 'Menu').click()
+      cy.findByRole('dialog', { name: 'Site menu' }).should('be.visible')
+      cy.focused().type('{esc}')
+      cy.findByRole('dialog', { name: 'Site menu' }).should('not.exist')
+      cy.contains('button', 'Menu').should('have.focus')
+    })
+
+    it('closes on an outside press', () => {
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.contains('button', 'Menu').click()
+      cy.findByRole('dialog', { name: 'Site menu' }).should('be.visible')
+      cy.get('body').click(10, 600, { force: true })
+      cy.findByRole('dialog', { name: 'Site menu' }).should('not.exist')
+    })
+
+    it('closes when a section link is chosen', () => {
+      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/lab' })
+      cy.contains('button', 'Menu').click()
+      cy.findByRole('list', { name: 'Sections' })
+        .contains('a', 'Lab')
+        .then(($a) => {
+          $a[0].addEventListener('click', (event) => event.preventDefault())
+        })
+        .click()
+      cy.findByRole('dialog', { name: 'Site menu' }).should('not.exist')
     })
 
     it('does not scroll horizontally', () => {
@@ -196,10 +234,130 @@ describe('SiteNavBar', () => {
       cy.viewport(375, 667)
       cy.mountAccessible(<SiteNavBar id="site-nav" revealed />, { pathname: '/lab' })
       cy.contains('button', 'Menu').click()
-      cy.findAllByRole('menuitem').should('have.length', 5)
+      cy.findByRole('list', { name: 'Sections' }).find('a').should('have.length', 5)
       // The panel is portalled to <body>, outside the scaffold's <main> by construction;
-      // axe `region` flags it. Every other rule still runs.
+      // axe `region` flags it (.docs/issues/site-nav/01-axe-region-exclusion-for-portalled-popups.md).
+      // Every other rule still runs.
       cy.checkA11y(undefined, { rules: { region: { enabled: false } } })
+    })
+
+    it('has no axe violations (in flow, desktop)', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar id="site-nav" placement="inline" />, { pathname: '/lab' })
+      cy.get("nav a[aria-current='page']").should('contain.text', 'Lab')
+      cy.checkA11y()
+    })
+
+    it('has no axe violations (in flow, phone panel open)', () => {
+      cy.viewport(375, 667)
+      cy.mountAccessible(<SiteNavBar id="site-nav" placement="inline" />, { pathname: '/lab' })
+      cy.contains('button', 'Menu').click()
+      cy.findByRole('list', { name: 'Sections' }).find('a').should('have.length', 5)
+      // Portalled panel, as above: only `region` is relaxed
+      // (.docs/issues/site-nav/01-axe-region-exclusion-for-portalled-popups.md).
+      cy.checkA11y(undefined, { rules: { region: { enabled: false } } })
+    })
+  })
+
+  describe('in-flow placement (inner pages)', () => {
+    it('is in normal flow, visible with no reveal logic', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar id="site-nav" placement="inline" />, { pathname: '/lab' })
+      cy.get('nav#site-nav')
+        .should('be.visible')
+        .and('have.css', 'position', 'static')
+        .and('not.have.class', 'nav-hidden')
+        .and('not.have.class', 'nav-visible')
+        .and('have.attr', 'aria-label', 'Site navigation')
+      cy.contains('a', 'Dr Nicolas Van Labeke').should('have.css', 'opacity', '1')
+    })
+
+    it('scrolls away with the page', () => {
+      cy.viewport(1280, 500)
+      cy.mountAccessible(
+        <div>
+          <SiteNavBar id="site-nav" placement="inline" />
+          <div className="h-[2000px]" />
+        </div>
+      )
+      cy.get('nav#site-nav').should(($nav) => {
+        expect($nav[0].getBoundingClientRect().top).to.be.gte(0)
+      })
+      cy.scrollTo(0, 800)
+      cy.get('nav#site-nav').should(($nav) => {
+        expect($nav[0].getBoundingClientRect().bottom).to.be.lte(0)
+      })
+    })
+
+    it('aligns with the page content width inside page-wrap', () => {
+      cy.viewport(1440, 800)
+      cy.mountAccessible(<SiteNavBar id="site-nav" placement="inline" />)
+      cy.get('nav#site-nav').should(($nav) => {
+        const rect = $nav[0].getBoundingClientRect()
+        const wrap = $nav[0].parentElement as HTMLElement
+        expect(wrap.className).to.contain('page-wrap')
+        expect(rect.width).to.be.lte(1080 - parseFloat(getComputedStyle(wrap).paddingLeft) * 2 + 1)
+        expect(rect.left).to.be.gt(0)
+      })
+    })
+
+    it('draws a ghost rule under the row, not the pinned bar medium rule', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar id="site-nav" placement="inline" />)
+      cy.get('nav#site-nav')
+        .should('have.class', 'border-b-ghost')
+        .and('not.have.class', 'border-b-medium')
+    })
+
+    it('shows the five items in order with the current section marked', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar placement="inline" />, { pathname: '/engineering' })
+      cy.get('nav ul a').then(($links) => {
+        expect($links.toArray().map((a) => a.textContent)).to.deep.equal(SECTION_ORDER)
+      })
+      cy.get("nav a[aria-current='page']")
+        .should('have.length', 1)
+        .and('contain.text', 'Engineering')
+    })
+
+    it('adds no red and gives every item a 44px target', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar placement="inline" />, { pathname: '/lab' })
+      cy.get('nav *').each(($el) => {
+        const style = getComputedStyle($el[0])
+        expect(style.color, 'color').not.to.equal('rgb(192, 57, 43)')
+        expect(style.borderBottomColor, 'border').not.to.equal('rgb(192, 57, 43)')
+      })
+      cy.get('nav ul a').each(($a) => {
+        expect($a.outerHeight()).to.be.gte(44)
+      })
+    })
+
+    ;[1280, 768, 375].forEach((width) => {
+      it(`does not scroll horizontally at ${width}`, () => {
+        cy.viewport(width, 800)
+        cy.mountAccessible(<SiteNavBar placement="inline" />)
+        cy.document().then((doc) => {
+          expect(doc.documentElement.scrollWidth).to.be.lte(width)
+        })
+      })
+    })
+
+    it('shows name and Menu on a phone and opens the panel under the bar', () => {
+      cy.viewport(375, 667)
+      cy.mountAccessible(<SiteNavBar placement="inline" />, { pathname: '/research' })
+      cy.get('nav ul').should('not.be.visible')
+      cy.contains('button', 'Menu').click()
+      cy.findByRole('list', { name: 'Sections' })
+        .contains('a', 'Research')
+        .should('have.attr', 'aria-current', 'page')
+      cy.get('nav').then(($nav) => {
+        cy.findByRole('dialog', { name: 'Site menu' }).should(($panel) => {
+          expect($panel[0].getBoundingClientRect().top).to.be.gte(
+            $nav[0].getBoundingClientRect().bottom - 1
+          )
+        })
+      })
     })
   })
 })

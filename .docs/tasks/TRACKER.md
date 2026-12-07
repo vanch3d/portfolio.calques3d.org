@@ -330,6 +330,7 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
   - [x] review fixes: revealed prop wording and test
 - [ ] PR B1 — nav mounted in the root layout (flag-guarded), in-flow mode for inner pages, phone panel on a Popover of real links
   - [x] navPlacementFor, in-flow placement
+  - [x] in-flow bar, Popover phone panel
 - [ ] PR B2 — context row in PageShell, leading crumb dropped, ink-current prop (case chapter page), ADR 029 amendment, page-shell E2E
 - [ ] PR C — reading preference store, inline script, Reading control
 - [ ] PR D — shortcut provider, global switch, help dialog
