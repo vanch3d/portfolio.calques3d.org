@@ -343,6 +343,7 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
   - [x] reading preference module (Vitest)
   - [x] ReadingControl over the reading store
   - [x] ReadingPreferenceApplier and reduced-motion CSS in the root layout
+  - [x] Reading popover and phone panel section in the site nav
 - [ ] PR D — shortcut provider, global switch, help dialog
 - [ ] Flag retirement — delete the `siteNav` flag, `LegacySiteNav`, the `SiteNav` selector and the `HomePage.nav_*` strings once the new bar ships (after PR D)
 - [ ] PR 0 — design record (ADRs 030 and 031, comps, surface brief, plan, ticket 20, comps-structure ticket)

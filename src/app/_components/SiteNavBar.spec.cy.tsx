@@ -78,11 +78,11 @@ describe('SiteNavBar', () => {
       cy.get("nav a[href='/case-studies']").should('be.visible')
     })
 
-    it('shows no Menu button, contact item or "···" widget', () => {
+    it('shows no Menu button or contact item, and a glyph-only Reading trigger', () => {
       cy.mountAccessible(<SiteNavBar revealed />)
       cy.contains('button', 'Menu').should('not.be.visible')
       cy.get("a[href='/contact']").should('not.exist')
-      cy.contains('···').should('not.exist')
+      cy.findByRole('button', { name: 'Reading' }).should('be.visible').and('contain.text', '···')
     })
 
     it('marks the current section with aria-current and a heavy ink underline', () => {
@@ -215,7 +215,76 @@ describe('SiteNavBar', () => {
     })
   })
 
+  describe('reading', () => {
+    beforeEach(() => {
+      cy.window().then((win) => {
+        win.localStorage.clear()
+        win.document.documentElement.removeAttribute('data-motion')
+        win.document.documentElement.removeAttribute('data-layout')
+      })
+    })
+
+    it('opens a Reading popover from the "···" trigger on desktop', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.findByRole('button', { name: 'Reading' }).click()
+      cy.findByRole('dialog', { name: 'Reading' }).within(() => {
+        cy.findByRole('radiogroup', { name: 'Motion' }).should('be.visible')
+        cy.findByRole('radiogroup', { name: 'Layout' }).should('be.visible')
+        cy.findByRole('radio', { name: 'Full' }).should('have.attr', 'aria-checked', 'true')
+        cy.findByRole('radio', { name: 'Plain column' }).should('have.attr', 'aria-checked', 'true')
+      })
+    })
+
+    it('applies a choice to <html> and stores it', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.findByRole('button', { name: 'Reading' }).click()
+      cy.findByRole('radio', { name: 'Reduced' }).click()
+      cy.findByRole('radio', { name: 'Narrative' }).click()
+      cy.document().its('documentElement').should('have.attr', 'data-motion', 'reduced')
+      cy.document().its('documentElement').should('have.attr', 'data-layout', 'narrative')
+      cy.window().then((win) => {
+        expect(win.localStorage.getItem('reading-motion')).to.equal('reduced')
+        expect(win.localStorage.getItem('reading-layout')).to.equal('narrative')
+      })
+    })
+
+    it('closes on Escape and returns focus to the trigger', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.findByRole('button', { name: 'Reading' }).click()
+      cy.findByRole('dialog', { name: 'Reading' }).should('be.visible')
+      cy.get('body').type('{esc}')
+      cy.findByRole('dialog', { name: 'Reading' }).should('not.exist')
+      cy.findByRole('button', { name: 'Reading' }).should('have.focus')
+    })
+
+    it('has no "···" trigger on a phone: the Menu panel holds Reading', () => {
+      cy.viewport(375, 667)
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.findByRole('button', { name: 'Reading' }).should('not.exist') // display:none: out of the a11y tree
+      cy.contains('button', 'Menu').click()
+      cy.findByRole('dialog', { name: 'Site menu' }).within(() => {
+        cy.findByRole('heading', { name: 'Reading' }).should('be.visible')
+        cy.findByRole('radiogroup', { name: 'Motion' }).should('be.visible')
+        cy.findByRole('radio', { name: 'Reduced' }).click()
+      })
+      cy.document().its('documentElement').should('have.attr', 'data-motion', 'reduced')
+    })
+  })
+
   describe('accessibility', () => {
+    it('has no axe violations (desktop, Reading popover open)', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar id="site-nav" revealed />, { pathname: '/lab' })
+      cy.findByRole('button', { name: 'Reading' }).click()
+      cy.findByRole('dialog', { name: 'Reading' }).should('be.visible')
+      // Portalled popover: only `region` is relaxed
+      // (.docs/issues/site-nav/01-axe-region-exclusion-for-portalled-popups.md).
+      cy.checkA11y(undefined, { rules: { region: { enabled: false } } })
+    })
+
     it('has no axe violations (desktop, current section)', () => {
       cy.viewport(1280, 800)
       cy.mountAccessible(<SiteNavBar id="site-nav" revealed />, { pathname: '/research' })
@@ -235,6 +304,7 @@ describe('SiteNavBar', () => {
       cy.mountAccessible(<SiteNavBar id="site-nav" revealed />, { pathname: '/lab' })
       cy.contains('button', 'Menu').click()
       cy.findByRole('list', { name: 'Sections' }).find('a').should('have.length', 5)
+      cy.findByRole('heading', { name: 'Reading' }).should('be.visible')
       // The panel is portalled to <body>, outside the scaffold's <main> by construction;
       // axe `region` flags it (.docs/issues/site-nav/01-axe-region-exclusion-for-portalled-popups.md).
       // Every other rule still runs.
