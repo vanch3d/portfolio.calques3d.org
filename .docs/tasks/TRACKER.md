@@ -339,7 +339,8 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
   - [x] PageShell context row, localControls, ADR 029 amendment
   - [x] flag-on page-shell E2E
   - [x] review fixes: only a leading home crumb is dropped
-- [ ] PR C — reading preference store, inline script, Reading control
+- [ ] PR C — reading preference store, applied after hydration, Reading control
+  - [x] reading preference module (Vitest)
 - [ ] PR D — shortcut provider, global switch, help dialog
 - [ ] Flag retirement — delete the `siteNav` flag, `LegacySiteNav`, the `SiteNav` selector and the `HomePage.nav_*` strings once the new bar ships (after PR D)
 - [ ] PR 0 — design record (ADRs 030 and 031, comps, surface brief, plan, ticket 20, comps-structure ticket)
