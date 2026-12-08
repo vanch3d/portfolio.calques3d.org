@@ -336,6 +336,7 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
   - [x] review fixes: focus return through a trigger ref
 - [ ] PR B2 — context row in PageShell, leading crumb dropped, ink-current prop (case chapter page), ADR 029 amendment, page-shell E2E
   - [x] Breadcrumb embedded and ink-current options
+  - [x] PageShell context row, localControls, ADR 029 amendment
 - [ ] PR C — reading preference store, inline script, Reading control
 - [ ] PR D — shortcut provider, global switch, help dialog
 - [ ] Flag retirement — delete the `siteNav` flag, `LegacySiteNav`, the `SiteNav` selector and the `HomePage.nav_*` strings once the new bar ships (after PR D)

@@ -73,7 +73,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       current: cs.title,
       labels: { home: t('home'), list: t('list') },
     }),
-    headerExtra: <CaseStudyProjectLink project={project} projectName={projectName} />,
+    localControls: <CaseStudyProjectLink project={project} projectName={projectName} />,
   }
 
   if (cs.chapters) {
