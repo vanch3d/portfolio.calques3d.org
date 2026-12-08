@@ -74,7 +74,9 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
         hubTitle: cs.title,
         labels: { home: t('home'), list: t('list') },
       })}
-      headerExtra={<CaseStudyProjectLink project={project} projectName={projectName} />}
+      localControls={<CaseStudyProjectLink project={project} projectName={projectName} />}
+      // The chapter rail's current tick carries this page's red.
+      currentCrumbInk={railOn}
       footer={
         <ChapterNav project={project} slug={slug} prev={prev} next={next} hasClosing={hasClosing} />
       }

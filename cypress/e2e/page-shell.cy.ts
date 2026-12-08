@@ -39,6 +39,23 @@ function expectSkipNavFirst() {
   cy.get('main#main-content').should('have.focus')
 }
 
+// The flag is inlined at build time, so the flag-on tests run only against a server started with
+// NEXT_PUBLIC_FLAG_SITE_NAV=true, and Cypress started with --expose SITE_NAV=true.
+const siteNavFlagOn = String(Cypress.expose('SITE_NAV')) === 'true'
+const describeFlagOn = siteNavFlagOn ? describe : describe.skip
+
+// The way back to the home page: the breadcrumb's first crumb, or with the site nav on, the name in its first row.
+function expectWayHome() {
+  cy.get('header nav[aria-label="Breadcrumb"]').should('have.length', 1)
+  if (siteNavFlagOn) {
+    cy.get('header nav[aria-label="Breadcrumb"] a[href="/"]').should('not.exist')
+    cy.get('nav#site-nav a[href="/"]').should('have.length', 1)
+  } else {
+    cy.get('header nav[aria-label="Breadcrumb"] a[href="/"]').should('exist')
+  }
+  cy.get('header nav[aria-label="Breadcrumb"] [aria-current="page"]').should('exist')
+}
+
 describe('page shell', () => {
   beforeEach(() => {
     cy.viewport(1280, 900)
@@ -51,9 +68,7 @@ describe('page shell', () => {
       })
 
       it('has a header with a breadcrumb back to the home page', () => {
-        cy.get('header nav[aria-label="Breadcrumb"]').should('have.length', 1)
-        cy.get('header nav[aria-label="Breadcrumb"] a[href="/"]').should('exist')
-        cy.get('header nav[aria-label="Breadcrumb"] [aria-current="page"]').should('exist')
+        expectWayHome()
       })
 
       it('has exactly one main landmark, and a footer', () => {
@@ -78,9 +93,7 @@ describe('page shell', () => {
     })
 
     it('has a header with a breadcrumb back to the home page', () => {
-      cy.get('header nav[aria-label="Breadcrumb"]').should('have.length', 1)
-      cy.get('header nav[aria-label="Breadcrumb"] a[href="/"]').should('exist')
-      cy.get('header nav[aria-label="Breadcrumb"] [aria-current="page"]').should('exist')
+      expectWayHome()
     })
 
     it('has exactly one main landmark, and a footer', () => {
@@ -103,11 +116,6 @@ describe('page shell', () => {
       expectSkipNavFirst()
     })
   })
-
-  // The flag is inlined at build time, so these run only against a server started with
-  // NEXT_PUBLIC_FLAG_SITE_NAV=true, and Cypress started with --expose SITE_NAV=true.
-  const siteNavFlagOn = String(Cypress.expose('SITE_NAV')) === 'true'
-  const describeFlagOn = siteNavFlagOn ? describe : describe.skip
 
   const NAV_ROUTES: { route: string; current: string | null; status: number }[] = [
     { route: '/research', current: 'Research', status: 200 },
@@ -168,6 +176,67 @@ describe('page shell', () => {
           cy.get('nav#site-nav').should('be.visible')
           cy.checkA11y()
         })
+      })
+    })
+
+    describe('context row', () => {
+      beforeEach(() => {
+        cy.viewport(1280, 900)
+      })
+
+      it('has no leading home crumb, and the current crumb in red', () => {
+        cy.visit('/lab/design-system')
+        cy.get('header nav[aria-label="Breadcrumb"] a[href="/"]').should('not.exist')
+        cy.get('header nav[aria-label="Breadcrumb"] a[href="/lab"]').should('have.length', 1)
+        cy.get('header [data-testid="breadcrumb-current"]')
+          .should('have.attr', 'aria-current', 'page')
+          .and('have.class', 'active-mark')
+      })
+
+      it('puts the design-system section links right of the breadcrumb', () => {
+        cy.visit('/lab/design-system')
+        cy.get('header nav[aria-label="Design system sections"] a').should('have.length', 4)
+        cy.get('header nav[aria-label="Design system sections"]').then(($controls) => {
+          cy.get('header [data-testid="breadcrumb"]').then(($crumbs) => {
+            expect($controls[0].getBoundingClientRect().left).to.be.gte(
+              $crumbs[0].getBoundingClientRect().right
+            )
+          })
+        })
+      })
+
+      it('wraps the section links under the breadcrumb on a phone, inside the viewport', () => {
+        cy.viewport(375, 667)
+        cy.visit('/lab/design-system')
+        cy.get('header nav[aria-label="Design system sections"]').then(($controls) => {
+          cy.get('header [data-testid="breadcrumb"]').then(($crumbs) => {
+            expect($controls[0].getBoundingClientRect().top).to.be.gte(
+              $crumbs[0].getBoundingClientRect().bottom
+            )
+          })
+        })
+        // The page body may be wider (a specimen on this page is); the header must not be.
+        cy.get('header').should(($header) => {
+          expect($header[0].scrollWidth).to.be.lte(375)
+          expect($header[0].getBoundingClientRect().right).to.be.lte(375)
+        })
+      })
+
+      it('shows the project link right of the breadcrumb on a case chapter page', () => {
+        cy.visit('/case-studies/hivemq-edge/design-retro/problem-class')
+        cy.get('header a[href^="/projects/"]').should('have.length', 1)
+      })
+
+      it('draws the current crumb in ink on a case chapter page, so the page has one red', () => {
+        cy.visit('/case-studies/hivemq-edge/design-retro/problem-class')
+        cy.get('header [data-testid="breadcrumb-current"]')
+          .should('have.attr', 'aria-current', 'page')
+          .and('not.have.class', 'active-mark')
+      })
+
+      it('keeps the red current crumb on the case hub page', () => {
+        cy.visit('/case-studies/hivemq-edge/design-retro')
+        cy.get('header [data-testid="breadcrumb-current"]').should('have.class', 'active-mark')
       })
     })
 
