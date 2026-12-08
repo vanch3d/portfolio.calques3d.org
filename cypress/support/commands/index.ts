@@ -99,6 +99,8 @@ Cypress.Commands.add(
 // there, or axe reports duplicate and nested landmarks. The scaffold <main> is
 // swapped for a <div>, its <h1> removed, and both put back when the test ends.
 // The fixture supplies its own <h1>. No hidden h2 is inserted either.
+// A second mountPage in the same test finds the <div> already in place and
+// skips the swap: the first call's restore still runs when the test ends.
 Cypress.Commands.add(
   'mountPage',
   (component: Parameters<typeof cy.mount>[0], routerOptions?: RouterWrapperOptions) => {

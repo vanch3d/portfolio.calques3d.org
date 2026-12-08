@@ -38,6 +38,13 @@ type PageShellProps = {
   children: ReactNode
 }
 
+const HOME_HREF = '/'
+
+/** ADR 030: only a leading crumb that points home is dropped; the site nav's name link is the way home. */
+function withoutLeadingHomeCrumb(items: BreadcrumbItem[]): BreadcrumbItem[] {
+  return items[0]?.href === HOME_HREF ? items.slice(1) : items
+}
+
 export function PageShell({
   breadcrumb,
   localControls,
@@ -61,7 +68,7 @@ export function PageShell({
             <Breadcrumb
               embedded
               // The name in the site row is the home link: a leading "/" crumb would repeat it.
-              items={breadcrumb.items.filter((item) => item.href !== '/')}
+              items={withoutLeadingHomeCrumb(breadcrumb.items)}
               current={breadcrumb.current}
               currentInk={currentCrumbInk}
             />

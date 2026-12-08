@@ -86,6 +86,22 @@ describe('PageShell', () => {
       cy.findByTestId('breadcrumb-current').should('have.text', 'Design system')
     })
 
+    it('drops only a leading home crumb, not a "/" crumb further along the trail', () => {
+      cy.mountPage(
+        <PageShell
+          contextRow
+          breadcrumb={{
+            items: [{ label: 'Lab', href: '/lab' as const }, ITEMS[0]],
+            current: 'Design system',
+          }}
+        >
+          {BODY}
+        </PageShell>
+      )
+      cy.get('header nav[aria-label="Breadcrumb"] a[href="/lab"]').should('have.length', 1)
+      cy.get('header nav[aria-label="Breadcrumb"] a[href="/"]').should('have.length', 1)
+    })
+
     it('shows only the current crumb when the trail is just the home crumb', () => {
       cy.mountPage(
         <PageShell contextRow breadcrumb={{ items: [ITEMS[0]], current: 'Research' }}>
@@ -153,13 +169,16 @@ describe('PageShell', () => {
       })
     })
 
-    it('draws the current crumb in red by default and in ink on request', () => {
+    it('draws the current crumb in red by default', () => {
       cy.mountPage(
         <PageShell contextRow breadcrumb={{ items: ITEMS, current: 'Lab' }}>
           {BODY}
         </PageShell>
       )
       cy.findByTestId('breadcrumb-current').should('have.class', 'active-mark')
+    })
+
+    it('draws the current crumb in ink on request', () => {
       cy.mountPage(
         <PageShell contextRow currentCrumbInk breadcrumb={{ items: ITEMS, current: 'Lab' }}>
           {BODY}

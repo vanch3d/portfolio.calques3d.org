@@ -44,9 +44,12 @@ describe('Breadcrumb', () => {
     cy.findByTestId('breadcrumb').should('have.attr', 'aria-label', 'Breadcrumb')
   })
 
-  it('draws the current crumb in red by default and in ink with currentInk', () => {
+  it('draws the current crumb in red by default', () => {
     cy.mountAccessible(<Breadcrumb items={[]} current="Research" />)
     cy.findByTestId('breadcrumb-current').should('have.class', 'active-mark')
+  })
+
+  it('draws the current crumb in ink with currentInk', () => {
     cy.mountAccessible(<Breadcrumb items={[]} current="Research" currentInk />)
     cy.findByTestId('breadcrumb-current')
       .should('not.have.class', 'active-mark')
