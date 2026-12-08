@@ -3,6 +3,8 @@ import { STIX_Two_Text, Spectral, Space_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages } from 'next-intl/server'
 import { SkipNav } from '@/components/ui/SkipNav'
+import { isFlagEnabled } from '@/lib/flags'
+import { ReadingPreferenceApplier } from './_components/ReadingPreferenceApplier'
 import { SiteNav } from './_components/SiteNav'
 import '@/styles/globals.css'
 
@@ -65,6 +67,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
     >
       <body suppressHydrationWarning>
         <NextIntlClientProvider locale={locale} messages={messages}>
+          {isFlagEnabled('siteNav') ? <ReadingPreferenceApplier /> : null}
           <SkipNav />
           <SiteNav id="site-nav" mount="layout" />
           {children}
