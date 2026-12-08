@@ -501,6 +501,15 @@
     "section_publications": "Publications",
     "section_lab": "Lab"
   },
+  "ReadingControl": {
+    "motion_label": "Motion",
+    "motion_full": "Full",
+    "motion_reduced": "Reduced",
+    "layout_label": "Layout",
+    "layout_narrative": "Narrative",
+    "layout_plain": "Plain column",
+    "layout_note": "No page uses the layout setting yet. It is saved for when one does."
+  },
   "LabNavAtoms": {
     "nav_item_heading": "NavItem",
     "nav_item_intro": "The site-row item: NavLink at the 44px tap size, plus a home variant for the display-italic name. The current section takes aria-current=page and a heavy ink underline, never red.",
