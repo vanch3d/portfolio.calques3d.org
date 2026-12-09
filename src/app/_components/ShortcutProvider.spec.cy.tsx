@@ -7,7 +7,7 @@
  */
 
 import { useState } from 'react'
-import { useShortcut } from '@/lib/hooks/shortcut-context'
+import { useShortcut } from '@/lib/hooks/useShortcut'
 import { useReadingPreference } from '@/lib/hooks/useReadingPreference'
 import { ShortcutProvider } from './ShortcutProvider'
 
@@ -64,7 +64,7 @@ describe('ShortcutProvider', () => {
     cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).within(() => {
       cy.findByRole('heading', { name: 'On every page' }).should('be.visible')
       cy.contains('dt', '?').should('be.visible')
-      cy.contains('dd', 'Show this list').should('be.visible')
+      cy.contains('dd', 'Show or hide this list').should('be.visible')
     })
   })
 
@@ -93,6 +93,29 @@ describe('ShortcutProvider', () => {
     cy.findByRole('dialog').should('be.visible')
     cy.get('body').type('b')
     cy.findByTestId('count').should('have.text', '0')
+  })
+
+  it('closes the list on a second "?" and returns focus to where it was', () => {
+    cy.mountAccessible(<PageWithoutSurface />)
+    cy.findByRole('button', { name: 'Focus target' }).focus()
+    cy.get('body').type('?')
+    cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).should('be.visible')
+    cy.get('body').type('?')
+    cy.findByRole('dialog').should('not.exist')
+    cy.findByRole('button', { name: 'Focus target' }).should('have.focus')
+  })
+
+  it('does nothing while another modal dialog is open', () => {
+    cy.mountAccessible(
+      <ShortcutProvider>
+        <div role="dialog" aria-modal="true" aria-label="Other modal">
+          <button type="button">Inside the modal</button>
+        </div>
+      </ShortcutProvider>
+    )
+    cy.findByRole('button', { name: 'Inside the modal' }).focus()
+    cy.get('body').type('?')
+    cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).should('not.exist')
   })
 
   it('ignores a key typed into a field', () => {

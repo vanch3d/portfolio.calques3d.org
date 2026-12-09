@@ -11,7 +11,7 @@ import { useId } from 'react'
 import { useTranslations } from 'next-intl'
 import { DialogContent, DialogRoot } from '@/components/ui/Dialog'
 import { SectionLabel } from '@/components/ui/SectionLabel'
-import { useShortcutContext } from '@/lib/hooks/shortcut-context'
+import { useShortcutContext } from '@/lib/hooks/useShortcut'
 import { useReadingPreference } from '@/lib/hooks/useReadingPreference'
 import type { ShortcutEntry } from '@/lib/shortcuts'
 
@@ -52,13 +52,9 @@ function ShortcutGroup({ heading, entries, empty }: ShortcutGroupProps) {
   )
 }
 
-type ShortcutListProps = {
-  globalEntries: readonly ShortcutEntry[]
-}
-
-export function ShortcutList({ globalEntries }: ShortcutListProps) {
+export function ShortcutList() {
   const t = useTranslations('ShortcutList')
-  const { entries, listOpen, setListOpen } = useShortcutContext()
+  const { entries, globalEntries, listOpen, setListOpen } = useShortcutContext()
   const { shortcuts } = useReadingPreference()
 
   return (

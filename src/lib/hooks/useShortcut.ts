@@ -12,8 +12,10 @@ import type { ShortcutEntry } from '@/lib/shortcuts'
 type ShortcutContextValue = {
   /** Registers an entry; returns the function that removes it. */
   register: (entry: ShortcutEntry) => () => void
-  /** The entries surfaces have registered, in order. The global list key is not among them. */
+  /** The entries surfaces have registered, in order. The global entries are not among them. */
   entries: readonly ShortcutEntry[]
+  /** The keys that work on every page, listed first in the dialog. */
+  globalEntries: readonly ShortcutEntry[]
   listOpen: boolean
   setListOpen: (open: boolean) => void
 }
@@ -26,19 +28,12 @@ export function useShortcutContext(): ShortcutContextValue {
   return value
 }
 
-/** Opens and closes the shortcut list dialog. */
-export function useShortcutList() {
-  const { listOpen, setListOpen } = useShortcutContext()
-  return { listOpen, setListOpen }
-}
-
-type UseShortcutOptions = Omit<ShortcutEntry, 'run'> & { run: () => void }
-
 /**
  * Registers a shortcut for as long as the calling component is mounted. `run` may change on every
- * render without re-registering; a change of id, key or label does re-register.
+ * render without re-registering; a change of id, key or label does re-register. No surface calls
+ * it yet: it is the API the next surfaces use.
  */
-export function useShortcut({ id, key, label, run }: UseShortcutOptions) {
+export function useShortcut({ id, key, label, run }: ShortcutEntry) {
   const { register } = useShortcutContext()
   const runRef = useRef(run)
 

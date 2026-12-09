@@ -3,13 +3,14 @@
 /**
  * ShortcutsControl — the Shortcuts section of the site nav: the global on/off switch (WCAG 2.1.4,
  * single-character shortcuts must be switchable) and a button that opens the list. The switch
- * state is the reading store's `shortcuts` setting (ADR 031). Strings: ShortcutsControl namespace.
+ * state is the reading store's `shortcuts` setting (ADR 031). The hint is a polite live region,
+ * so a change of the switch is announced. Strings: ShortcutsControl namespace.
  */
 
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 import { Switch } from '@/components/ui/Switch'
-import { useShortcutList } from '@/lib/hooks/shortcut-context'
+import { useShortcutContext } from '@/lib/hooks/useShortcut'
 import { useReadingPreference } from '@/lib/hooks/useReadingPreference'
 
 type ShortcutsControlProps = {
@@ -20,7 +21,7 @@ type ShortcutsControlProps = {
 export function ShortcutsControl({ onShowList }: ShortcutsControlProps) {
   const t = useTranslations('ShortcutsControl')
   const { shortcuts, setShortcuts } = useReadingPreference()
-  const { setListOpen } = useShortcutList()
+  const { setListOpen } = useShortcutContext()
 
   return (
     <div className="flex flex-col gap-sm">
@@ -38,7 +39,7 @@ export function ShortcutsControl({ onShowList }: ShortcutsControlProps) {
       >
         {t('show_list')}
       </Button>
-      <p className="text-caption text-ink-secondary">
+      <p aria-live="polite" className="text-caption text-ink-secondary">
         {shortcuts === 'on' ? t('hint_on') : t('hint_off')}
       </p>
     </div>

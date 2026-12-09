@@ -59,9 +59,27 @@ describeFlagOn('keyboard shortcuts (siteNav on)', () => {
     openPopover()
     cy.findByRole('button', { name: 'Show list' }).click()
     cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).within(() => {
-      cy.contains('dd', 'Show this list').should('be.visible')
+      cy.contains('dd', 'Show or hide this list').should('be.visible')
       cy.contains('This page has no shortcuts of its own.').should('be.visible')
     })
+  })
+
+  it('closes the list on a second "?"', () => {
+    visitHydrated('/research')
+    cy.get('body').type('?')
+    cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).should('be.visible')
+    cy.get('body').type('?')
+    cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).should('not.exist')
+  })
+
+  it('returns focus to the "···" trigger when the list opened from the popover closes', () => {
+    visitHydrated('/research')
+    openPopover()
+    cy.findByRole('button', { name: 'Show list' }).click()
+    cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).should('be.visible')
+    cy.get('body').type('{esc}')
+    cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).should('not.exist')
+    cy.findByRole('button', { name: 'Reading and shortcuts' }).should('have.focus')
   })
 
   it('does nothing on "?" once shortcuts are switched off, and keeps that after a reload', () => {

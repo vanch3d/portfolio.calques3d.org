@@ -3,17 +3,24 @@
 /**
  * ShortcutProvider — owns the one keydown listener and the shortcut list dialog (ADR 031).
  * Mounted once in the root layout, behind the siteNav flag. Surfaces add their own keys with
- * `useShortcut`; the global "?" opens the list. Nothing fires while the global switch is off,
- * while the list is open, or while the visitor types in a field (see `resolveShortcut`).
- * Strings: ShortcutList namespace.
+ * `useShortcut`; the global "?" opens the list, and closes it again while it is open. Nothing
+ * else fires while the global switch is off, while the list is open, while another modal is
+ * open, or while the visitor types in a field (see `resolveShortcut`).
+ * Strings: ShortcutProvider namespace.
  */
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
-import { ShortcutContext } from '@/lib/hooks/shortcut-context'
+import { ShortcutContext } from '@/lib/hooks/useShortcut'
 import { useReadingPreference } from '@/lib/hooks/useReadingPreference'
-import { LIST_SHORTCUT_KEY, resolveShortcut, withEntry, withoutEntry } from '@/lib/shortcuts'
+import {
+  hasOpenModal,
+  LIST_SHORTCUT_KEY,
+  resolveShortcut,
+  withEntry,
+  withoutEntry,
+} from '@/lib/shortcuts'
 import type { ShortcutEntry } from '@/lib/shortcuts'
 import { ShortcutList } from './ShortcutList'
 
@@ -22,7 +29,7 @@ type ShortcutProviderProps = {
 }
 
 export function ShortcutProvider({ children }: ShortcutProviderProps) {
-  const t = useTranslations('ShortcutList')
+  const t = useTranslations('ShortcutProvider')
   const { shortcuts } = useReadingPreference()
   const [entries, setEntries] = useState<readonly ShortcutEntry[]>([])
   const [listOpen, setListOpen] = useState(false)
@@ -32,37 +39,40 @@ export function ShortcutProvider({ children }: ShortcutProviderProps) {
     return () => setEntries((current) => withoutEntry(current, entry))
   }, [])
 
-  const listEntry = useMemo<ShortcutEntry>(
-    () => ({
-      id: 'shortcut-list',
-      key: LIST_SHORTCUT_KEY,
-      label: t('global_list'),
-      run: () => setListOpen(true),
-    }),
+  const globalEntries = useMemo<readonly ShortcutEntry[]>(
+    () => [
+      {
+        id: 'shortcut-list',
+        key: LIST_SHORTCUT_KEY,
+        label: t('global_list'),
+        run: () => setListOpen((open) => !open),
+      },
+    ],
     [t]
   )
 
   useEffect(() => {
-    if (listOpen) return
     function onKeyDown(event: KeyboardEvent) {
-      const entry = resolveShortcut(event, [listEntry, ...entries], shortcuts === 'on')
+      const modalElsewhere = !listOpen && hasOpenModal(document)
+      const active = listOpen ? globalEntries : [...globalEntries, ...entries]
+      const entry = resolveShortcut(event, active, shortcuts === 'on' && !modalElsewhere)
       if (!entry) return
       event.preventDefault()
       entry.run()
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [entries, listEntry, listOpen, shortcuts])
+  }, [entries, globalEntries, listOpen, shortcuts])
 
   const value = useMemo(
-    () => ({ register, entries, listOpen, setListOpen }),
-    [register, entries, listOpen]
+    () => ({ register, entries, globalEntries, listOpen, setListOpen }),
+    [register, entries, globalEntries, listOpen]
   )
 
   return (
     <ShortcutContext value={value}>
       {children}
-      <ShortcutList globalEntries={[listEntry]} />
+      <ShortcutList />
     </ShortcutContext>
   )
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { isTypingTarget, resolveShortcut, withEntry, withoutEntry } from './shortcuts'
+import { hasOpenModal, isTypingTarget, resolveShortcut, withEntry, withoutEntry } from './shortcuts'
 import type { ShortcutEntry } from './shortcuts'
 
 function entry(id: string, key: string): ShortcutEntry {
@@ -12,7 +12,9 @@ function keyEvent(key: string, overrides: Partial<Parameters<typeof resolveShort
     ctrlKey: false,
     metaKey: false,
     altKey: false,
+    shiftKey: false,
     repeat: false,
+    isComposing: false,
     defaultPrevented: false,
     target: { tagName: 'BODY' },
     ...overrides,
@@ -25,6 +27,16 @@ describe('isTypingTarget', () => {
     expect(isTypingTarget({ tagName: 'textarea' })).toBe(true)
     expect(isTypingTarget({ tagName: 'SELECT' })).toBe(true)
     expect(isTypingTarget({ tagName: 'DIV', isContentEditable: true })).toBe(true)
+  })
+
+  it('is true for custom widgets with role textbox or combobox', () => {
+    const withRole = (role: string) => ({
+      tagName: 'DIV',
+      getAttribute: (name: string) => (name === 'role' ? role : null),
+    })
+    expect(isTypingTarget(withRole('textbox'))).toBe(true)
+    expect(isTypingTarget(withRole('combobox'))).toBe(true)
+    expect(isTypingTarget(withRole('button'))).toBe(false)
   })
 
   it('is false for other elements and for non-elements', () => {
@@ -61,6 +73,26 @@ describe('resolveShortcut', () => {
     expect(resolveShortcut(keyEvent('n', { defaultPrevented: true }), [next], true)).toBeUndefined()
   })
 
+  it('ignores keys while an IME is composing', () => {
+    expect(resolveShortcut(keyEvent('n', { isComposing: true }), [next], true)).toBeUndefined()
+  })
+
+  it('ignores keys typed into a role=textbox or role=combobox widget', () => {
+    const widget = { tagName: 'DIV', getAttribute: () => 'combobox' }
+    expect(resolveShortcut(keyEvent('n', { target: widget }), [next], true)).toBeUndefined()
+  })
+
+  it('matches a lower-case letter entry with Caps Lock on, but not with Shift held', () => {
+    expect(resolveShortcut(keyEvent('N'), [next], true)).toBe(next)
+    expect(resolveShortcut(keyEvent('N', { shiftKey: true }), [next], true)).toBeUndefined()
+  })
+
+  it('matches a capital-letter entry only on the capital', () => {
+    const capital = entry('capital', 'N')
+    expect(resolveShortcut(keyEvent('N', { shiftKey: true }), [capital], true)).toBe(capital)
+    expect(resolveShortcut(keyEvent('n'), [capital], true)).toBeUndefined()
+  })
+
   it('ignores keys typed into a field', () => {
     const typing = keyEvent('n', { target: { tagName: 'INPUT' } })
     expect(resolveShortcut(typing, [next], true)).toBeUndefined()
@@ -69,6 +101,16 @@ describe('resolveShortcut', () => {
   it('takes the first entry when two share a key', () => {
     const other = entry('other', '?')
     expect(resolveShortcut(keyEvent('?'), [list, other], true)).toBe(list)
+  })
+})
+
+describe('hasOpenModal', () => {
+  it('is true when the document holds an aria-modal element or an open dialog', () => {
+    expect(hasOpenModal({ querySelector: () => ({}) as Element })).toBe(true)
+  })
+
+  it('is false when nothing modal is open', () => {
+    expect(hasOpenModal({ querySelector: () => null })).toBe(false)
   })
 })
 

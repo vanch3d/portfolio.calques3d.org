@@ -61,6 +61,13 @@ export default async function RootLayout({ children }: RootLayoutProps) {
   const locale = await getLocale()
   const messages = await getMessages()
   const siteNav = isFlagEnabled('siteNav')
+  // The shortcut controls in the nav need ShortcutProvider, so they render only with the flag on.
+  const page = (
+    <>
+      <SiteNav id="site-nav" mount="layout" />
+      {children}
+    </>
+  )
 
   return (
     <html
@@ -71,17 +78,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         <NextIntlClientProvider locale={locale} messages={messages}>
           {siteNav ? <ReadingPreferenceApplier /> : null}
           <SkipNav />
-          {siteNav ? (
-            <ShortcutProvider>
-              <SiteNav id="site-nav" mount="layout" />
-              {children}
-            </ShortcutProvider>
-          ) : (
-            <>
-              <SiteNav id="site-nav" mount="layout" />
-              {children}
-            </>
-          )}
+          {siteNav ? <ShortcutProvider>{page}</ShortcutProvider> : page}
         </NextIntlClientProvider>
       </body>
     </html>

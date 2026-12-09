@@ -8,11 +8,32 @@
  */
 
 import { useId } from 'react'
+import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { cn } from '@/lib/utils'
 import { ReadingControl } from './ReadingControl'
 import { ShortcutsControl } from './ShortcutsControl'
+
+type NavSettingsSectionProps = {
+  title: string
+  headingAs: 'h2' | 'h3'
+  className?: string
+  children: ReactNode
+}
+
+function NavSettingsSection({ title, headingAs, className, children }: NavSettingsSectionProps) {
+  const headingId = useId()
+
+  return (
+    <section aria-labelledby={headingId} className={cn('flex flex-col gap-sm', className)}>
+      <SectionLabel as={headingAs} id={headingId}>
+        {title}
+      </SectionLabel>
+      {children}
+    </section>
+  )
+}
 
 type NavSettingsProps = {
   /** Heading level of the section labels: h3 under the popover title, h2 in the phone panel. */
@@ -29,26 +50,23 @@ export function NavSettings({
   onShowList,
 }: NavSettingsProps) {
   const t = useTranslations('SiteNav')
-  const readingId = useId()
-  const shortcutsId = useId()
 
   return (
     <div className={className}>
-      <section aria-labelledby={readingId} className={cn('flex flex-col gap-sm', sectionClassName)}>
-        <SectionLabel as={headingAs} id={readingId}>
-          {t('reading_title')}
-        </SectionLabel>
-        <ReadingControl />
-      </section>
-      <section
-        aria-labelledby={shortcutsId}
-        className={cn('flex flex-col gap-sm', sectionClassName)}
+      <NavSettingsSection
+        title={t('reading_title')}
+        headingAs={headingAs}
+        className={sectionClassName}
       >
-        <SectionLabel as={headingAs} id={shortcutsId}>
-          {t('shortcuts_title')}
-        </SectionLabel>
+        <ReadingControl />
+      </NavSettingsSection>
+      <NavSettingsSection
+        title={t('shortcuts_title')}
+        headingAs={headingAs}
+        className={sectionClassName}
+      >
         <ShortcutsControl onShowList={onShowList} />
-      </section>
+      </NavSettingsSection>
     </div>
   )
 }

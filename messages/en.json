@@ -511,11 +511,13 @@
     "hint_on": "Press ? on any page to open the list.",
     "hint_off": "Shortcuts are off. No key does anything until you turn them on."
   },
+  "ShortcutProvider": {
+    "global_list": "Show or hide this list"
+  },
   "ShortcutList": {
     "title": "Keyboard shortcuts",
     "off_note": "Shortcuts are switched off, so none of these keys does anything. Turn them on in the “···” panel.",
     "global_heading": "On every page",
-    "global_list": "Show this list",
     "local_heading": "On this page",
     "local_empty": "This page has no shortcuts of its own."
   },

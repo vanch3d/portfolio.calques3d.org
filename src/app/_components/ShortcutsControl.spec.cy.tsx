@@ -5,10 +5,13 @@
  * calls `onShowList` first; the list says when shortcuts are off; the hint follows the switch; axe.
  */
 
+import type { ComponentProps } from 'react'
 import { ShortcutProvider } from './ShortcutProvider'
 import { ShortcutsControl } from './ShortcutsControl'
 
-function Fixture({ onShowList }: { onShowList?: () => void }) {
+type FixtureProps = ComponentProps<typeof ShortcutsControl>
+
+function Fixture({ onShowList }: FixtureProps) {
   return (
     <ShortcutProvider>
       <div className="p-md">
@@ -61,13 +64,20 @@ describe('ShortcutsControl', () => {
     cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).should('be.visible')
   })
 
+  it('announces the hint politely when the switch changes', () => {
+    cy.mountAccessible(<Fixture />)
+    cy.contains('p', 'Press ? on any page').should('have.attr', 'aria-live', 'polite')
+    cy.findByRole('switch', { name: 'Keyboard shortcuts' }).click()
+    cy.contains('p', 'Shortcuts are off.').should('have.attr', 'aria-live', 'polite')
+  })
+
   it('lists the shortcuts even when they are off, and says they are off', () => {
     cy.mountAccessible(<Fixture />)
     cy.findByRole('switch', { name: 'Keyboard shortcuts' }).click()
     cy.findByRole('button', { name: 'Show list' }).click()
     cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).within(() => {
       cy.contains('Shortcuts are switched off').should('be.visible')
-      cy.contains('dd', 'Show this list').should('be.visible')
+      cy.contains('dd', 'Show or hide this list').should('be.visible')
     })
   })
 
