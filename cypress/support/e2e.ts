@@ -34,3 +34,17 @@ Cypress.on('window:before:load', (win) => {
   `
   win.document.documentElement.appendChild(style)
 })
+
+// ─── ResizeObserver loop notification ─────────────────────────────────────────
+//
+// Chromium reports "ResizeObserver loop completed with undelivered notifications" as a window
+// error when an observer's callback changes layout that another observer watches. It is a
+// notification, not a failure: nothing is lost and the page renders correctly (confirmed in a real
+// browser with no page error). The popover positioner triggers it when the site menu panel is
+// taller than the viewport and falls back to its max-height. Only that message is ignored; any
+// other uncaught exception still fails the test. Remove this when the panel is redesigned
+// (.docs/issues/site-nav/06-nav-settings-panel-too-tall-on-small-viewports.md).
+Cypress.on('uncaught:exception', (error) => {
+  if (error.message.includes('ResizeObserver loop')) return false
+  return true
+})
