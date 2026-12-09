@@ -236,6 +236,18 @@ describe('SiteNavBar', () => {
       })
     })
 
+    it('draws the "···" trigger as selected (ink fill) while the popover is open', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.findByRole('button', { name: 'Reading' })
+        .should('have.attr', 'aria-expanded', 'false')
+        .and('not.have.css', 'background-color', 'rgb(42, 42, 42)')
+        .click()
+      cy.findByRole('button', { name: 'Reading' })
+        .should('have.attr', 'aria-expanded', 'true')
+        .and('have.css', 'background-color', 'rgb(42, 42, 42)')
+    })
+
     it('applies a choice to <html> and stores it', () => {
       cy.viewport(1280, 800)
       cy.mountAccessible(<SiteNavBar revealed />)

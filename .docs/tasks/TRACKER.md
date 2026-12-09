@@ -345,6 +345,7 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
   - [x] ReadingPreferenceApplier and reduced-motion CSS in the root layout
   - [x] Reading popover and phone panel section in the site nav
   - [x] reading preference E2E
+  - [x] review fixes: typed narrowing, one commitReading, popup named by its title
   - Follow-ups: `.docs/issues/site-nav/05-ct-specs-read-the-siteNav-flag-from-env-local.md`
 - [ ] PR D — shortcut provider, global switch, help dialog
 - [ ] Flag retirement — delete the `siteNav` flag, `LegacySiteNav`, the `SiteNav` selector and the `HomePage.nav_*` strings once the new bar ships (after PR D)

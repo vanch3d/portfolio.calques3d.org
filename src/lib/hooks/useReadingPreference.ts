@@ -4,16 +4,14 @@
  * useReadingPreference — the client store for the reading preference (ADR 031).
  *
  * The source of truth in the page is the pair of attributes on <html>, set once the page has
- * hydrated by ReadingPreferenceApplier. This hook reads them back and, on a change, writes
- * localStorage and the attributes together, then tells every subscriber. The server snapshot is
- * the default reading, so the first render matches the static HTML.
+ * hydrated by ReadingPreferenceApplier. This hook reads them back and, on a change, persists the
+ * setting and commits the new reading to the page, which notifies every subscriber. The server
+ * snapshot is the default reading, so the first render matches the static HTML.
  */
 
 import { useCallback, useSyncExternalStore } from 'react'
 import {
-  applyReading,
-  LAYOUT_KEY,
-  MOTION_KEY,
+  commitReading,
   READING_CHANGE_EVENT,
   readingFromAttributes,
   SERVER_READING,
@@ -39,21 +37,14 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener(READING_CHANGE_EVENT, onChange)
 }
 
-function change(key: typeof MOTION_KEY | typeof LAYOUT_KEY, value: Motion | Layout) {
-  storeReading(key, value) // when storage is blocked the attribute still changes for this visit
-  const current = readSnapshot()
-  applyReading(
-    document.documentElement,
-    key === MOTION_KEY
-      ? { ...current, motion: value as Motion }
-      : { ...current, layout: value as Layout }
-  )
-  window.dispatchEvent(new Event(READING_CHANGE_EVENT))
+function change(update: Partial<Reading>) {
+  storeReading(update) // when storage is blocked the attributes still change for this visit
+  commitReading({ ...readSnapshot(), ...update })
 }
 
 export function useReadingPreference() {
   const reading = useSyncExternalStore(subscribe, readSnapshot, () => SERVER_READING)
-  const setMotion = useCallback((value: Motion) => change(MOTION_KEY, value), [])
-  const setLayout = useCallback((value: Layout) => change(LAYOUT_KEY, value), [])
+  const setMotion = useCallback((motion: Motion) => change({ motion }), [])
+  const setLayout = useCallback((layout: Layout) => change({ layout }), [])
   return { ...reading, setMotion, setLayout }
 }

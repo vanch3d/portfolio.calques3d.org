@@ -10,8 +10,7 @@
 import { useTranslations } from 'next-intl'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { useReadingPreference } from '@/lib/hooks/useReadingPreference'
-import { LAYOUT_VALUES, MOTION_VALUES } from '@/lib/reading-preference'
-import type { Layout, Motion } from '@/lib/reading-preference'
+import { isLayout, isMotion, LAYOUT_VALUES, MOTION_VALUES } from '@/lib/reading-preference'
 
 export function ReadingControl() {
   const t = useTranslations('ReadingControl')
@@ -22,13 +21,17 @@ export function ReadingControl() {
       <SegmentedControl
         label={t('motion_label')}
         value={motion}
-        onValueChange={(value) => setMotion(value as Motion)}
+        onValueChange={(value) => {
+          if (typeof value === 'string' && isMotion(value)) setMotion(value)
+        }}
         options={MOTION_VALUES.map((value) => ({ value, label: t(`motion_${value}`) }))}
       />
       <SegmentedControl
         label={t('layout_label')}
         value={layout}
-        onValueChange={(value) => setLayout(value as Layout)}
+        onValueChange={(value) => {
+          if (typeof value === 'string' && isLayout(value)) setLayout(value)
+        }}
         options={LAYOUT_VALUES.map((value) => ({ value, label: t(`layout_${value}`) }))}
       />
       <p className="text-caption text-ink-secondary">{t('layout_note')}</p>

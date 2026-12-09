@@ -1,9 +1,13 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   applyReading,
+  commitReading,
+  isLayout,
+  isMotion,
   LAYOUT_KEY,
   loadReading,
   MOTION_KEY,
+  READING_CHANGE_EVENT,
   readingFromAttributes,
   REDUCED_MOTION_QUERY,
   resolveReading,
@@ -121,9 +125,47 @@ describe('SERVER_READING', () => {
   })
 })
 
+describe('isMotion and isLayout', () => {
+  it('accept only the known values', () => {
+    expect(isMotion('reduced')).toBe(true)
+    expect(isMotion('narrative')).toBe(false)
+    expect(isLayout('plain')).toBe(true)
+    expect(isLayout('full')).toBe(false)
+    expect(isLayout('')).toBe(false)
+  })
+})
+
 describe('storeReading', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
   it('returns false instead of throwing when storage is unavailable', () => {
     // Vitest runs in Node: there is no window, which is the same "unavailable" path.
-    expect(storeReading(MOTION_KEY, 'reduced')).toBe(false)
+    expect(storeReading({ motion: 'reduced' })).toBe(false)
+  })
+
+  it('writes only the settings it is given', () => {
+    const setItem = vi.fn()
+    vi.stubGlobal('window', { localStorage: { setItem } })
+    expect(storeReading({ layout: 'narrative' })).toBe(true)
+    expect(setItem).toHaveBeenCalledTimes(1)
+    expect(setItem).toHaveBeenCalledWith(LAYOUT_KEY, 'narrative')
+  })
+})
+
+describe('commitReading', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('sets the attributes on <html> and announces the change on window', () => {
+    const attributes: Record<string, string> = {}
+    const events: string[] = []
+    vi.stubGlobal('document', {
+      documentElement: {
+        setAttribute: (name: string, value: string) => (attributes[name] = value),
+      },
+    })
+    vi.stubGlobal('window', { dispatchEvent: (event: Event) => events.push(event.type) })
+    commitReading({ motion: 'reduced', layout: 'narrative' })
+    expect(attributes).toEqual({ 'data-motion': 'reduced', 'data-layout': 'narrative' })
+    expect(events).toEqual([READING_CHANGE_EVENT])
   })
 })

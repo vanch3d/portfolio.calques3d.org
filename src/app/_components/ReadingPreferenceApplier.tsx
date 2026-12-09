@@ -9,12 +9,11 @@
  */
 
 import { useLayoutEffect } from 'react'
-import { applyReading, loadReading, READING_CHANGE_EVENT } from '@/lib/reading-preference'
+import { commitReading, loadReading } from '@/lib/reading-preference'
 
 export function ReadingPreferenceApplier() {
   useLayoutEffect(() => {
-    applyReading(document.documentElement, loadReading(window))
-    window.dispatchEvent(new Event(READING_CHANGE_EVENT))
+    commitReading(loadReading(window))
   }, [])
 
   return null

@@ -7,7 +7,7 @@
  * `placement="inline"` (every other route): normal flow inside `page-wrap`, scrolls away,
  * always visible. From md: name and five section items. Below md: name and a Menu button
  * opening a non-modal Popover panel of 44px rows, then the Reading section. From md the "···"
- * trigger opens a Reading popover instead (ReadingControl; PR D adds Shortcuts to both).
+ * trigger opens a Reading popover instead (ReadingControl).
  * The current section carries aria-current and a heavy ink rule, never red.
  * Strings: SiteNav namespace.
  */
@@ -54,7 +54,7 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
   const navRef = useRef<HTMLElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const moreRef = useRef<HTMLButtonElement>(null)
+  const readingTriggerRef = useRef<HTMLButtonElement>(null)
   const readingHeadingId = useId()
   const inline = placement === 'inline'
 
@@ -103,14 +103,16 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
         ))}
       </ul>
 
-      <PopoverRoot onOpenChange={(open, details) => returnFocus(moreRef, open, details)}>
-        <PopoverTrigger ref={moreRef} aria-label={t('more_label')} className="max-md:hidden">
+      <PopoverRoot onOpenChange={(open, details) => returnFocus(readingTriggerRef, open, details)}>
+        <PopoverTrigger
+          ref={readingTriggerRef}
+          aria-label={t('more_label')}
+          className="max-md:hidden"
+        >
           <span aria-hidden="true">{t('more_glyph')}</span>
         </PopoverTrigger>
-        <PopoverContent
-          aria-label={t('more_label')}
-          className="flex flex-col gap-sm p-md max-md:hidden" // desktop only: below md the Menu panel holds Reading
-        >
+        <PopoverContent className="flex flex-col gap-sm p-md max-md:hidden">
+          {/* Desktop only: below md the Menu panel holds Reading. The popup is named by its title. */}
           <PopoverTitle>{t('reading_title')}</PopoverTitle>
           <ReadingControl />
         </PopoverContent>

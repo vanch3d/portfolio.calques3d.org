@@ -78,12 +78,31 @@ export function readingFromAttributes(motion: string | null, layout: string | nu
   }
 }
 
-/** Writes one setting. Returns false when storage is unavailable; the attribute still changes. */
-export function storeReading(key: typeof MOTION_KEY | typeof LAYOUT_KEY, value: string): boolean {
+export function isMotion(value: string): value is Motion {
+  return pick(MOTION_VALUES, value) !== undefined
+}
+
+export function isLayout(value: string): value is Layout {
+  return pick(LAYOUT_VALUES, value) !== undefined
+}
+
+/** Persists the settings given. Returns false when storage is unavailable; the attributes still change. */
+export function storeReading(update: Partial<Reading>): boolean {
   try {
-    window.localStorage.setItem(key, value)
+    if (update.motion) window.localStorage.setItem(MOTION_KEY, update.motion)
+    if (update.layout) window.localStorage.setItem(LAYOUT_KEY, update.layout)
     return true
   } catch {
     return false
   }
+}
+
+/**
+ * Applies a reading to <html> and tells everything mounted that it changed, by dispatching
+ * READING_CHANGE_EVENT on window. The one place that pairs the two, so the applier and the
+ * store hook cannot drift on the protocol.
+ */
+export function commitReading(reading: Reading): void {
+  applyReading(document.documentElement, reading)
+  window.dispatchEvent(new Event(READING_CHANGE_EVENT))
 }
