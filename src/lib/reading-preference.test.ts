@@ -4,6 +4,7 @@ import {
   commitReading,
   isLayout,
   isMotion,
+  isShortcuts,
   LAYOUT_KEY,
   loadReading,
   MOTION_KEY,
@@ -12,6 +13,7 @@ import {
   REDUCED_MOTION_QUERY,
   resolveReading,
   SERVER_READING,
+  SHORTCUTS_KEY,
   storeReading,
 } from './reading-preference'
 
@@ -43,7 +45,11 @@ function fakeWindow(options: {
 
 describe('resolveReading', () => {
   it('defaults to full motion and the plain column', () => {
-    expect(resolveReading(reader({}), false)).toEqual({ motion: 'full', layout: 'plain' })
+    expect(resolveReading(reader({}), false)).toEqual({
+      motion: 'full',
+      layout: 'plain',
+      shortcuts: 'on',
+    })
   })
 
   it('follows prefers-reduced-motion when no motion is stored', () => {
@@ -58,23 +64,40 @@ describe('resolveReading', () => {
     expect(resolveReading(reader({ [LAYOUT_KEY]: 'narrative' }), false).layout).toBe('narrative')
   })
 
+  it('reads a stored shortcuts choice, and defaults to on', () => {
+    expect(resolveReading(reader({ [SHORTCUTS_KEY]: 'off' }), false).shortcuts).toBe('off')
+    expect(resolveReading(reader({}), false).shortcuts).toBe('on')
+  })
+
   it('ignores values it does not know', () => {
-    const stored = { [MOTION_KEY]: 'sideways', [LAYOUT_KEY]: 'grid' }
-    expect(resolveReading(reader(stored), false)).toEqual({ motion: 'full', layout: 'plain' })
+    const stored = { [MOTION_KEY]: 'sideways', [LAYOUT_KEY]: 'grid', [SHORTCUTS_KEY]: 'maybe' }
+    expect(resolveReading(reader(stored), false)).toEqual({
+      motion: 'full',
+      layout: 'plain',
+      shortcuts: 'on',
+    })
   })
 
   it('falls back to the defaults when storage throws', () => {
     const blocked = () => {
       throw new Error('blocked')
     }
-    expect(resolveReading(blocked, true)).toEqual({ motion: 'reduced', layout: 'plain' })
+    expect(resolveReading(blocked, true)).toEqual({
+      motion: 'reduced',
+      layout: 'plain',
+      shortcuts: 'on',
+    })
   })
 })
 
 describe('loadReading', () => {
   it('reads storage and the OS setting through resolveReading', () => {
     const win = fakeWindow({ stored: { [LAYOUT_KEY]: 'narrative' }, prefersReduced: true })
-    expect(loadReading(win)).toEqual({ motion: 'reduced', layout: 'narrative' })
+    expect(loadReading(win)).toEqual({
+      motion: 'reduced',
+      layout: 'narrative',
+      shortcuts: 'on',
+    })
   })
 
   it('lets a stored choice beat the OS setting', () => {
@@ -86,6 +109,7 @@ describe('loadReading', () => {
     expect(loadReading(fakeWindow({ storageThrows: true, prefersReduced: true }))).toEqual({
       motion: 'reduced',
       layout: 'plain',
+      shortcuts: 'on',
     })
   })
 
@@ -93,6 +117,7 @@ describe('loadReading', () => {
     expect(loadReading(fakeWindow({ matchMediaThrows: true, prefersReduced: true }))).toEqual({
       motion: 'full',
       layout: 'plain',
+      shortcuts: 'on',
     })
   })
 })
@@ -101,21 +126,34 @@ describe('applyReading', () => {
   it('sets exactly the two attributes the CSS and components read', () => {
     const attributes: Record<string, string> = {}
     const root = { setAttribute: (name: string, value: string) => (attributes[name] = value) }
-    applyReading(root as unknown as Element, { motion: 'reduced', layout: 'narrative' })
-    expect(attributes).toEqual({ 'data-motion': 'reduced', 'data-layout': 'narrative' })
+    applyReading(root as unknown as Element, {
+      motion: 'reduced',
+      layout: 'narrative',
+      shortcuts: 'off',
+    })
+    expect(attributes).toEqual({
+      'data-motion': 'reduced',
+      'data-layout': 'narrative',
+      'data-shortcuts': 'off',
+    })
   })
 })
 
 describe('readingFromAttributes', () => {
   it('reads known values', () => {
-    expect(readingFromAttributes('reduced', 'narrative')).toEqual({
+    expect(readingFromAttributes('reduced', 'narrative', 'off')).toEqual({
       motion: 'reduced',
       layout: 'narrative',
+      shortcuts: 'off',
     })
   })
 
   it('uses the defaults for missing or unknown values', () => {
-    expect(readingFromAttributes(null, 'grid')).toEqual({ motion: 'full', layout: 'plain' })
+    expect(readingFromAttributes(null, 'grid', 'maybe')).toEqual({
+      motion: 'full',
+      layout: 'plain',
+      shortcuts: 'on',
+    })
   })
 })
 
@@ -132,6 +170,8 @@ describe('isMotion and isLayout', () => {
     expect(isLayout('plain')).toBe(true)
     expect(isLayout('full')).toBe(false)
     expect(isLayout('')).toBe(false)
+    expect(isShortcuts('off')).toBe(true)
+    expect(isShortcuts('plain')).toBe(false)
   })
 })
 
@@ -141,6 +181,13 @@ describe('storeReading', () => {
   it('returns false instead of throwing when storage is unavailable', () => {
     // Vitest runs in Node: there is no window, which is the same "unavailable" path.
     expect(storeReading({ motion: 'reduced' })).toBe(false)
+  })
+
+  it('stores the shortcuts setting under its own key', () => {
+    const setItem = vi.fn()
+    vi.stubGlobal('window', { localStorage: { setItem } })
+    expect(storeReading({ shortcuts: 'off' })).toBe(true)
+    expect(setItem).toHaveBeenCalledWith(SHORTCUTS_KEY, 'off')
   })
 
   it('writes only the settings it is given', () => {
@@ -164,8 +211,12 @@ describe('commitReading', () => {
       },
     })
     vi.stubGlobal('window', { dispatchEvent: (event: Event) => events.push(event.type) })
-    commitReading({ motion: 'reduced', layout: 'narrative' })
-    expect(attributes).toEqual({ 'data-motion': 'reduced', 'data-layout': 'narrative' })
+    commitReading({ motion: 'reduced', layout: 'narrative', shortcuts: 'off' })
+    expect(attributes).toEqual({
+      'data-motion': 'reduced',
+      'data-layout': 'narrative',
+      'data-shortcuts': 'off',
+    })
     expect(events).toEqual([READING_CHANGE_EVENT])
   })
 })

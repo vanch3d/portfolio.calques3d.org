@@ -348,6 +348,7 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
   - [x] review fixes: typed narrowing, one commitReading, popup named by its title
   - Follow-ups: `.docs/issues/site-nav/05-ct-specs-read-the-siteNav-flag-from-env-local.md`
 - [ ] PR D — shortcut provider, global switch, help dialog
+  - [x] shortcuts setting in the reading store
 - [ ] Flag retirement — delete the `siteNav` flag, `LegacySiteNav`, the `SiteNav` selector and the `HomePage.nav_*` strings once the new bar ships (after PR D)
 - [ ] PR 0 — design record (ADRs 030 and 031, comps, surface brief, plan, ticket 20, comps-structure ticket)
 - [ ] PR T — Cypress assertion sweep, last PR of the epic (`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`; rule in `.claude/rules/cypress-tests.md`)
