@@ -1,5 +1,5 @@
 /**
- * SiteNavBar — Cypress CT spec (the flag-on bar).
+ * SiteNavBar — Cypress CT spec (the site bar).
  *
  * Coverage: nav#site-nav reveal contract (nav-hidden / nav-visible, focus-within,
  * `revealed` prop); five items in order; the current section; width behaviour at

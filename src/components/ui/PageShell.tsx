@@ -6,11 +6,11 @@
  * Breadcrumb, plus the page's `localControls`), <main id="main-content"> (the
  * SkipNav target) and <footer>.
  *
- * With the `siteNav` flag on (ADR 030) the site nav above supplies the way home,
- * so the header becomes the context row: the breadcrumb on the left without its
- * leading "/" crumb, the page's local controls on the right, one ruled band.
- * It is rendered here on the server, so it exists with JavaScript off. With the
- * flag off the header is unchanged: breadcrumb, then the controls under it.
+ * The site nav above supplies the way home (ADR 030), so the header is the context
+ * row: the breadcrumb on the left without its leading "/" crumb, the page's local
+ * controls on the right, one ruled band. It is rendered here on the server, so it
+ * exists with JavaScript off. `contextRow={false}` keeps the plain header: breadcrumb,
+ * then the controls under it.
  *
  * The footer is a structural landmark. It renders empty unless the page has
  * something that obviously belongs at the bottom (e.g. the project page's
@@ -21,7 +21,6 @@ import type { ReactNode } from 'react'
 import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import type { BreadcrumbItem } from '@/components/ui/Breadcrumb'
 import { MAIN_CONTENT_ID } from '@/components/ui/main-content-id'
-import { isFlagEnabled } from '@/lib/flags'
 import { cn } from '@/lib/utils'
 
 type PageShellProps = {
@@ -30,7 +29,7 @@ type PageShellProps = {
   localControls?: ReactNode
   /** Render the current crumb in ink, for a page whose own chrome carries the one red. Context row only. */
   currentCrumbInk?: boolean
-  /** Context row on or off. Defaults to the `siteNav` flag, which is fixed at build time; specs pass it. */
+  /** Context row on (default) or off. */
   contextRow?: boolean
   /** Bottom-of-page content. The <footer> landmark renders either way. */
   footer?: ReactNode
@@ -49,7 +48,7 @@ export function PageShell({
   breadcrumb,
   localControls,
   currentCrumbInk,
-  contextRow = isFlagEnabled('siteNav'),
+  contextRow = true,
   footer,
   className,
   children,

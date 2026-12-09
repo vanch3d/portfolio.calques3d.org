@@ -3,7 +3,6 @@ import { STIX_Two_Text, Spectral, Space_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages } from 'next-intl/server'
 import { SkipNav } from '@/components/ui/SkipNav'
-import { isFlagEnabled } from '@/lib/flags'
 import { ReadingPreferenceApplier } from './_components/ReadingPreferenceApplier'
 import { ShortcutProvider } from './_components/ShortcutProvider'
 import { SiteNav } from './_components/SiteNav'
@@ -60,14 +59,6 @@ type RootLayoutProps = {
 export default async function RootLayout({ children }: RootLayoutProps) {
   const locale = await getLocale()
   const messages = await getMessages()
-  const siteNav = isFlagEnabled('siteNav')
-  // The shortcut controls in the nav need ShortcutProvider, so they render only with the flag on.
-  const page = (
-    <>
-      <SiteNav id="site-nav" mount="layout" />
-      {children}
-    </>
-  )
 
   return (
     <html
@@ -76,9 +67,12 @@ export default async function RootLayout({ children }: RootLayoutProps) {
     >
       <body suppressHydrationWarning>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          {siteNav ? <ReadingPreferenceApplier /> : null}
+          <ReadingPreferenceApplier />
           <SkipNav />
-          {siteNav ? <ShortcutProvider>{page}</ShortcutProvider> : page}
+          <ShortcutProvider>
+            <SiteNav id="site-nav" />
+            {children}
+          </ShortcutProvider>
         </NextIntlClientProvider>
       </body>
     </html>
