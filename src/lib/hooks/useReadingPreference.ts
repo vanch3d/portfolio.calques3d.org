@@ -24,11 +24,11 @@ let snapshot: Reading = SERVER_READING
 
 function readSnapshot(): Reading {
   const root = document.documentElement
-  const next = readingFromAttributes(
-    root.getAttribute('data-motion'),
-    root.getAttribute('data-layout'),
-    root.getAttribute('data-shortcuts')
-  )
+  const next = readingFromAttributes({
+    motion: root.getAttribute('data-motion'),
+    layout: root.getAttribute('data-layout'),
+    shortcuts: root.getAttribute('data-shortcuts'),
+  })
   if (
     next.motion !== snapshot.motion ||
     next.layout !== snapshot.layout ||

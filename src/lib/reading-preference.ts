@@ -83,11 +83,11 @@ export function applyReading(root: Element, reading: Reading): void {
 }
 
 /** Reads back what was applied to <html>; an unknown or missing value is the default. */
-export function readingFromAttributes(
-  motion: string | null,
-  layout: string | null,
-  shortcuts: string | null
-): Reading {
+export function readingFromAttributes({
+  motion,
+  layout,
+  shortcuts,
+}: Record<keyof Reading, string | null>): Reading {
   return {
     motion: pick(MOTION_VALUES, motion) ?? SERVER_READING.motion,
     layout: pick(LAYOUT_VALUES, layout) ?? DEFAULT_LAYOUT,

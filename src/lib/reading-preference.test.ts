@@ -141,7 +141,9 @@ describe('applyReading', () => {
 
 describe('readingFromAttributes', () => {
   it('reads known values', () => {
-    expect(readingFromAttributes('reduced', 'narrative', 'off')).toEqual({
+    expect(
+      readingFromAttributes({ motion: 'reduced', layout: 'narrative', shortcuts: 'off' })
+    ).toEqual({
       motion: 'reduced',
       layout: 'narrative',
       shortcuts: 'off',
@@ -149,7 +151,7 @@ describe('readingFromAttributes', () => {
   })
 
   it('uses the defaults for missing or unknown values', () => {
-    expect(readingFromAttributes(null, 'grid', 'maybe')).toEqual({
+    expect(readingFromAttributes({ motion: null, layout: 'grid', shortcuts: 'maybe' })).toEqual({
       motion: 'full',
       layout: 'plain',
       shortcuts: 'on',
