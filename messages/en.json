@@ -504,6 +504,14 @@
     "more_label": "Reading",
     "reading_title": "Reading"
   },
+  "ShortcutList": {
+    "title": "Keyboard shortcuts",
+    "off_note": "Shortcuts are switched off, so none of these keys does anything. Turn them on in the “···” panel.",
+    "global_heading": "On every page",
+    "global_list": "Show this list",
+    "local_heading": "On this page",
+    "local_empty": "This page has no shortcuts of its own."
+  },
   "ReadingControl": {
     "motion_label": "Motion",
     "motion_full": "Full",
