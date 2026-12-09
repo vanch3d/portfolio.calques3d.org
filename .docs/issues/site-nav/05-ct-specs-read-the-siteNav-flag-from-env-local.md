@@ -1,4 +1,4 @@
-Status: open
+Status: resolved
 
 # CT specs for the flag-off path fail when `.env.local` turns the siteNav flag on
 
@@ -16,3 +16,7 @@ Raised while building PR C (reading preference), 2026-12-08.
 ## Acceptance
 
 `SiteNav.spec.cy.tsx` passes whatever `.env.local` holds, and each spec says which flag mode it tests.
+
+## Answer
+
+Resolved by retiring the `siteNav` flag (branch `refactor/site-nav-flag-retirement`). The flag, `LegacySiteNav` and the selector logic are gone, so no spec reads the flag and `.env.local` can no longer change the outcome. `SiteNav.spec.cy.tsx` now tests the new bar only.
