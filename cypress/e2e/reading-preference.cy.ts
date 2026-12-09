@@ -3,15 +3,10 @@
  *
  * Once the page has hydrated, ReadingPreferenceApplier sets data-motion and data-layout on <html>
  * from the stored choice or the OS setting; the Reading popover in the site nav changes them.
- * Nothing is injected into the served HTML. The applier and the popover exist only with the
- * siteNav flag on, which is inlined at build time: run against a server started with
- * NEXT_PUBLIC_FLAG_SITE_NAV=true and Cypress started with --expose SITE_NAV=true.
+ * Nothing is injected into the served HTML.
  */
 
-export {} // a module, so its flag constants do not collide with the other E2E specs' globals
-
-const siteNavFlagOn = String(Cypress.expose('SITE_NAV')) === 'true'
-const describeFlagOn = siteNavFlagOn ? describe : describe.skip
+export {} // a module, so its helpers do not collide with the other E2E specs' globals
 
 /** Visits a route with values already in storage, and optionally an OS that asks for reduced motion. */
 function visitWith(route: string, stored: Record<string, string>, osPrefersReduced = false) {
@@ -43,7 +38,7 @@ function openReading() {
   cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('be.visible')
 }
 
-describeFlagOn('reading preference (siteNav on)', () => {
+describe('reading preference', () => {
   beforeEach(() => {
     cy.viewport(1280, 800)
     cy.clearAllLocalStorage()

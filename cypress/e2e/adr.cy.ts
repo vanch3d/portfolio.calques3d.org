@@ -41,8 +41,8 @@ describe('/lab/adr — register index', () => {
 
   // ── Breadcrumb / One Red Rule ────────────────────────────────────────────
 
-  it('breadcrumb contains links to / and /lab', () => {
-    cy.get("nav[aria-label='Breadcrumb'] a[href='/']").should('exist')
+  it('the site nav links to / and the breadcrumb links to /lab', () => {
+    cy.get("nav#site-nav a[href='/']").should('exist')
     cy.get("nav[aria-label='Breadcrumb'] a[href='/lab']").should('exist')
   })
 

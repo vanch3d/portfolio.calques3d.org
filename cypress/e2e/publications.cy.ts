@@ -53,8 +53,8 @@ describe('/publications', () => {
     cy.get('h1').should('be.visible').and('contain.text', 'Publications')
   })
 
-  it('breadcrumb links back to /', () => {
-    cy.get("nav[aria-label='Breadcrumb'] a[href='/']").should('exist')
+  it('the site nav links back to /', () => {
+    cy.get("nav#site-nav a[href='/']").should('exist')
   })
 
   it("breadcrumb marks 'Publications' as current with aria-current", () => {
