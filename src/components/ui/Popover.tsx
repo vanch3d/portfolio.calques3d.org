@@ -71,7 +71,7 @@ type PopoverTitleProps = ComponentPropsWithoutRef<typeof BasePopover.Title>
 export function PopoverTitle({ className, ...rest }: PopoverTitleProps) {
   return (
     <BasePopover.Title
-      className={cn(labelTypeClasses, 'text-ink-secondary', className)}
+      className={cn(labelTypeClasses, 'text-ink-secondary not-italic', className)} // the h2 inherits the display italic
       {...rest}
     />
   )

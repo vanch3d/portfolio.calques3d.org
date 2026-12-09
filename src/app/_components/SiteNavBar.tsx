@@ -6,21 +6,38 @@
  * HomepageScrollHandler, or by the `revealed` prop); also slides in while focus is inside it.
  * `placement="inline"` (every other route): normal flow inside `page-wrap`, scrolls away,
  * always visible. From md: name and five section items. Below md: name and a Menu button
- * opening a non-modal Popover panel of 44px rows. The current section carries aria-current
- * and a heavy ink rule, never red. Strings: SiteNav namespace.
+ * opening a non-modal Popover panel of 44px rows, then the Reading section. From md the "···"
+ * trigger opens a Reading popover instead (ReadingControl).
+ * The current section carries aria-current and a heavy ink rule, never red.
+ * Strings: SiteNav namespace.
  */
 
-import { useRef } from 'react'
-import type { ComponentProps, MouseEvent } from 'react'
+import { useId, useRef } from 'react'
+import type { ComponentProps, MouseEvent, RefObject } from 'react'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { NavItem } from '@/components/ui/NavItem'
-import { PopoverContent, PopoverRoot, PopoverTrigger } from '@/components/ui/Popover'
+import { PopoverContent, PopoverRoot, PopoverTitle, PopoverTrigger } from '@/components/ui/Popover'
+import { SectionLabel } from '@/components/ui/SectionLabel'
 import { isCurrentSection, SITE_SECTIONS } from '@/lib/site-sections'
 import type { NavPlacement } from '@/lib/site-sections'
 import { cn } from '@/lib/utils'
+import { ReadingControl } from './ReadingControl'
 
 type PanelActions = NonNullable<ComponentProps<typeof PopoverRoot>['actionsRef']>
+type OpenChangeDetails = Parameters<
+  NonNullable<ComponentProps<typeof PopoverRoot>['onOpenChange']>
+>[1]
+
+/** Closing a panel with Esc or a link puts focus back on its trigger; an outside press leaves it where it landed. */
+function returnFocus(
+  trigger: RefObject<HTMLButtonElement | null>,
+  open: boolean,
+  details: OpenChangeDetails
+) {
+  if (open || details.reason === 'outside-press') return
+  requestAnimationFrame(() => trigger.current?.focus())
+}
 
 type SiteNavBarProps = {
   id?: string
@@ -37,6 +54,8 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
   const navRef = useRef<HTMLElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
+  const readingTriggerRef = useRef<HTMLButtonElement>(null)
+  const readingHeadingId = useId()
   const inline = placement === 'inline'
 
   function closePanelOnLink(event: MouseEvent<HTMLUListElement>) {
@@ -84,12 +103,24 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
         ))}
       </ul>
 
+      <PopoverRoot onOpenChange={(open, details) => returnFocus(readingTriggerRef, open, details)}>
+        <PopoverTrigger
+          ref={readingTriggerRef}
+          aria-label={t('more_label')}
+          className="max-md:hidden"
+        >
+          <span aria-hidden="true">{t('more_glyph')}</span>
+        </PopoverTrigger>
+        <PopoverContent className="flex flex-col gap-sm p-md max-md:hidden">
+          {/* Desktop only: below md the Menu panel holds Reading. The popup is named by its title. */}
+          <PopoverTitle>{t('reading_title')}</PopoverTitle>
+          <ReadingControl />
+        </PopoverContent>
+      </PopoverRoot>
+
       <PopoverRoot
         actionsRef={panelActionsRef}
-        onOpenChange={(open, details) => {
-          if (open || details.reason === 'outside-press') return
-          requestAnimationFrame(() => triggerRef.current?.focus())
-        }}
+        onOpenChange={(open, details) => returnFocus(triggerRef, open, details)}
       >
         <PopoverTrigger ref={triggerRef} className="md:hidden">
           {t('menu')}
@@ -130,6 +161,15 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
               </li>
             ))}
           </ul>
+          <section
+            aria-labelledby={readingHeadingId}
+            className="flex flex-col gap-sm border-t-ghost border-ink-ghost px-page py-md"
+          >
+            <SectionLabel as="h2" id={readingHeadingId}>
+              {t('reading_title')}
+            </SectionLabel>
+            <ReadingControl />
+          </section>
         </PopoverContent>
       </PopoverRoot>
     </nav>

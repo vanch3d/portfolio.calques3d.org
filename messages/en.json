@@ -499,7 +499,19 @@
     "section_engineering": "Engineering",
     "section_case_studies": "Case studies",
     "section_publications": "Publications",
-    "section_lab": "Lab"
+    "section_lab": "Lab",
+    "more_glyph": "···",
+    "more_label": "Reading",
+    "reading_title": "Reading"
+  },
+  "ReadingControl": {
+    "motion_label": "Motion",
+    "motion_full": "Full",
+    "motion_reduced": "Reduced",
+    "layout_label": "Layout",
+    "layout_narrative": "Narrative",
+    "layout_plain": "Plain column",
+    "layout_note": "No page uses the layout setting yet. It is saved for when one does."
   },
   "LabNavAtoms": {
     "nav_item_heading": "NavItem",
