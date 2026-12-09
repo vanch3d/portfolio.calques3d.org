@@ -35,12 +35,12 @@ function expectAttributes(motion: string, layout: string) {
 }
 
 function openReading() {
-  cy.findByRole('button', { name: 'Reading' })
+  cy.findByRole('button', { name: 'Reading and shortcuts' })
     .should(($button) => {
       expect(Object.keys($button[0]).some((key) => key.startsWith('__reactProps'))).to.eq(true)
     })
     .click()
-  cy.findByRole('dialog', { name: 'Reading' }).should('be.visible')
+  cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('be.visible')
 }
 
 describeFlagOn('reading preference (siteNav on)', () => {
@@ -104,7 +104,7 @@ describeFlagOn('reading preference (siteNav on)', () => {
 
   it('serves the page with no reading attributes and no inline script: the plain column', () => {
     cy.request('/research').then((response) => {
-      expect(response.body).to.not.match(/<html[^>]*data-(motion|layout)/)
+      expect(response.body).to.not.match(/<html[^>]*data-(motion|layout|shortcuts)/)
       expect(response.body).to.not.contain('reading-motion')
       expect(response.body).to.contain('nav id="site-nav"')
     })

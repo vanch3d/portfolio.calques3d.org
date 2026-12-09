@@ -7,14 +7,24 @@
  * placement used on inner pages; no red; axe in each mode.
  */
 
+import type { ComponentProps } from 'react'
+import { ShortcutProvider } from './ShortcutProvider'
 import { SiteNavBar } from './SiteNavBar'
+
+function Bar(props: ComponentProps<typeof SiteNavBar>) {
+  return (
+    <ShortcutProvider>
+      <SiteNavBar {...props} />
+    </ShortcutProvider>
+  )
+}
 
 const SECTION_ORDER = ['Research', 'Engineering', 'Case studies', 'Publications', 'Lab']
 
 describe('SiteNavBar', () => {
   describe('reveal', () => {
     it('is nav#site-nav, hidden by default and hero-linked', () => {
-      cy.mountAccessible(<SiteNavBar id="site-nav" />)
+      cy.mountAccessible(<Bar id="site-nav" />)
       cy.get('nav#site-nav')
         .should('have.attr', 'aria-label', 'Site navigation')
         .and('have.class', 'nav-hidden')
@@ -22,7 +32,7 @@ describe('SiteNavBar', () => {
     })
 
     it('slides in when the hero hook adds nav-visible', () => {
-      cy.mountAccessible(<SiteNavBar id="site-nav" />)
+      cy.mountAccessible(<Bar id="site-nav" />)
       cy.get('nav#site-nav').then(($nav) => {
         $nav[0].classList.add('nav-visible')
       })
@@ -30,7 +40,7 @@ describe('SiteNavBar', () => {
     })
 
     it('stays above the viewport while hidden', () => {
-      cy.mountAccessible(<SiteNavBar id="site-nav" />)
+      cy.mountAccessible(<Bar id="site-nav" />)
       cy.get('nav#site-nav').then(($nav) => {
         expect($nav[0].getBoundingClientRect().bottom).to.be.lte(0)
       })
@@ -38,7 +48,7 @@ describe('SiteNavBar', () => {
 
     it('reveals while focus is inside it', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar id="site-nav" />)
+      cy.mountAccessible(<Bar id="site-nav" />)
       cy.get("a[href='/research']").focus()
       cy.get('nav#site-nav').should(($nav) => {
         expect($nav[0].getBoundingClientRect().top).to.be.gte(0)
@@ -46,12 +56,12 @@ describe('SiteNavBar', () => {
     })
 
     it('is shown by revealed={true} with no hero link', () => {
-      cy.mountAccessible(<SiteNavBar id="site-nav" revealed />)
+      cy.mountAccessible(<Bar id="site-nav" revealed />)
       cy.get('nav#site-nav').should('have.class', 'nav-visible').and('not.have.class', 'nav-hidden')
     })
 
     it('treats revealed={false} like no prop: hidden, and the hero hook can still reveal it', () => {
-      cy.mountAccessible(<SiteNavBar id="site-nav" revealed={false} />)
+      cy.mountAccessible(<Bar id="site-nav" revealed={false} />)
       cy.get('nav#site-nav').should('have.class', 'nav-hidden')
       cy.get('nav#site-nav').then(($nav) => {
         $nav[0].classList.add('nav-visible')
@@ -66,12 +76,12 @@ describe('SiteNavBar', () => {
     })
 
     it('shows the name as the home link', () => {
-      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.mountAccessible(<Bar revealed />)
       cy.contains('a', 'Dr Nicolas Van Labeke').should('have.attr', 'href', '/')
     })
 
     it('shows the five items in order, including Case studies', () => {
-      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.mountAccessible(<Bar revealed />)
       cy.get('nav ul a').then(($links) => {
         expect($links.toArray().map((a) => a.textContent)).to.deep.equal(SECTION_ORDER)
       })
@@ -79,14 +89,16 @@ describe('SiteNavBar', () => {
     })
 
     it('shows no Menu button or contact item, and a glyph-only Reading trigger', () => {
-      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.mountAccessible(<Bar revealed />)
       cy.contains('button', 'Menu').should('not.be.visible')
       cy.get("a[href='/contact']").should('not.exist')
-      cy.findByRole('button', { name: 'Reading' }).should('be.visible').and('contain.text', '···')
+      cy.findByRole('button', { name: 'Reading and shortcuts' })
+        .should('be.visible')
+        .and('contain.text', '···')
     })
 
     it('marks the current section with aria-current and a heavy ink underline', () => {
-      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/engineering' })
+      cy.mountAccessible(<Bar revealed />, { pathname: '/engineering' })
       cy.get("nav a[aria-current='page']")
         .should('have.length', 1)
         .and('contain.text', 'Engineering')
@@ -94,17 +106,17 @@ describe('SiteNavBar', () => {
     })
 
     it('treats a route beneath a section as current', () => {
-      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/case-studies/hivemq/data-hub' })
+      cy.mountAccessible(<Bar revealed />, { pathname: '/case-studies/hivemq/data-hub' })
       cy.get("nav a[aria-current='page']").should('contain.text', 'Case studies')
     })
 
     it('has no current item on the home route', () => {
-      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/' })
+      cy.mountAccessible(<Bar revealed />, { pathname: '/' })
       cy.get("nav a[aria-current='page']").should('not.exist')
     })
 
     it('adds no red anywhere in the bar', () => {
-      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/lab' })
+      cy.mountAccessible(<Bar revealed />, { pathname: '/lab' })
       cy.get('nav *').each(($el) => {
         const style = getComputedStyle($el[0])
         expect(style.color, 'color').not.to.equal('rgb(192, 57, 43)')
@@ -113,7 +125,7 @@ describe('SiteNavBar', () => {
     })
 
     it('gives every item a 44px tap target', () => {
-      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.mountAccessible(<Bar revealed />)
       cy.get('nav ul a').each(($a) => {
         expect($a.outerHeight()).to.be.gte(44)
       })
@@ -123,7 +135,7 @@ describe('SiteNavBar', () => {
   describe('tablet (768)', () => {
     it('shows the five items in the row without overflow', () => {
       cy.viewport(768, 900)
-      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.mountAccessible(<Bar revealed />)
       cy.get('nav ul a').should('have.length', 5).and('be.visible')
       cy.document().then((doc) => {
         expect(doc.documentElement.scrollWidth).to.be.lte(768)
@@ -137,14 +149,14 @@ describe('SiteNavBar', () => {
     })
 
     it('shows the name and a Menu button, with the item row hidden', () => {
-      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.mountAccessible(<Bar revealed />)
       cy.contains('a', 'Dr Nicolas Van Labeke').should('be.visible')
       cy.contains('button', 'Menu').should('be.visible')
       cy.get('nav ul').should('not.be.visible')
     })
 
     it('opens a panel of links, not a menu, with all five items', () => {
-      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.mountAccessible(<Bar revealed />)
       cy.contains('button', 'Menu').click()
       cy.findByRole('dialog', { name: 'Site menu' }).should('be.visible')
       cy.findAllByRole('menuitem').should('have.length', 0)
@@ -156,7 +168,7 @@ describe('SiteNavBar', () => {
     })
 
     it('gives every panel row a 44px tap target and spans the bar width', () => {
-      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.mountAccessible(<Bar revealed />)
       cy.contains('button', 'Menu').click()
       cy.findByRole('list', { name: 'Sections' })
         .find('a')
@@ -171,7 +183,7 @@ describe('SiteNavBar', () => {
     })
 
     it('marks the current section in the panel', () => {
-      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/publications' })
+      cy.mountAccessible(<Bar revealed />, { pathname: '/publications' })
       cy.contains('button', 'Menu').click()
       cy.findByRole('list', { name: 'Sections' })
         .contains('a', 'Publications')
@@ -179,7 +191,7 @@ describe('SiteNavBar', () => {
     })
 
     it('closes on Escape and returns focus to the trigger', () => {
-      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.mountAccessible(<Bar revealed />)
       cy.contains('button', 'Menu').click()
       cy.findByRole('dialog', { name: 'Site menu' }).should('be.visible')
       cy.focused().type('{esc}')
@@ -188,7 +200,7 @@ describe('SiteNavBar', () => {
     })
 
     it('closes on an outside press', () => {
-      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.mountAccessible(<Bar revealed />)
       cy.contains('button', 'Menu').click()
       cy.findByRole('dialog', { name: 'Site menu' }).should('be.visible')
       cy.get('body').click(10, 600, { force: true })
@@ -196,7 +208,7 @@ describe('SiteNavBar', () => {
     })
 
     it('closes when a section link is chosen', () => {
-      cy.mountAccessible(<SiteNavBar revealed />, { pathname: '/lab' })
+      cy.mountAccessible(<Bar revealed />, { pathname: '/lab' })
       cy.contains('button', 'Menu').click()
       cy.findByRole('list', { name: 'Sections' })
         .contains('a', 'Lab')
@@ -208,7 +220,7 @@ describe('SiteNavBar', () => {
     })
 
     it('does not scroll horizontally', () => {
-      cy.mountAccessible(<SiteNavBar revealed />)
+      cy.mountAccessible(<Bar revealed />)
       cy.document().then((doc) => {
         expect(doc.documentElement.scrollWidth).to.be.lte(375)
       })
@@ -221,14 +233,15 @@ describe('SiteNavBar', () => {
         win.localStorage.clear()
         win.document.documentElement.removeAttribute('data-motion')
         win.document.documentElement.removeAttribute('data-layout')
+        win.document.documentElement.removeAttribute('data-shortcuts')
       })
     })
 
     it('opens a Reading popover from the "···" trigger on desktop', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar revealed />)
-      cy.findByRole('button', { name: 'Reading' }).click()
-      cy.findByRole('dialog', { name: 'Reading' }).within(() => {
+      cy.mountAccessible(<Bar revealed />)
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).within(() => {
         cy.findByRole('radiogroup', { name: 'Motion' }).should('be.visible')
         cy.findByRole('radiogroup', { name: 'Layout' }).should('be.visible')
         cy.findByRole('radio', { name: 'Full' }).should('have.attr', 'aria-checked', 'true')
@@ -238,20 +251,20 @@ describe('SiteNavBar', () => {
 
     it('draws the "···" trigger as selected (ink fill) while the popover is open', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar revealed />)
-      cy.findByRole('button', { name: 'Reading' })
+      cy.mountAccessible(<Bar revealed />)
+      cy.findByRole('button', { name: 'Reading and shortcuts' })
         .should('have.attr', 'aria-expanded', 'false')
         .and('not.have.css', 'background-color', 'rgb(42, 42, 42)')
         .click()
-      cy.findByRole('button', { name: 'Reading' })
+      cy.findByRole('button', { name: 'Reading and shortcuts' })
         .should('have.attr', 'aria-expanded', 'true')
         .and('have.css', 'background-color', 'rgb(42, 42, 42)')
     })
 
     it('applies a choice to <html> and stores it', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar revealed />)
-      cy.findByRole('button', { name: 'Reading' }).click()
+      cy.mountAccessible(<Bar revealed />)
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
       cy.findByRole('radio', { name: 'Reduced' }).click()
       cy.findByRole('radio', { name: 'Narrative' }).click()
       cy.document().its('documentElement').should('have.attr', 'data-motion', 'reduced')
@@ -264,18 +277,69 @@ describe('SiteNavBar', () => {
 
     it('closes on Escape and returns focus to the trigger', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar revealed />)
-      cy.findByRole('button', { name: 'Reading' }).click()
-      cy.findByRole('dialog', { name: 'Reading' }).should('be.visible')
+      cy.mountAccessible(<Bar revealed />)
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('be.visible')
       cy.get('body').type('{esc}')
-      cy.findByRole('dialog', { name: 'Reading' }).should('not.exist')
-      cy.findByRole('button', { name: 'Reading' }).should('have.focus')
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('not.exist')
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).should('have.focus')
+    })
+
+    it('offers the shortcuts switch and list in the popover, with shortcuts on by default', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<Bar revealed />)
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).within(() => {
+        cy.findByRole('heading', { name: 'Shortcuts' }).should('be.visible')
+        cy.findByRole('switch', { name: 'Keyboard shortcuts' }).should(
+          'have.attr',
+          'aria-checked',
+          'true'
+        )
+        cy.findByRole('button', { name: 'Show list' }).should('be.visible')
+      })
+    })
+
+    it('switches shortcuts off, stores the choice and says so', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<Bar revealed />)
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+      cy.findByRole('switch', { name: 'Keyboard shortcuts' }).click()
+      cy.document().its('documentElement').should('have.attr', 'data-shortcuts', 'off')
+      cy.contains('Shortcuts are off.').should('be.visible')
+      cy.window().then((win) => {
+        expect(win.localStorage.getItem('reading-shortcuts')).to.equal('off')
+      })
+    })
+
+    it('opens the shortcut list from the popover and returns focus to the "···" trigger', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<Bar revealed />)
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+      cy.findByRole('button', { name: 'Show list' }).click()
+      cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).should('be.visible')
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('not.exist')
+      cy.get('body').type('{esc}')
+      cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).should('not.exist')
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).should('have.focus')
+    })
+
+    it('opens the shortcut list from the phone panel', () => {
+      cy.viewport(375, 667)
+      cy.mountAccessible(<Bar revealed />)
+      cy.contains('button', 'Menu').click()
+      cy.findByRole('dialog', { name: 'Site menu' }).within(() => {
+        cy.findByRole('heading', { name: 'Shortcuts' }).should('be.visible')
+        cy.findByRole('button', { name: 'Show list' }).click()
+      })
+      cy.findByRole('dialog', { name: 'Keyboard shortcuts' }).should('be.visible')
+      cy.findByRole('dialog', { name: 'Site menu' }).should('not.exist')
     })
 
     it('has no "···" trigger on a phone: the Menu panel holds Reading', () => {
       cy.viewport(375, 667)
-      cy.mountAccessible(<SiteNavBar revealed />)
-      cy.findByRole('button', { name: 'Reading' }).should('not.exist') // display:none: out of the a11y tree
+      cy.mountAccessible(<Bar revealed />)
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).should('not.exist') // display:none: out of the a11y tree
       cy.contains('button', 'Menu').click()
       cy.findByRole('dialog', { name: 'Site menu' }).within(() => {
         cy.findByRole('heading', { name: 'Reading' }).should('be.visible')
@@ -289,9 +353,9 @@ describe('SiteNavBar', () => {
   describe('accessibility', () => {
     it('has no axe violations (desktop, Reading popover open)', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar id="site-nav" revealed />, { pathname: '/lab' })
-      cy.findByRole('button', { name: 'Reading' }).click()
-      cy.findByRole('dialog', { name: 'Reading' }).should('be.visible')
+      cy.mountAccessible(<Bar id="site-nav" revealed />, { pathname: '/lab' })
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('be.visible')
       // Portalled popover: only `region` is relaxed
       // (.docs/issues/site-nav/01-axe-region-exclusion-for-portalled-popups.md).
       cy.checkA11y(undefined, { rules: { region: { enabled: false } } })
@@ -299,21 +363,21 @@ describe('SiteNavBar', () => {
 
     it('has no axe violations (desktop, current section)', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar id="site-nav" revealed />, { pathname: '/research' })
+      cy.mountAccessible(<Bar id="site-nav" revealed />, { pathname: '/research' })
       cy.get("nav a[aria-current='page']").should('contain.text', 'Research')
       cy.checkA11y()
     })
 
     it('has no axe violations (phone, closed)', () => {
       cy.viewport(375, 667)
-      cy.mountAccessible(<SiteNavBar id="site-nav" revealed />)
+      cy.mountAccessible(<Bar id="site-nav" revealed />)
       cy.contains('button', 'Menu').should('be.visible')
       cy.checkA11y()
     })
 
     it('has no axe violations (phone, panel open)', () => {
       cy.viewport(375, 667)
-      cy.mountAccessible(<SiteNavBar id="site-nav" revealed />, { pathname: '/lab' })
+      cy.mountAccessible(<Bar id="site-nav" revealed />, { pathname: '/lab' })
       cy.contains('button', 'Menu').click()
       cy.findByRole('list', { name: 'Sections' }).find('a').should('have.length', 5)
       cy.findByRole('heading', { name: 'Reading' }).should('be.visible')
@@ -325,14 +389,14 @@ describe('SiteNavBar', () => {
 
     it('has no axe violations (in flow, desktop)', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar id="site-nav" placement="inline" />, { pathname: '/lab' })
+      cy.mountAccessible(<Bar id="site-nav" placement="inline" />, { pathname: '/lab' })
       cy.get("nav a[aria-current='page']").should('contain.text', 'Lab')
       cy.checkA11y()
     })
 
     it('has no axe violations (in flow, phone panel open)', () => {
       cy.viewport(375, 667)
-      cy.mountAccessible(<SiteNavBar id="site-nav" placement="inline" />, { pathname: '/lab' })
+      cy.mountAccessible(<Bar id="site-nav" placement="inline" />, { pathname: '/lab' })
       cy.contains('button', 'Menu').click()
       cy.findByRole('list', { name: 'Sections' }).find('a').should('have.length', 5)
       // Portalled panel, as above: only `region` is relaxed
@@ -344,7 +408,7 @@ describe('SiteNavBar', () => {
   describe('in-flow placement (inner pages)', () => {
     it('is in normal flow, visible with no reveal logic', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar id="site-nav" placement="inline" />, { pathname: '/lab' })
+      cy.mountAccessible(<Bar id="site-nav" placement="inline" />, { pathname: '/lab' })
       cy.get('nav#site-nav')
         .should('be.visible')
         .and('have.css', 'position', 'static')
@@ -358,7 +422,7 @@ describe('SiteNavBar', () => {
       cy.viewport(1280, 500)
       cy.mountAccessible(
         <div>
-          <SiteNavBar id="site-nav" placement="inline" />
+          <Bar id="site-nav" placement="inline" />
           <div className="h-[2000px]" />
         </div>
       )
@@ -373,7 +437,7 @@ describe('SiteNavBar', () => {
 
     it('aligns with the page content width inside page-wrap', () => {
       cy.viewport(1440, 800)
-      cy.mountAccessible(<SiteNavBar id="site-nav" placement="inline" />)
+      cy.mountAccessible(<Bar id="site-nav" placement="inline" />)
       cy.get('nav#site-nav').should(($nav) => {
         const rect = $nav[0].getBoundingClientRect()
         const wrap = $nav[0].parentElement as HTMLElement
@@ -385,7 +449,7 @@ describe('SiteNavBar', () => {
 
     it('draws a ghost rule under the row, not the pinned bar medium rule', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar id="site-nav" placement="inline" />)
+      cy.mountAccessible(<Bar id="site-nav" placement="inline" />)
       cy.get('nav#site-nav')
         .should('have.class', 'border-b-ghost')
         .and('not.have.class', 'border-b-medium')
@@ -393,7 +457,7 @@ describe('SiteNavBar', () => {
 
     it('shows the five items in order with the current section marked', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar placement="inline" />, { pathname: '/engineering' })
+      cy.mountAccessible(<Bar placement="inline" />, { pathname: '/engineering' })
       cy.get('nav ul a').then(($links) => {
         expect($links.toArray().map((a) => a.textContent)).to.deep.equal(SECTION_ORDER)
       })
@@ -404,7 +468,7 @@ describe('SiteNavBar', () => {
 
     it('adds no red and gives every item a 44px target', () => {
       cy.viewport(1280, 800)
-      cy.mountAccessible(<SiteNavBar placement="inline" />, { pathname: '/lab' })
+      cy.mountAccessible(<Bar placement="inline" />, { pathname: '/lab' })
       cy.get('nav *').each(($el) => {
         const style = getComputedStyle($el[0])
         expect(style.color, 'color').not.to.equal('rgb(192, 57, 43)')
@@ -418,7 +482,7 @@ describe('SiteNavBar', () => {
     ;[1280, 768, 375].forEach((width) => {
       it(`does not scroll horizontally at ${width}`, () => {
         cy.viewport(width, 800)
-        cy.mountAccessible(<SiteNavBar placement="inline" />)
+        cy.mountAccessible(<Bar placement="inline" />)
         cy.document().then((doc) => {
           expect(doc.documentElement.scrollWidth).to.be.lte(width)
         })
@@ -427,7 +491,7 @@ describe('SiteNavBar', () => {
 
     it('shows name and Menu on a phone and opens the panel under the bar', () => {
       cy.viewport(375, 667)
-      cy.mountAccessible(<SiteNavBar placement="inline" />, { pathname: '/research' })
+      cy.mountAccessible(<Bar placement="inline" />, { pathname: '/research' })
       cy.get('nav ul').should('not.be.visible')
       cy.contains('button', 'Menu').click()
       cy.findByRole('list', { name: 'Sections' })

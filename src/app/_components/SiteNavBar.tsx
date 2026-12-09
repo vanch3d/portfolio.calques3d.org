@@ -6,23 +6,22 @@
  * HomepageScrollHandler, or by the `revealed` prop); also slides in while focus is inside it.
  * `placement="inline"` (every other route): normal flow inside `page-wrap`, scrolls away,
  * always visible. From md: name and five section items. Below md: name and a Menu button
- * opening a non-modal Popover panel of 44px rows, then the Reading section. From md the "···"
- * trigger opens a Reading popover instead (ReadingControl).
+ * opening a non-modal Popover panel of 44px rows, then the Reading and Shortcuts sections. From md
+ * the "···" trigger opens a popover with the same two sections (NavSettings).
  * The current section carries aria-current and a heavy ink rule, never red.
  * Strings: SiteNav namespace.
  */
 
-import { useId, useRef } from 'react'
+import { useRef } from 'react'
 import type { ComponentProps, MouseEvent, RefObject } from 'react'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { NavItem } from '@/components/ui/NavItem'
 import { PopoverContent, PopoverRoot, PopoverTitle, PopoverTrigger } from '@/components/ui/Popover'
-import { SectionLabel } from '@/components/ui/SectionLabel'
 import { isCurrentSection, SITE_SECTIONS } from '@/lib/site-sections'
 import type { NavPlacement } from '@/lib/site-sections'
 import { cn } from '@/lib/utils'
-import { ReadingControl } from './ReadingControl'
+import { NavSettings } from './NavSettings'
 
 type PanelActions = NonNullable<ComponentProps<typeof PopoverRoot>['actionsRef']>
 type OpenChangeDetails = Parameters<
@@ -55,7 +54,7 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
   const wrapRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const readingTriggerRef = useRef<HTMLButtonElement>(null)
-  const readingHeadingId = useId()
+  const popoverActionsRef: PanelActions = useRef(null)
   const inline = placement === 'inline'
 
   function closePanelOnLink(event: MouseEvent<HTMLUListElement>) {
@@ -103,7 +102,10 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
         ))}
       </ul>
 
-      <PopoverRoot onOpenChange={(open, details) => returnFocus(readingTriggerRef, open, details)}>
+      <PopoverRoot
+        actionsRef={popoverActionsRef}
+        onOpenChange={(open, details) => returnFocus(readingTriggerRef, open, details)}
+      >
         <PopoverTrigger
           ref={readingTriggerRef}
           aria-label={t('more_label')}
@@ -112,9 +114,13 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
           <span aria-hidden="true">{t('more_glyph')}</span>
         </PopoverTrigger>
         <PopoverContent className="flex flex-col gap-sm p-md max-md:hidden">
-          {/* Desktop only: below md the Menu panel holds Reading. The popup is named by its title. */}
-          <PopoverTitle>{t('reading_title')}</PopoverTitle>
-          <ReadingControl />
+          {/* Desktop only: below md the Menu panel holds the same sections. The popup is named by its title. */}
+          <PopoverTitle>{t('more_label')}</PopoverTitle>
+          <NavSettings
+            headingAs="h3"
+            className="flex flex-col gap-md"
+            onShowList={() => popoverActionsRef.current?.close()}
+          />
         </PopoverContent>
       </PopoverRoot>
 
@@ -161,15 +167,11 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
               </li>
             ))}
           </ul>
-          <section
-            aria-labelledby={readingHeadingId}
-            className="flex flex-col gap-sm border-t-ghost border-ink-ghost px-page py-md"
-          >
-            <SectionLabel as="h2" id={readingHeadingId}>
-              {t('reading_title')}
-            </SectionLabel>
-            <ReadingControl />
-          </section>
+          <NavSettings
+            headingAs="h2"
+            sectionClassName="border-t-ghost border-ink-ghost px-page py-md"
+            onShowList={() => panelActionsRef.current?.close()}
+          />
         </PopoverContent>
       </PopoverRoot>
     </nav>

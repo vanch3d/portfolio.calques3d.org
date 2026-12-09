@@ -501,8 +501,25 @@
     "section_publications": "Publications",
     "section_lab": "Lab",
     "more_glyph": "···",
-    "more_label": "Reading",
-    "reading_title": "Reading"
+    "more_label": "Reading and shortcuts",
+    "reading_title": "Reading",
+    "shortcuts_title": "Shortcuts"
+  },
+  "ShortcutsControl": {
+    "switch_label": "Keyboard shortcuts",
+    "show_list": "Show list",
+    "hint_on": "Press ? on any page to open the list.",
+    "hint_off": "Shortcuts are off. No key does anything until you turn them on."
+  },
+  "ShortcutProvider": {
+    "global_list": "Show or hide this list"
+  },
+  "ShortcutList": {
+    "title": "Keyboard shortcuts",
+    "off_note": "Shortcuts are switched off, so none of these keys does anything. Turn them on in the “···” panel.",
+    "global_heading": "On every page",
+    "local_heading": "On this page",
+    "local_empty": "This page has no shortcuts of its own."
   },
   "ReadingControl": {
     "motion_label": "Motion",
