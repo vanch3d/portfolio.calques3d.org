@@ -361,6 +361,8 @@ Surface brief: `.impeccable/surfaces/src-app-components-sitenav-tsx.md` · Comps
   - [x] review fixes: PageShell loses the contextRow prop
 - [x] PR 0 — design record (ADRs 030 and 031, comps, surface brief, plan, tickets 13 to 16 and 20, comps-structure ticket) (`docs/site-nav-design-record`)
 - [ ] PR T — Cypress assertion sweep, last PR of the epic (`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`; rule in `.claude/rules/cypress-tests.md`)
+  - [x] e2e specs
+  - [x] homepage components (`src/app/_components`)
 - [ ] Retrospective per surface (ticket 20), after the case pages ship
 
 ---

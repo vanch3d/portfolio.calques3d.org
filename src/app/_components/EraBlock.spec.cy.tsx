@@ -81,11 +81,13 @@ describe('EraBlock', () => {
 
   it('has no axe accessibility violations (research era)', () => {
     cy.mountAccessible(<EraBlock {...RESEARCH} />)
+    cy.contains('h2', RESEARCH.name).should('be.visible')
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations (engineering era)', () => {
     cy.mountAccessible(<EraBlock {...ENGINEERING} />)
+    cy.contains('h2', ENGINEERING.name).should('be.visible')
     cy.checkA11y()
   })
 })

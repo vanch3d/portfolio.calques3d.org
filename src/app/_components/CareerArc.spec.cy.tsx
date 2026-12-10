@@ -172,6 +172,7 @@ describe('CareerArc', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<CareerArc {...PROPS} />)
+    cy.get("[data-testid='timeline-legend-arc-label']").should('contain.text', PROPS.arcLabel)
     cy.checkA11y()
   })
 })

@@ -91,6 +91,7 @@ describe('EraTimeline', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<EraTimelineHarness />)
+    cy.findAllByTestId('projects-list').should('have.length', 2)
     cy.checkA11y()
   })
 })

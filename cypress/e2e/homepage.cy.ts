@@ -53,7 +53,7 @@ describe('/ — homepage', () => {
     cy.get("a[href='/engineering']").should('exist')
   })
 
-  // IdentityBlock is an async Server Component, can't be mounted in CT — see IdentityBlock.spec.cy.tsx.
+  // IdentityBlock is an async Server Component, so it can't be mounted in CT: this block is its only test.
   describe('IdentityBlock', () => {
     it('renders an h1', () => {
       cy.get('h1').should('exist')
