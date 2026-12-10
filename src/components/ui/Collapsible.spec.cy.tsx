@@ -145,6 +145,7 @@ describe('Collapsible', () => {
           <CollapsiblePanel data-testid="panel">Panel content</CollapsiblePanel>
         </CollapsibleRoot>
       )
+      cy.findByRole('button', { name: 'Toggle' }).should('have.attr', 'aria-expanded', 'false')
       cy.checkA11y()
     })
 
@@ -155,6 +156,7 @@ describe('Collapsible', () => {
           <CollapsiblePanel data-testid="panel">Panel content</CollapsiblePanel>
         </CollapsibleRoot>
       )
+      cy.findByTestId('panel').should('be.visible').and('contain.text', 'Panel content')
       cy.checkA11y()
     })
   })

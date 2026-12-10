@@ -86,6 +86,8 @@ describe('Field', () => {
   describe('accessibility', () => {
     it('has no axe accessibility violations (default, with description)', () => {
       cy.mountAccessible(<Field label="Filter by author" description="Matches partial names." />)
+      cy.findByLabelText('Filter by author').should('be.enabled')
+      cy.findByText('Matches partial names.').should('be.visible')
       cy.checkA11y()
     })
 
@@ -93,6 +95,7 @@ describe('Field', () => {
       cy.mountAccessible(
         <Field label="Filter by author" errorMessage="Author name must be at least 2 characters." />
       )
+      cy.findByText('Author name must be at least 2 characters.').should('be.visible')
       cy.checkA11y()
     })
 
@@ -100,6 +103,7 @@ describe('Field', () => {
       cy.mountAccessible(
         <Field label="Filter by author" disabled description="Matches partial names." />
       )
+      cy.findByLabelText('Filter by author').should('be.disabled')
       cy.checkA11y()
     })
   })

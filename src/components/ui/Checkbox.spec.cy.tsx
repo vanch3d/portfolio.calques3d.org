@@ -71,16 +71,19 @@ describe('Checkbox', () => {
   describe('accessibility', () => {
     it('has no axe accessibility violations (unchecked)', () => {
       cy.mountAccessible(<Checkbox label="Publications" />)
+      cy.findByRole('checkbox').should('have.attr', 'aria-checked', 'false')
       cy.checkA11y()
     })
 
     it('has no axe accessibility violations (checked)', () => {
       cy.mountAccessible(<Checkbox label="Publications" defaultChecked />)
+      cy.findByRole('checkbox').should('have.attr', 'aria-checked', 'true')
       cy.checkA11y()
     })
 
     it('has no axe accessibility violations (disabled)', () => {
       cy.mountAccessible(<Checkbox label="Screenshots" disabled />)
+      cy.findByRole('checkbox').should('have.attr', 'data-disabled', '')
       cy.checkA11y()
     })
   })

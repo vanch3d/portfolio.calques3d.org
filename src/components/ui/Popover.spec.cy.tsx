@@ -73,6 +73,8 @@ describe('Popover', () => {
 
   it('has no axe accessibility violations (closed)', () => {
     cy.mountAccessible(<Fixture />)
+    cy.findByRole('button', { name: 'Open panel' }).should('have.attr', 'aria-expanded', 'false')
+    cy.findByText('Body text').should('not.exist')
     cy.checkA11y()
   })
 

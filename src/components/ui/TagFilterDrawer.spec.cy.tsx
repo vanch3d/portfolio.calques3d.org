@@ -267,6 +267,7 @@ describe('TagFilterDrawer', () => {
     cy.mountAccessible(
       <TagFilterDrawer tags={sampleTags} activeTags={[]} onTagsChange={cy.stub()} />
     )
+    cy.findByTestId('drawer-toggle').should('have.attr', 'aria-expanded', 'false')
     cy.checkA11y()
   })
 
@@ -279,6 +280,8 @@ describe('TagFilterDrawer', () => {
       />
     )
     cy.findByTestId('drawer-toggle').click()
+    cy.findByRole('group', { name: 'High frequency' }).should('be.visible')
+    cy.findByTestId('none-button').should('be.visible')
     cy.checkA11y()
   })
 })
@@ -380,6 +383,8 @@ describe('TagFilterDrawer — mobile viewport', () => {
     cy.mountAccessible(
       <TagFilterDrawer tags={sampleTags} activeTags={[]} onTagsChange={cy.stub()} />
     )
+    cy.findByTestId('drawer-toggle').should('be.visible')
+    cy.findByTestId('construction-panel-body').should('not.exist')
     cy.checkA11y()
   })
 
@@ -388,6 +393,8 @@ describe('TagFilterDrawer — mobile viewport', () => {
       <TagFilterDrawer tags={sampleTags} activeTags={['testing']} onTagsChange={cy.stub()} />
     )
     cy.findByTestId('drawer-toggle').click()
+    cy.findByTestId('drawer-mobile-header').should('be.visible')
+    cy.findByTestId('drawer-close-mobile').should('be.visible')
     cy.checkA11y()
   })
 })

@@ -367,6 +367,7 @@ Surface brief: `.impeccable/surfaces/src-app-components-sitenav-tsx.md` · Comps
   - [x] case-studies route components
   - [x] lab components
   - [x] project page components
+  - [x] ui atoms and molecules
 - [ ] Retrospective per surface (ticket 20), after the case pages ship
 
 ---

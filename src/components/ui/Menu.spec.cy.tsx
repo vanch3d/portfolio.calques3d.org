@@ -70,6 +70,8 @@ describe('Menu', () => {
 
   it('has no axe accessibility violations (closed)', () => {
     cy.mountAccessible(<Fixture />)
+    cy.findByRole('button', { name: 'Menu' }).should('have.attr', 'aria-expanded', 'false')
+    cy.findByRole('menu').should('not.exist')
     cy.checkA11y()
   })
 
