@@ -20,6 +20,7 @@ export function itLoadsWithoutError(pathname: string): void {
 
 export function itHasNoAxeViolations(): void {
   it('has no axe accessibility violations', () => {
+    cy.get('h1').should('be.visible')
     cy.checkA11y()
   })
 }

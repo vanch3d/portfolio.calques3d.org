@@ -1,4 +1,6 @@
 // Page-composition level only — does not re-test what CT specs already cover.
+import { itHasNoAxeViolations } from '../support/route-checks'
+
 describe('/ — homepage', () => {
   beforeEach(() => {
     cy.visit('/')
@@ -9,9 +11,7 @@ describe('/ — homepage', () => {
     cy.location('pathname').should('eq', '/')
   })
 
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itHasNoAxeViolations()
 
   it('renders a hero section with aria-label', () => {
     cy.get('section[aria-label]').should('exist')

@@ -14,6 +14,8 @@
  * Requires: pnpm build && pnpm start (or pnpm dev)
  */
 
+import { itHasNoAxeViolations } from '../support/route-checks'
+
 describe('/lab — index', () => {
   beforeEach(() => {
     cy.visit('/lab')
@@ -29,9 +31,7 @@ describe('/lab — index', () => {
 
   // ── Accessibility — must be first substantive check ──────────────────────
 
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itHasNoAxeViolations()
 
   // ── Breadcrumb ───────────────────────────────────────────────────────────
 
