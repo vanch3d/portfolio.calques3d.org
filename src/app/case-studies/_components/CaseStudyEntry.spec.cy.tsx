@@ -68,6 +68,9 @@ describe('CaseStudyEntry', () => {
 
   it('has no axe accessibility violations', () => {
     mountEntry({ ...BASE, chapterCount: 6, caseStudy: { ...BASE.caseStudy, summary: 'Teaser.' } })
+    cy.findByTestId('case-study-entry')
+      .should('contain.text', 'Teaser.')
+      .and('contain.text', '6 chapters')
     cy.checkA11y()
   })
 })

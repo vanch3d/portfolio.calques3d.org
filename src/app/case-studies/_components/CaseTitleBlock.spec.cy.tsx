@@ -61,6 +61,10 @@ describe('CaseTitleBlock', () => {
         <CaseTitleBlock title="T" status="draft" lead={<p>Lead</p>} tags={['A']} chapterCount={2} />
       </div>
     )
+    cy.findByTestId('case-title-block')
+      .should('contain.text', 'Lead')
+      .and('contain.text', '2 chapters')
+    cy.get('ul[aria-label="Tags"] li').should('have.length', 1)
     cy.checkA11y()
   })
 })

@@ -37,6 +37,7 @@ describe('CaseSectionHeading', () => {
         </CaseSectionHeading>
       </div>
     )
+    cy.contains('h2', 'Section').should('be.visible')
     cy.checkA11y()
   })
 })

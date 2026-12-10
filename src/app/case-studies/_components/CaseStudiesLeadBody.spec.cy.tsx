@@ -34,6 +34,7 @@ describe('CaseStudiesLeadBody', () => {
         <CaseStudiesLeadBody Content={Intro} />
       </div>
     )
+    cy.contains('h1', 'Design by building').should('be.visible')
     cy.checkA11y()
   })
 })

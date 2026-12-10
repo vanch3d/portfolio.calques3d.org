@@ -364,6 +364,7 @@ Surface brief: `.impeccable/surfaces/src-app-components-sitenav-tsx.md` · Comps
   - [x] e2e specs
   - [x] homepage components (`src/app/_components`)
   - [x] publications and shared case-study components
+  - [x] case-studies route components
 - [ ] Retrospective per surface (ticket 20), after the case pages ship
 
 ---

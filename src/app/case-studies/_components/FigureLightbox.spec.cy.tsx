@@ -61,6 +61,7 @@ describe('FigureLightbox', () => {
 
   it('has no axe accessibility violations (closed)', () => {
     cy.mountAccessible(<Fixture />)
+    cy.findByTestId('case-plate-expand').should('be.visible')
     cy.checkA11y()
   })
 

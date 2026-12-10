@@ -20,6 +20,7 @@ describe('CaseStudiesLead', () => {
         </CaseStudiesLead>
       </div>
     )
+    cy.findByTestId('case-studies-lead').should('contain.text', 'Lead text.')
     cy.checkA11y()
   })
 })
