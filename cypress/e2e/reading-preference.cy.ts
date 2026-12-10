@@ -110,6 +110,11 @@ describe('reading preference', () => {
     cy.injectAxe()
     openReading()
     cy.findByRole('radiogroup', { name: 'Layout' }).should('be.visible')
+    // The trigger fades to its open colours over 150 ms (transition-colors); axe run mid-way reads a
+    // half-blended pair and reports a contrast failure that is not there once it settles.
+    cy.findByRole('button', { name: 'Reading and shortcuts' }).should(($trigger) => {
+      expect($trigger[0].getAnimations()).to.have.length(0)
+    })
     cy.checkA11y()
   })
 })
