@@ -2,13 +2,14 @@
 name: pr-flow
 description: >
   Full PR creation workflow: takes screenshots, writes the PR description,
-  creates a draft PR, runs a two-axis code review, and posts it as a formal
-  GitHub review comment. Use this whenever the user asks to open a PR or
-  create a pull request. Replaces the old pr-snapshots PR-creation flow.
+  creates a draft PR, runs a two-axis code review, posts it as a formal
+  GitHub review comment, then checks the PR's CI and SonarQube analysis.
+  Use this whenever the user asks to open a PR or create a pull request.
+  Replaces the old pr-snapshots PR-creation flow.
 license: MIT
 metadata:
   author: vanch3d
-  version: "1.1"
+  version: "1.2"
 ---
 
 # PR Flow Skill
@@ -16,7 +17,7 @@ metadata:
 Orchestrates the full pull request lifecycle for this repo (see ADR 016):
 
 ```
-[screenshots →] description → draft PR → code review → review comment
+[screenshots →] description → draft PR → code review → review comment → CI + SonarQube check
 ```
 
 Screenshots are **optional** — omit them for `chore`, `docs`, or any branch
@@ -247,11 +248,52 @@ Write the review body to `.local/tmp/pr-review.md` first (Write tool), then post
 gh pr review <number> --comment --body-file .local/tmp/pr-review.md
 ```
 
+### 8b. Check CI and SonarQube
+
+The agentic review reads the diff; CI and SonarQube read the build. Check both yourself
+with the tools below. Do not ask the user to paste a log. Each check is **read-only**:
+report what you find, and fix nothing without the user's go (`pr-commits` section 1).
+
+**CI** (the GitHub checks):
+
+```bash
+gh pr checks <number>
+```
+
+If checks are still `pending`, say so and re-check later in the session. Never report a
+PR as green while a check is pending. For a failed check, read the log
+(`gh run view <run-id> --log-failed`) and report the failing step and message.
+
+**SonarQube** (SonarQube Cloud, through the `sonarqube` MCP server). Load the tools with
+ToolSearch first (`select:mcp__sonarqube__list_pull_requests,...`).
+
+1. Organisation and project key: `list_organizations` (the org is required by the
+   search tools), then `search_my_sonarqube_projects`. This repo is organisation `vanch3d`,
+   project `vanch3d_portfolio.calques3d.org`.
+2. `list_pull_requests` to confirm the PR is analysed. Its key is the GitHub PR number.
+   Pass it as `pullRequest`, never a branch name, and never `branch` and `pullRequest`
+   together.
+3. `get_project_quality_gate_status` with `pullRequest`: report the status and any
+   condition that is not `OK` (new-code duplication has a 3% limit).
+4. `search_sonar_issues_in_projects` with `projectKeys`, `organization` and `pullRequest`:
+   list each issue as rule, file, line, message. Zero issues is a result worth stating.
+
+Issues on the PR are issues on its **new code**. For a debt or sweep PR, also query the
+default branch (omit `pullRequest`); a full dump is too large to read inline, so summarise
+the saved file with a script under `.local/tmp/` rather than reading it whole.
+
+If the SonarQube analysis has not appeared yet (the PR is missing from `list_pull_requests`
+or the `SonarCloud Code Analysis` check is pending), say so and re-check. If the MCP server
+is unavailable, fall back to the `SonarCloud Code Analysis` check and its annotations
+(`gh api repos/{owner}/{repo}/check-runs/<id>/annotations`) and say that the MCP was not used.
+
 ### 9. Inform the user
 
 Return:
 - The draft PR URL
 - A summary of review findings (one line per axis)
+- The CI result (each check, with any pending) and the SonarQube result (quality gate
+  status, issue count on the PR, and the issues if any)
 - A reminder of what "Ready for Review" means in this workflow:
 
 > PR #N is a draft. The agentic review is posted as a comment.
@@ -268,6 +310,7 @@ Return:
 | Screenshots | `pr-snapshots` → `scripts/take-snapshots.mjs` |
 | Description | `pr-description-writer` agent (wraps `meriley-claude-code-skills-pr-description-writer`'s Create-mode workflow) |
 | Code review | `mattpocock-skills/code-review` |
+| CI and SonarQube | `gh pr checks`, `sonarqube` MCP server |
 | PR mechanics | `github-pr` (conventional commit title conventions) |
 
 ## Related

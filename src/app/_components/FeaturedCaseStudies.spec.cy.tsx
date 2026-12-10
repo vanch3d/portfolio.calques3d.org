@@ -61,6 +61,7 @@ describe('FeaturedCaseStudies', () => {
         <FeaturedCaseStudies items={[HIVE]} />
       </div>
     )
+    cy.findAllByTestId('featured-case-study').should('have.length', 1)
     cy.checkA11y()
   })
 
@@ -70,6 +71,7 @@ describe('FeaturedCaseStudies', () => {
         <FeaturedCaseStudies items={[HIVE, OE, C3D]} />
       </div>
     )
+    cy.findAllByTestId('featured-case-study').should('have.length', 3)
     cy.checkA11y()
   })
 })

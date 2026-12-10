@@ -61,16 +61,21 @@ describe('Switch', () => {
 
   it('has no axe accessibility violations (off)', () => {
     cy.mountAccessible(<Switch label="Keyboard shortcuts" />)
+    cy.findByRole('switch', { name: 'Keyboard shortcuts' })
+      .should('have.attr', 'aria-checked', 'false')
+      .and('not.have.attr', 'data-checked')
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations (on)', () => {
     cy.mountAccessible(<Switch label="Keyboard shortcuts" defaultChecked />)
+    cy.findByRole('switch', { name: 'Keyboard shortcuts' }).should('have.attr', 'data-checked', '')
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations (disabled)', () => {
     cy.mountAccessible(<Switch label="Keyboard shortcuts" disabled />)
+    cy.findByRole('switch', { name: 'Keyboard shortcuts' }).should('have.attr', 'data-disabled', '')
     cy.checkA11y()
   })
 })

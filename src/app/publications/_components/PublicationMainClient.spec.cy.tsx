@@ -63,6 +63,7 @@ describe('PublicationMainClient', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<PublicationMainClient publications={PUBLICATIONS} />)
+    cy.findAllByTestId('publications-block').should('have.length', 2)
     cy.checkA11y()
   })
 })

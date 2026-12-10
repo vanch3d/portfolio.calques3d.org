@@ -29,6 +29,7 @@ describe('HomepageScrollHandler', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<ScrollTestHarness />)
+    cy.get('#site-nav').should('have.attr', 'aria-label', 'Site navigation')
     cy.checkA11y()
   })
 })

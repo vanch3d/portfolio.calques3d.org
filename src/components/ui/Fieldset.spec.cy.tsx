@@ -93,6 +93,8 @@ describe('Fieldset', () => {
           </RadioGroup>
         </Fieldset>
       )
+      cy.findByRole('radiogroup').should('exist')
+      cy.findAllByRole('radio').should('have.length', 2)
       cy.checkA11y()
     })
 
@@ -105,6 +107,8 @@ describe('Fieldset', () => {
           </RadioGroup>
         </Fieldset>
       )
+      cy.get('fieldset').should('be.disabled')
+      cy.findAllByRole('radio').should('have.length', 2).and('have.attr', 'data-disabled', '')
       cy.checkA11y()
     })
   })

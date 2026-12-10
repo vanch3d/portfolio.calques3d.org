@@ -20,6 +20,7 @@ describe('CaseStudyOutro', () => {
         </CaseStudyOutro>
       </div>
     )
+    cy.findByTestId('case-outro').should('contain.text', 'Body.')
     cy.checkA11y()
   })
 })

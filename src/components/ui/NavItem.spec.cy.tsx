@@ -64,6 +64,8 @@ describe('NavItem', () => {
         </NavItem>
       </nav>
     )
+    cy.findByRole('navigation', { name: 'Site' }).find('a').should('have.length', 3)
+    cy.findByRole('link', { name: 'Engineering' }).should('have.attr', 'aria-current', 'page')
     cy.checkA11y()
   })
 })

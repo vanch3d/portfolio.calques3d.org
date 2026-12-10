@@ -162,11 +162,14 @@ describe('NavLink', () => {
         </NavLink>
       </nav>
     )
+    cy.findByRole('link', { name: 'Research' }).should('have.attr', 'aria-current', 'page')
+    cy.findByRole('link', { name: 'Lab' }).should('not.have.attr', 'aria-current')
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations (single link)', () => {
     cy.mountAccessible(<NavLink href="/lab">Lab</NavLink>)
+    cy.findByRole('link', { name: 'Lab' }).should('have.attr', 'href', '/lab')
     cy.checkA11y()
   })
 
@@ -186,6 +189,10 @@ describe('NavLink', () => {
         </span>
       </nav>
     )
+    cy.findByRole('navigation', { name: 'Breadcrumb' }).find('a').should('have.length', 2)
+    cy.findByRole('navigation', { name: 'Breadcrumb' })
+      .find("[aria-current='page']")
+      .should('have.text', 'Design System')
     cy.checkA11y()
   })
 
@@ -196,6 +203,9 @@ describe('NavLink', () => {
         <NavLink href="/lab/design-system/typography">Typography</NavLink>
       </nav>
     )
+    cy.findByRole('navigation', { name: 'Design system sections' })
+      .findAllByRole('link')
+      .should('have.length', 2)
     cy.checkA11y()
   })
 })

@@ -74,6 +74,8 @@ describe('Breadcrumb', () => {
         current="HiveMQ Edge"
       />
     )
+    cy.findByTestId('breadcrumb').find('a').should('have.length', 3)
+    cy.findByTestId('breadcrumb-current').should('have.attr', 'aria-current', 'page')
     cy.checkA11y()
   })
 })

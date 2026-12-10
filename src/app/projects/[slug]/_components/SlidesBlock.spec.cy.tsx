@@ -22,6 +22,7 @@ describe('SlidesBlock', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<SlidesBlock slidesUrl="https://speakerdeck.com/nvl/hivemq-edge" />)
+    cy.findByTestId('slides-block').find('a').should('be.visible')
     cy.checkA11y()
   })
 })

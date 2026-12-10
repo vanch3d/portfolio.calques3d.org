@@ -134,6 +134,8 @@ describe('Radio / RadioGroup', () => {
           <Radio value="category" label="Category" />
         </RadioGroup>
       )
+      cy.findByRole('radiogroup', { name: 'Group tags by' }).should('exist')
+      cy.get('[role="radio"][aria-checked="true"]').should('not.exist')
       cy.checkA11y()
     })
 
@@ -144,6 +146,7 @@ describe('Radio / RadioGroup', () => {
           <Radio value="category" label="Category" />
         </RadioGroup>
       )
+      cy.get('[role="radio"][aria-checked="true"]').should('have.length', 1)
       cy.checkA11y()
     })
 
@@ -154,6 +157,7 @@ describe('Radio / RadioGroup', () => {
           <Radio value="status" label="Status" disabled />
         </RadioGroup>
       )
+      cy.get('[role="radio"][data-disabled]').should('have.length', 1)
       cy.checkA11y()
     })
   })

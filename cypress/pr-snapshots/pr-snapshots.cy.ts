@@ -11,7 +11,7 @@
  * Cypress.env("LABEL")   — optional suffix added to filenames (e.g. "before", "after")
  * Cypress.env("CAPTURE") — "viewport" (default) | "fullPage"
  *
- * When ROUTES is empty (e.g. accidental CI inclusion), all tests skip gracefully.
+ * When ROUTES is empty (e.g. accidental CI inclusion), no tests are registered.
  *
  * axe / cy.checkA11y() is intentionally absent: this spec is a screenshot-capture
  * tool, not an accessibility test. Every route exercised here has its own dedicated
@@ -35,12 +35,8 @@ function routeToName(route: string): string {
 }
 
 describe('PR snapshots', () => {
-  if (routes.length === 0) {
-    it('skipped — no routes provided', () => {
-      cy.log('No routes configured. This spec only runs via the /pr-snapshots skill.')
-    })
-    return
-  }
+  // No routes configured: this spec only runs via the /pr-snapshots skill, so it registers no tests.
+  if (routes.length === 0) return
 
   routes.forEach((route) => {
     const name = routeToName(route)

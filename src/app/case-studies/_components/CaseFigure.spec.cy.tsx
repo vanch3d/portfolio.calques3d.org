@@ -51,7 +51,7 @@ describe('CaseFigure', () => {
         images={IMAGES}
       />
     )
-    cy.contains('Piwigo comment')
+    cy.contains('Piwigo comment').should('be.visible')
   })
 
   it('renders a labelled placeholder for an unresolved image', () => {
@@ -83,11 +83,14 @@ describe('CaseFigure', () => {
         images={IMAGES}
       />
     )
+    cy.findByTestId('case-plate').find('img').should('have.attr', 'alt', 'A')
+    cy.findByTestId('case-plate').should('contain.text', 'Fig. 1')
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations (pending)', () => {
     cy.mountAccessible(<CaseFigure plate={{ kind: 'pending', no: 1 }} images={{}} />)
+    cy.findByTestId('case-plate-pending').should('contain.text', 'Plate pending')
     cy.checkA11y()
   })
 })

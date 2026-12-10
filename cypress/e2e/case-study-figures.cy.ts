@@ -26,6 +26,7 @@ describe('Case-study figures', () => {
   })
 
   it('has no axe accessibility violations', () => {
+    cy.findAllByTestId('case-plate-expand').should('have.length.gte', 1)
     cy.checkA11y()
   })
 

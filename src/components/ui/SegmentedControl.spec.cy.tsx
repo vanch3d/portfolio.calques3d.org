@@ -71,11 +71,15 @@ describe('SegmentedControl with three or more options', () => {
     cy.mountAccessible(
       <SegmentedControl label="Text size" options={SIZE_OPTIONS} defaultValue="large" />
     )
+    cy.findAllByRole('radio').should('have.length', 3)
+    cy.findByRole('radio', { name: 'Large' }).should('have.attr', 'aria-checked', 'true')
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations (four options)', () => {
     cy.mountAccessible(<SegmentedControl label="Layout" options={MANY_OPTIONS} defaultValue="c" />)
+    cy.findAllByRole('radio').should('have.length', 4)
+    cy.findByRole('radio', { name: 'Compact' }).should('have.attr', 'aria-checked', 'true')
     cy.checkA11y()
   })
 })
@@ -165,6 +169,8 @@ describe('SegmentedControl', () => {
     cy.mountAccessible(
       <SegmentedControl label="Motion" options={MOTION_OPTIONS} defaultValue="full" />
     )
+    cy.findByRole('radiogroup', { name: 'Motion' }).should('be.visible')
+    cy.findByRole('radio', { name: 'Full' }).should('have.attr', 'aria-checked', 'true')
     cy.checkA11y()
   })
 
@@ -172,6 +178,8 @@ describe('SegmentedControl', () => {
     cy.mountAccessible(
       <SegmentedControl label="Layout" options={LAYOUT_OPTIONS} defaultValue="plain" />
     )
+    cy.findByRole('radio', { name: 'Plain column' }).should('have.attr', 'aria-checked', 'true')
+    cy.findByRole('radio', { name: 'Narrative' }).should('have.attr', 'aria-checked', 'false')
     cy.checkA11y()
   })
 
@@ -179,6 +187,7 @@ describe('SegmentedControl', () => {
     cy.mountAccessible(
       <SegmentedControl label="Motion" options={MOTION_OPTIONS} defaultValue="full" disabled />
     )
+    cy.findByRole('radio', { name: 'Full' }).should('have.attr', 'aria-disabled', 'true')
     cy.checkA11y()
   })
 })

@@ -30,6 +30,7 @@ describe('ExternalLinksBlock', () => {
     cy.mountAccessible(
       <ExternalLinksBlock links={['https://nvl.calques3d.org/']} live="https://hivemq.com/edge" />
     )
+    cy.findByTestId('external-links-block').find('a').should('have.length', 2)
     cy.checkA11y()
   })
 })

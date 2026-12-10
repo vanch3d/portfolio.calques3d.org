@@ -12,6 +12,7 @@ describe('CaseStudyProjectLink', () => {
         <CaseStudyProjectLink project="hivemq-edge" projectName="HiveMQ Edge" />
       </div>
     )
+    cy.get("a[href='/projects/hivemq-edge']").should('contain.text', 'HiveMQ Edge')
     cy.checkA11y()
   })
 })

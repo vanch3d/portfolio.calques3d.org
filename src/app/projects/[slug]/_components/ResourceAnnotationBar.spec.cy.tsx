@@ -44,6 +44,10 @@ describe('ResourceAnnotationBar', () => {
     cy.mountAccessible(
       <ResourceAnnotationBar counts={{ ...ZERO_COUNTS, publications: 3, caseStudies: 1 }} />
     )
+    cy.findByRole('list', { name: 'Resources in this project' }).should(
+      'contain.text',
+      '3 publications'
+    )
     cy.checkA11y()
   })
 })

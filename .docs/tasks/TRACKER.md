@@ -360,7 +360,14 @@ Surface brief: `.impeccable/surfaces/src-app-components-sitenav-tsx.md` · Comps
 - [x] Flag retirement — the `siteNav` flag, `LegacySiteNav`, the `SiteNav` selector and the `HomePage.nav_*` strings are gone (`refactor/site-nav-flag-retirement`)
   - [x] review fixes: PageShell loses the contextRow prop
 - [x] PR 0 — design record (ADRs 030 and 031, comps, surface brief, plan, tickets 13 to 16 and 20, comps-structure ticket) (`docs/site-nav-design-record`)
-- [ ] PR T — Cypress assertion sweep, last PR of the epic (`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`; rule in `.claude/rules/cypress-tests.md`)
+- [x] PR T — Cypress assertion sweep, last PR of the epic (`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`; rule in `.claude/rules/cypress-tests.md`)
+  - [x] e2e specs
+  - [x] homepage components (`src/app/_components`)
+  - [x] publications and shared case-study components
+  - [x] case-studies route components
+  - [x] lab components
+  - [x] project page components
+  - [x] ui atoms and molecules
 - [ ] Retrospective per surface (ticket 20), after the case pages ship
 
 ---

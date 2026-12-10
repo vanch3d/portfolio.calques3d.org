@@ -90,6 +90,8 @@ describe('ProjectNav', () => {
     cy.mountAccessible(
       <ProjectNav prev={PREV} next={NEXT} positionLabel="LORIA" positionCount={4} />
     )
+    cy.findAllByRole('link', { name: /project/i }).should('have.length', 2)
+    cy.findByTestId('project-nav-position').should('contain.text', 'LORIA')
     cy.checkA11y()
   })
 })

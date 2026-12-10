@@ -117,6 +117,8 @@ describe('PublicationsBlock', () => {
         hasProject
       />
     )
+    cy.findAllByTestId('publication-title').should('have.length', 2)
+    cy.contains('Go to project →').should('be.visible')
     cy.checkA11y()
   })
 })

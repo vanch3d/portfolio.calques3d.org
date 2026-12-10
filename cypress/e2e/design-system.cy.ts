@@ -137,9 +137,7 @@ describe('/lab/design-system/colors', () => {
     cy.get('main').should('exist')
   })
 
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itHasNoAxeViolations()
 
   it("renders the page heading 'Colours'", () => {
     cy.get('h1').should('contain.text', 'Colours')
@@ -196,9 +194,7 @@ describe('/lab/design-system/typography', () => {
     cy.get('main').should('exist')
   })
 
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itHasNoAxeViolations()
 
   it("renders the page heading 'Typography'", () => {
     cy.get('h1').should('contain.text', 'Typography')
@@ -246,9 +242,7 @@ describe('/lab/design-system/atoms', () => {
     cy.get('main').should('exist')
   })
 
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itHasNoAxeViolations()
 
   it("renders the page heading 'Atoms'", () => {
     cy.get('h1').should('contain.text', 'Atoms')

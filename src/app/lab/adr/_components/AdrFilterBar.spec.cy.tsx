@@ -87,11 +87,14 @@ describe('AdrFilterBar', () => {
 
   it('has no axe accessibility violations (no filter active)', () => {
     mountBar()
+    cy.get("[role='search'] input[type='text']").should('have.value', '')
+    cy.contains('button', /clear/i).should('not.exist')
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations (clear button visible)', () => {
     mountBar({ hasClearable: true })
+    cy.contains('button', /clear/i).should('be.visible')
     cy.checkA11y()
   })
 })

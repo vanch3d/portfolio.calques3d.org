@@ -71,6 +71,7 @@ describe('PublicationSearchBar', () => {
     cy.mountAccessible(
       <PublicationSearchBar publications={PUBLICATIONS} activeTags={[]} onTagsChange={cy.stub()} />
     )
+    cy.findByTestId('drawer-toggle').should('be.visible')
     cy.checkA11y()
   })
 })

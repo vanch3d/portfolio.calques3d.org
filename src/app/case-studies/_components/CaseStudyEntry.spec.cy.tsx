@@ -51,7 +51,7 @@ describe('CaseStudyEntry', () => {
 
   it('shows the summary when the frontmatter has one', () => {
     mountEntry({ ...BASE, caseStudy: { ...BASE.caseStudy, summary: 'A short teaser.' } })
-    cy.contains('A short teaser.')
+    cy.contains('A short teaser.').should('be.visible')
   })
 
   it('wraps a very long title without breaking the row', () => {
@@ -68,6 +68,9 @@ describe('CaseStudyEntry', () => {
 
   it('has no axe accessibility violations', () => {
     mountEntry({ ...BASE, chapterCount: 6, caseStudy: { ...BASE.caseStudy, summary: 'Teaser.' } })
+    cy.findByTestId('case-study-entry')
+      .should('contain.text', 'Teaser.')
+      .and('contain.text', '6 chapters')
     cy.checkA11y()
   })
 })

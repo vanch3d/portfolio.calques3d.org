@@ -86,6 +86,9 @@ describe('SectionLabel', () => {
 
   it('has no axe accessibility violations (default state)', () => {
     cy.mountAccessible(<SectionLabel>Design System</SectionLabel>)
+    cy.contains('p', 'Design System')
+      .should('have.class', 'label')
+      .and('not.have.class', 'active-mark')
     cy.checkA11y()
   })
 
@@ -93,6 +96,7 @@ describe('SectionLabel', () => {
     // The One Red Rule: active-mark sets Compass-Arc Red (#c0392b) on cream ground (#f8f4ed).
     // Contrast ratio for #c0392b on #f8f4ed is ~4.6:1 — passes WCAG AA for normal text.
     cy.mountAccessible(<SectionLabel active>Lab</SectionLabel>)
+    cy.contains('p', 'Lab').should('have.class', 'active-mark')
     cy.checkA11y()
   })
 
@@ -105,6 +109,8 @@ describe('SectionLabel', () => {
         <p>Content under the section.</p>
       </section>
     )
+    cy.findByRole('region', { name: 'Named Rules' }).should('exist')
+    cy.findByRole('heading', { level: 2, name: 'Named Rules' }).should('have.id', 'section-label')
     cy.checkA11y()
   })
 })

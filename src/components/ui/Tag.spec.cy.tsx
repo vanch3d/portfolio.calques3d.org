@@ -24,9 +24,10 @@ describe('Tag', () => {
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(
       <div>
-        <Tag>Case studies</Tag>
+        <Tag data-testid="tag">Case studies</Tag>
       </div>
     )
+    cy.findByTestId('tag').should('be.visible').and('have.text', 'Case studies')
     cy.checkA11y()
   })
 })

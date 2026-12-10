@@ -211,8 +211,7 @@ describe('/lab/adr — register index', () => {
 
   // ── AdrRegisterHeader — server component coverage ─────────────────────────
   // AdrRegisterHeader is an async Server Component (await getTranslations) and
-  // cannot be mounted in CT. These tests mirror the CT spec narrative exactly,
-  // executed against the real rendered page. See AdrRegisterHeader.spec.cy.tsx.
+  // cannot be mounted in CT, so these tests run against the real rendered page.
   describe('AdrRegisterHeader', () => {
     it('renders the register subtitle h1 in the centre column', () => {
       cy.get('h1').should('be.visible')
@@ -255,9 +254,8 @@ describe('/lab/adr — register index', () => {
 
   // ── InsightCalloutStrip — server component coverage ───────────────────────
   // InsightCalloutStrip is an async Server Component that also imports
-  // server-only, making CT impossible. These tests mirror the CT spec narrative
-  // exactly, executed against the real rendered page.
-  // See InsightCalloutStrip.spec.cy.tsx.
+  // server-only, making CT impossible, so these tests run against the real
+  // rendered page.
   //
   // Note: "no relatedAdr" and other prop variants are not testable here —
   // the content is real data. Those edge cases need seeded data or a mock server.

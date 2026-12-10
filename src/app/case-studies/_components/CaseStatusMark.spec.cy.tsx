@@ -22,6 +22,7 @@ describe('CaseStatusMark', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<CaseStatusMark status="draft" />)
+    cy.findByTestId('case-status-mark').should('contain.text', 'Draft')
     cy.checkA11y()
   })
 })

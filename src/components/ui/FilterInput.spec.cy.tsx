@@ -83,11 +83,14 @@ describe('FilterInput', () => {
   describe('accessibility', () => {
     it('has no axe accessibility violations (without startAddon)', () => {
       mountInput()
+      cy.findByRole('textbox', { name: 'Search records' }).should('be.visible')
       cy.checkA11y()
     })
 
     it('has no axe accessibility violations (with startAddon)', () => {
       mountInput({ startAddon: '⌕' })
+      cy.findByRole('textbox', { name: 'Search records' }).should('be.visible')
+      cy.findByTestId('filter-input').find("[aria-hidden='true']").should('contain.text', '⌕')
       cy.checkA11y()
     })
   })

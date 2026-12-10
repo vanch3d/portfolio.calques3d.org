@@ -253,6 +253,8 @@ describe('AdrIndexClient', () => {
 
   it('has no axe accessibility violations (initial state)', () => {
     mountClient()
+    cy.get('tbody tr').should('have.length', SAMPLE_ADRS.length)
+    cy.get("[aria-live='polite']").should('contain.text', '4 of 4 records shown')
     cy.checkA11y()
   })
 

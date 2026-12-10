@@ -110,6 +110,8 @@ describe('Dialog', () => {
 
   it('has no axe accessibility violations (closed)', () => {
     cy.mountAccessible(<Fixture />)
+    cy.findByRole('button', { name: 'Open dialog' }).should('be.visible')
+    cy.findByRole('dialog').should('not.exist')
     cy.checkA11y()
   })
 

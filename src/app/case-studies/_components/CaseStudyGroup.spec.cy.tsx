@@ -50,6 +50,8 @@ describe('CaseStudyGroup', () => {
         <CaseStudyGroup group={RESEARCH} />
       </div>
     )
+    cy.findAllByTestId('case-study-group').should('have.length', 2)
+    cy.get('h2#era-engineering').should('contain.text', 'Engineering')
     cy.checkA11y()
   })
 })

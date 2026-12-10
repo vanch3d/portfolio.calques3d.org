@@ -215,6 +215,7 @@ describe('ConstructionPanel', () => {
           <span>panel content</span>
         </ConstructionPanel>
       )
+      cy.findByTestId('construction-panel-hint').should('have.text', 'No tags selected')
       cy.checkA11y()
     })
 
@@ -224,6 +225,9 @@ describe('ConstructionPanel', () => {
           <span>panel content</span>
         </ConstructionPanel>
       )
+      cy.findByTestId('construction-panel-body')
+        .should('be.visible')
+        .and('have.attr', 'aria-label', 'Tags')
       cy.checkA11y()
     })
 
@@ -233,6 +237,9 @@ describe('ConstructionPanel', () => {
           <span>panel content</span>
         </ConstructionPanel>
       )
+      cy.findByTestId('custom-trigger')
+        .should('have.attr', 'aria-expanded', 'true')
+        .and('contain.text', 'Custom open')
       cy.checkA11y()
     })
   })

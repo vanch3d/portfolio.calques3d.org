@@ -53,6 +53,7 @@ describe('FilterInputDemo', () => {
 
   it('has no axe accessibility violations (default state)', () => {
     cy.mountAccessible(<FilterInputDemo placeholder="SEARCH..." ariaLabel="Search records" />)
+    cy.findByRole('textbox', { name: 'Search records' }).should('have.value', '')
     cy.checkA11y()
   })
 
@@ -60,6 +61,7 @@ describe('FilterInputDemo', () => {
     cy.mountAccessible(
       <FilterInputDemo placeholder="SEARCH..." ariaLabel="Search records" startAddon="⌕" />
     )
+    cy.findByTestId('filter-input').should('contain.text', '⌕')
     cy.checkA11y()
   })
 })

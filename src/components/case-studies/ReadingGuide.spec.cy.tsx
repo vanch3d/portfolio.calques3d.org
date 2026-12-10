@@ -14,6 +14,7 @@ describe('ReadingGuide', () => {
         <ReadingGuide>Text.</ReadingGuide>
       </div>
     )
+    cy.findByTestId('aside').should('contain.text', 'Reading guide').and('contain.text', 'Text.')
     cy.checkA11y()
   })
 })

@@ -110,6 +110,11 @@ describe('EraColumn — research', () => {
   })
 
   it('has no axe accessibility violations', () => {
+    cy.findByTestId('projects-list').should(
+      'have.attr',
+      'aria-label',
+      'Research projects, newest first'
+    )
     cy.checkA11y()
   })
 })
@@ -179,6 +184,7 @@ describe('EraColumn — case studies', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<EraColumn {...WITH_CASE_STUDY} />)
+    cy.findByTestId('case-study-marker').should('be.visible')
     cy.checkA11y()
   })
 })
@@ -215,6 +221,11 @@ describe('EraColumn — engineering', () => {
   })
 
   it('has no axe accessibility violations', () => {
+    cy.findByTestId('projects-list').should(
+      'have.attr',
+      'aria-label',
+      'Engineering projects, newest first'
+    )
     cy.checkA11y()
   })
 })
