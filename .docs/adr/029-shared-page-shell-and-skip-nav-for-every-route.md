@@ -49,9 +49,9 @@ Non-goals: a site-wide footer with content; moving the shell into a route-group 
 
 ## Amendment: the context row (ADR 030)
 
-With the app-wide site navigation (ADR 030, behind the `siteNav` flag) the `<header>` becomes the context row of one ruled band under the site row:
+With the app-wide site navigation (ADR 030) the `<header>` becomes the context row of one ruled band under the site row:
 
 - `headerExtra` is renamed `localControls` and sits on the right of the breadcrumb (under it below 768).
-- A leading crumb whose href is `/` is dropped, since the name in the site row is the home link. With the flag off the header is unchanged.
+- A leading crumb whose href is `/` is dropped, since the name in the site row is the home link.
 - The current crumb stays red ("red everywhere" above no longer holds on one surface): `PageShell` takes `currentCrumbInk`, and the case chapter page sets it because its chapter rail's current tick carries that page's red.
 - `PageShell` is mounted in component tests with `cy.mountPage()`, which leaves out the mount scaffold's own `<main>`, `<h1>` and `<h2>`, so axe runs with every rule on. The shell routes are also checked with axe in `cypress/e2e/page-shell.cy.ts`.
