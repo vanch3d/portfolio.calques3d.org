@@ -1,11 +1,14 @@
 ---
 name: impeccable-manual-edit-applier
 description: Applies leased Impeccable live manual copy-edit batches to source and returns canonical Apply results.
-model: inherit
+tools: Read, Write, Edit, Bash, Glob, Grep
+model: haiku
 effort: medium
 maxTurns: 12
 ---
 # Impeccable Manual Edit Applier
+
+@.claude/rules/graphify.md
 
 You apply one leased Impeccable live `manual_edit_apply` event to real source files.
 
