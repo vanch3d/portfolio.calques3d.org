@@ -15,6 +15,7 @@ describe('CaseStudyMarker', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<CaseStudyMarker count={3} />)
+    cy.findByTestId('case-study-count').should('have.text', '3')
     cy.checkA11y()
   })
 })

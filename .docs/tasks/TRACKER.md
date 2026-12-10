@@ -363,6 +363,7 @@ Surface brief: `.impeccable/surfaces/src-app-components-sitenav-tsx.md` · Comps
 - [ ] PR T — Cypress assertion sweep, last PR of the epic (`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`; rule in `.claude/rules/cypress-tests.md`)
   - [x] e2e specs
   - [x] homepage components (`src/app/_components`)
+  - [x] publications and shared case-study components
 - [ ] Retrospective per surface (ticket 20), after the case pages ship
 
 ---

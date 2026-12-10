@@ -20,6 +20,7 @@ describe('Aside', () => {
         <Aside label="Note">Text.</Aside>
       </div>
     )
+    cy.findByTestId('aside').should('have.attr', 'aria-label', 'Note').and('contain.text', 'Text.')
     cy.checkA11y()
   })
 })
