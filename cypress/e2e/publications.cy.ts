@@ -12,6 +12,15 @@
  * after the nvl. prefix is stripped), used below to exercise tag filtering.
  */
 
+import {
+  itHasNoAxeViolations,
+  itLoadsWithoutError,
+  itMarksCurrentCrumb,
+  itRendersH1,
+  itSiteNavLinksHome,
+  visitWithAxe,
+} from '../support/route-checks'
+
 /**
  * `next dev` (Turbopack) compiles each route on first request rather than
  * ahead of time — see the `distDir` comment in next.config.ts. The very
@@ -36,30 +45,14 @@ function toggleDrawer(): void {
 describe('/publications', () => {
   beforeEach(() => {
     cy.viewport(1280, 900)
-    cy.visit('/publications')
-    cy.injectAxe()
+    visitWithAxe('/publications')
   })
 
-  it('loads without error', () => {
-    cy.location('pathname').should('eq', '/publications')
-    cy.get('main').should('exist')
-  })
-
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
-
-  it("renders a visible h1 containing 'Publications'", () => {
-    cy.get('h1').should('be.visible').and('contain.text', 'Publications')
-  })
-
-  it('the site nav links back to /', () => {
-    cy.get("nav#site-nav a[href='/']").should('exist')
-  })
-
-  it("breadcrumb marks 'Publications' as current with aria-current", () => {
-    cy.get("[aria-current='page']").should('contain.text', 'Publications')
-  })
+  itLoadsWithoutError('/publications')
+  itHasNoAxeViolations()
+  itRendersH1('Publications')
+  itSiteNavLinksHome()
+  itMarksCurrentCrumb('Publications')
 
   it('renders the publication count matching the MSW fixture data', () => {
     cy.findByTestId('counter-records').should('contain.text', '3')

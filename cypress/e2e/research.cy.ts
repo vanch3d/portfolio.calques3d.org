@@ -10,33 +10,26 @@
  * in .local/test-review-design-issues.md.
  */
 
+import {
+  itHasNoAxeViolations,
+  itLoadsWithoutError,
+  itMarksCurrentCrumb,
+  itRendersH1,
+  itSiteNavLinksHome,
+  visitWithAxe,
+} from '../support/route-checks'
+
 describe('/research', () => {
   beforeEach(() => {
     cy.viewport(1280, 900)
-    cy.visit('/research')
-    cy.injectAxe()
+    visitWithAxe('/research')
   })
 
-  it('loads without error', () => {
-    cy.location('pathname').should('eq', '/research')
-    cy.get('main').should('exist')
-  })
-
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
-
-  it("renders a visible h1 containing 'Research'", () => {
-    cy.get('h1').should('be.visible').and('contain.text', 'Research')
-  })
-
-  it('the site nav links back to /', () => {
-    cy.get("nav#site-nav a[href='/']").should('exist')
-  })
-
-  it("breadcrumb marks 'Research' as current with aria-current", () => {
-    cy.get("[aria-current='page']").should('contain.text', 'Research')
-  })
+  itLoadsWithoutError('/research')
+  itHasNoAxeViolations()
+  itRendersH1('Research')
+  itSiteNavLinksHome()
+  itMarksCurrentCrumb('Research')
 
   it('has exactly one active-mark element (One Red Rule)', () => {
     cy.get('.active-mark').should('have.length', 1)
