@@ -76,6 +76,8 @@ describe('ProjectTitle', () => {
         subtitle="Lead Frontend Engineer · HiveMQ · Landshut, Germany"
       />
     )
+    cy.contains('h1', 'Frontend Architecture for Industrial IoT').should('be.visible')
+    cy.findByTestId('project-title').should('contain.text', 'Landshut, Germany')
     cy.checkA11y()
   })
 })

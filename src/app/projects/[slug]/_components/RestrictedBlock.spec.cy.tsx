@@ -17,6 +17,7 @@ describe('RestrictedBlock', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<RestrictedBlock />)
+    cy.findByTestId('restricted-block').should('be.visible')
     cy.checkA11y()
   })
 })

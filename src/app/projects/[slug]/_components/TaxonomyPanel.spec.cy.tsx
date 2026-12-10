@@ -131,6 +131,7 @@ describe('TaxonomyPanel', () => {
         roleOrFunding={{ kind: 'funding', value: 'EPSRC' }}
       />
     )
+    cy.findByTestId('taxonomy-panel').contains('dt', 'Funding').should('be.visible')
     cy.checkA11y()
   })
 
@@ -144,6 +145,8 @@ describe('TaxonomyPanel', () => {
         client="HiveMQ GmbH"
       />
     )
+    cy.findByTestId('taxonomy-panel').find('.text-active').should('contain.text', 'Ongoing')
+    cy.findByTestId('taxonomy-panel').should('contain.text', 'Lead Frontend Engineer')
     cy.checkA11y()
   })
 })

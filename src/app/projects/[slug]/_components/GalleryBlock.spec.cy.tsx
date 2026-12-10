@@ -22,6 +22,7 @@ describe('GalleryBlock', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<GalleryBlock galleryAlbum="calques3d" />)
+    cy.findByTestId('gallery-block').should('be.visible')
     cy.checkA11y()
   })
 })

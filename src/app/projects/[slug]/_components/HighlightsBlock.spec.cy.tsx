@@ -25,6 +25,7 @@ describe('HighlightsBlock', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<HighlightsBlock highlights={['Cut build time by 40%']} />)
+    cy.findByTestId('highlights-block').find('li').should('have.length', 1)
     cy.checkA11y()
   })
 })
