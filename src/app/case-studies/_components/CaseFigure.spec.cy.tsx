@@ -51,7 +51,7 @@ describe('CaseFigure', () => {
         images={IMAGES}
       />
     )
-    cy.contains('Piwigo comment')
+    cy.contains('Piwigo comment').should('be.visible')
   })
 
   it('renders a labelled placeholder for an unresolved image', () => {

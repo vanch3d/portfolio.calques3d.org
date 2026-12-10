@@ -51,7 +51,7 @@ describe('CaseStudyEntry', () => {
 
   it('shows the summary when the frontmatter has one', () => {
     mountEntry({ ...BASE, caseStudy: { ...BASE.caseStudy, summary: 'A short teaser.' } })
-    cy.contains('A short teaser.')
+    cy.contains('A short teaser.').should('be.visible')
   })
 
   it('wraps a very long title without breaking the row', () => {

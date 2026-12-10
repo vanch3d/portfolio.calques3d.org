@@ -25,7 +25,7 @@ describe('CaseStudiesLeadBody', () => {
 
   it('renders the lead paragraphs after the title', () => {
     cy.mountAccessible(<CaseStudiesLeadBody Content={Intro} />)
-    cy.contains('I design and build the interface')
+    cy.contains('I design and build the interface').should('be.visible')
   })
 
   it('has no axe accessibility violations', () => {

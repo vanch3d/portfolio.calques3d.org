@@ -1,4 +1,4 @@
-Status: open (raised 2026-12-07 from SonarCloud on PR #49; sweep is the last PR of the `epic/site-nav` epic)
+Status: resolved (raised 2026-12-07 from SonarCloud on PR #49; fixed by the sweep, the last PR of the `epic/site-nav` epic)
 
 # Cypress tests without an explicit assertion (SonarCloud S2699)
 
@@ -122,3 +122,9 @@ The pattern comes from `.claude/rules/accessibility.md`, whose examples were axe
 - Survey script reports zero assertion-free `it()` blocks.
 - Every touched spec still passes; no assertion added only to satisfy the rule.
 - SonarCloud shows no S2699 issue on the PR.
+
+## Answer
+
+Resolved by the sweep (branch `test/cypress-assertion-sweep`), in seven batches: the e2e specs, the homepage components, the case-study route components, the lab components, the project page components, the publication and shared case-study components, and the ui atoms and molecules. Every axe-only test now asserts the state it runs on before `cy.checkA11y()`; the e2e route specs share one `itHasNoAxeViolations()` helper in `cypress/support/route-checks.ts`. The three placeholder specs (`IdentityBlock`, `AdrRegisterHeader`, `InsightCalloutStrip`) and the `pr-snapshots` "skipped" test are gone; the e2e describes carry the coverage. Four component render tests that used a bare `cy.contains(...)` now end in `.should('be.visible')`. The tests that assert through a helper (`page-shell`, `reading-preference`, `CareerArc.responsive`, `ReadingPreferenceApplier`) were already compliant and are unchanged.
+
+The survey script now counts a call to a helper named `expectX()` or `assertX()` as an assertion and no longer counts `.then(`. It reports zero assertion-free `it()` blocks in 101 spec files. The file list above is the baseline from before the sweep.

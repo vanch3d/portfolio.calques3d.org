@@ -43,8 +43,7 @@ tree. Delete it, and let the E2E spec carry the coverage. Do not keep an asserti
 
 ---
 
-## Where the sweep stands
+## The sweep is done
 
-The assertion-free tests that predate this rule are tracked in
-`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`. New and changed specs follow the rule
-from now on; the existing ones are fixed in the last PR of the site-nav epic.
+The assertion-free tests that predated this rule were fixed in the last PR of the site-nav epic
+(`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`). Every spec follows the rule now.

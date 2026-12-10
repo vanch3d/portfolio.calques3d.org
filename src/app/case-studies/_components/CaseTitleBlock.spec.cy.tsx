@@ -12,8 +12,8 @@ describe('CaseTitleBlock', () => {
 
   it('shows the draft mark and the chapter count on a hub', () => {
     cy.mountAccessible(<CaseTitleBlock title="Hub" status="draft" chapterCount={6} />)
-    cy.contains('Draft')
-    cy.contains('6 chapters')
+    cy.contains('Draft').should('be.visible')
+    cy.contains('6 chapters').should('be.visible')
   })
 
   it('shows no reading time', () => {
