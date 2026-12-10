@@ -148,11 +148,14 @@ describe('AdrRegisterTable', () => {
 
   it('has no axe accessibility violations (populated table with active row)', () => {
     cy.mountAccessible(<AdrRegisterTable adrs={SAMPLE_ADRS} mostRecentAcceptedNumber={18} />)
+    cy.get('tbody tr').should('have.length', SAMPLE_ADRS.length)
+    cy.findByTestId('adr-row-018').find('td').first().should('have.class', 'text-active')
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations (empty state)', () => {
     cy.mountAccessible(<AdrRegisterTable adrs={[]} mostRecentAcceptedNumber={null} />)
+    cy.findByTestId('no-results').should('be.visible')
     cy.checkA11y()
   })
 })

@@ -70,6 +70,7 @@ describe('PropsTable', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<PropsTable rows={[REQUIRED_ROW, OPTIONAL_ROW, OPTIONAL_NO_DEFAULT]} />)
+    cy.get('tbody tr').should('have.length', 3)
     cy.checkA11y()
   })
 })

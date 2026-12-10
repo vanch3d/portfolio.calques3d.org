@@ -97,11 +97,14 @@ describe('NamedRuleCard', () => {
 
   it('has no axe accessibility violations (with rationale)', () => {
     cy.mountAccessible(<NamedRuleCard {...ONE_RED} />)
+    cy.findByTestId('named-rule-rationale').should('contain.text', 'A second red')
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations (without rationale)', () => {
     cy.mountAccessible(<NamedRuleCard {...FLAT} />)
+    cy.contains('article h3', FLAT.name).should('be.visible')
+    cy.findByTestId('named-rule-rationale').should('not.exist')
     cy.checkA11y()
   })
 
@@ -113,6 +116,7 @@ describe('NamedRuleCard', () => {
         <NamedRuleCard {...FLAT} />
       </div>
     )
+    cy.get('article h3').should('have.length', 3)
     cy.checkA11y()
   })
 })

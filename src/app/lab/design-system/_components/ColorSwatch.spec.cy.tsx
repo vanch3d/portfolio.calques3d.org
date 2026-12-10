@@ -162,11 +162,14 @@ describe('ColorSwatch', () => {
     // visible. axe must not flag the low-contrast swatch block itself — it has
     // role=img and carries no text, so contrast rules do not apply to the block.
     cy.mountAccessible(<ColorSwatch {...GROUND} />)
+    cy.findByRole('img', { name: GROUND.ariaLabel }).should('have.class', 'bg-ground')
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations (accent colour with named-rule callout)', () => {
     cy.mountAccessible(<ColorSwatch {...ACTIVE} />)
+    cy.findByRole('img', { name: ACTIVE.ariaLabel }).should('have.class', 'bg-active')
+    cy.contains(ACTIVE.namedRule.name).should('be.visible')
     cy.checkA11y()
   })
 
@@ -180,6 +183,7 @@ describe('ColorSwatch', () => {
         <ColorSwatch {...ACTIVE} />
       </div>
     )
+    cy.get('[role="img"]').should('have.length', 5)
     cy.checkA11y()
   })
 })
