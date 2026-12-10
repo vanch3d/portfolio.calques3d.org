@@ -1,6 +1,7 @@
 # 14 Context pile: how much stays readable, and what gives way first
 
-Status: accepted 2026-11-27
+Status: resolved
+Decided: 2026-11-27.
 Source: design-director, round 3 comp `case-study-page-comp-v5-sheets`, 2026-11-27. Follows ticket 12.
 
 ## What was built

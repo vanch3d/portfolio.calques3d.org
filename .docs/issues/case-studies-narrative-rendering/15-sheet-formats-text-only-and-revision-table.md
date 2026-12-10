@@ -1,6 +1,7 @@
 # 15 Sheet widths, text-only sheets and the revision table
 
-Status: decided 2026-11-27 (v6 comp needed to drop the revision table)
+Status: resolved
+Decided: 2026-11-27 (a v6 comp was needed to drop the revision table).
 Source: design-director, round 3 comp `case-study-page-comp-v5-sheets`, 2026-11-27. Answers the "text-only sheets
 feel empty" and "none issued" weaknesses in ticket 12.
 

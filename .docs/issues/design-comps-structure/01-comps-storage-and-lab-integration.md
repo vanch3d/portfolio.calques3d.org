@@ -1,8 +1,8 @@
-Status: open (raised 2026-12-07, to be taken up when the site-nav work ends)
+Status: open
 
 # Rethink comp storage and persistence; consider a home inside the app (design / lab)
 
-Source: Nicolas, 2026-12-07, end of the site-nav comps round.
+Source: Nicolas, 2026-12-07, end of the site-nav comps round. To be taken up when the site-nav work ends.
 
 ## Problem
 

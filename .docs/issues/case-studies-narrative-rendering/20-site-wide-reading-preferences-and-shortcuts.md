@@ -1,6 +1,7 @@
 # 20 Site-wide reading preferences and shortcut help in the nav bar
 
-Status: shipped in the site-nav epic (`epic/site-nav`, ADR 030 and ADR 031): the nav, the reading preference and the shortcut switch and list are live. Open: the per-surface retrospective, after the case pages ship (TRACKER, Track S)
+Status: resolved
+Resolution: shipped in the site-nav epic (`epic/site-nav`, ADR 030 and ADR 031): the nav, the reading preference and the shortcut switch and list are live. The per-surface retrospective stays open until the case pages ship (TRACKER, Track S).
 Source: Nicolas, 2026-11-27, decision on ticket 13. Cross-app: not specific to case studies.
 
 ## Timing (Nicolas, 2026-11-27)
@@ -17,7 +18,8 @@ Input for the app-wide top navigation design. The case-study pages are the first
 
 1. **Reading preference**, one control, two values: motion (full or reduced, default from
    `prefers-reduced-motion`) and layout (narrative sheets or plain column). Persisted in `localStorage`, applied
-   before first paint (tiny inline script, no flash); with no JS the page is the plain column.
+   after hydration by a client component, with no injected script (as built, ADR 031); with no JS the page is the
+   plain column.
 2. **Keyboard shortcuts on/off**, a global switch (WCAG 2.1.4, single-character shortcuts must be switchable).
 3. **Shortcut list** ("help"), opened from the nav and by keyboard, whose entries depend on the current surface
    (for the case page: next and previous sheet, overview, expand plate; other pages list none or their own).
@@ -100,7 +102,7 @@ Inputs a planning session needs, in order:
 3. Decisions to record before implementation: the open questions above and the control form (menu, popover,
    dialog); an ADR for preference storage and the no-flash approach, and one for the app-wide nav.
 4. Implementation as small steps behind a flag (as D0 of the narrative plan): nav component refactor on reused
-   atoms and migrated home page; `PageShell` integration; preference store and inline script; controls; shortcut
+   atoms and migrated home page; `PageShell` integration; preference store and its applier; controls; shortcut
    list; per-surface retrospective. Each step with Vitest, Cypress CT with axe, E2E on the affected routes.
 5. Sequencing: it blocks the case-page steps that depend on the nav (narrative plan step 8 onward revisits D3 with
    the real header). Steps 4 and 5 of the landing PR do not depend on it.
@@ -112,8 +114,8 @@ Related: `.docs/issues/page-chrome-consistency/01-header-and-responsive-layout-c
 ## Scope
 
 1. **Reading preference** in the site nav: motion (full or reduced, default from `prefers-reduced-motion`) and
-   layout (narrative or plain column). Persisted in `localStorage`, read by a tiny inline script before paint so
-   there is no flash; the no-JS path is the plain column.
+   layout (narrative or plain column). Persisted in `localStorage` and applied after hydration (a first plan used a
+   tiny inline script before paint; ADR 031 replaced it, accepting a brief flash); the no-JS path is the plain column.
 2. **Keyboard shortcuts**: a global on/off switch (WCAG 2.1.4, single-character shortcuts) and a "list of
    shortcuts" help reachable from the nav bar. The list is surface-dependent: it shows only the shortcuts that
    exist on the current page.

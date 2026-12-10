@@ -1,6 +1,7 @@
 # 13 Motion switch, reader mode and browser support
 
-Status: decided 2026-11-27; follow-up in ticket 20
+Status: resolved
+Decided: 2026-11-27; follow-up in ticket 20.
 Source: design-director, round 2 case-page comps, 2026-11-26.
 
 ## Problem

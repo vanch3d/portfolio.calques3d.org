@@ -36,8 +36,8 @@ Two rows, one ruled band.
    row is the home link); the current crumb keeps its red (ADR 029). Design-system section links and the case page's
    "Project: X" link become right-side local controls. With nothing to show on the right, the row is the breadcrumb.
 
-Slot (client-side) is used only for interactive, route-specific content in the "···" widget (local sections,
-per-surface shortcut entries). The widget says so when a surface ignores the reading preference.
+Route-specific content stays out of the nav: per-surface shortcut entries reach the list through `useShortcut`
+(ADR 031). The Reading control says so when no page uses a setting yet.
 
 ## Constraints
 
@@ -47,10 +47,10 @@ per-surface shortcut entries). The widget says so when a surface ignores the rea
 - Phone: no width-hidden items. Menu button opens a panel of flat 44px rows (ghost dividers, heavy bottom rule) holding
   the five items plus Reading, Shortcuts and Contact sections. Settles `case-studies-surface/01-site-nav-mobile-collapse.md`.
 - No-JS path: links, breadcrumb and local links render; preference defaults to the plain column.
-- Preference applied after hydration by a client component that sets `data-motion` and `data-layout` on `<html>` (no injected script, ADR 031), stored in
+- Preference applied after hydration by a client component that sets `data-motion`, `data-layout` and `data-shortcuts` on `<html>` (no injected script, ADR 031), stored in
   `localStorage`. WCAG 2.1.4: single-character shortcuts can be turned off; shortcut list opens by keyboard.
 - All strings in `messages/en.json`, one namespace per component. WCAG 2.1 AA, axe clean.
-- Behind a `siteNav` flag (ADR 028) during migration.
+- Was built behind a `siteNav` flag (ADR 028), since retired.
 
 ## States and ranges
 
@@ -82,8 +82,8 @@ decision, named in the comp.
   (keep the current crumb), local controls move under the breadcrumb or into the Menu panel, never clipped.
 - **Panels:** the "···" popover becomes a full-width panel inside the Menu on phone; the shortcut dialog becomes a
   full-height sheet. 44px tap targets, no hover dependence, safe against dynamic browser chrome.
-- **Touch and keyboard:** shortcut entries are hidden or reduced on `(hover: none)` with a decision recorded; the
-  preference stays everywhere.
+- **Touch and keyboard:** shortcut entries are not hidden on `(hover: none)` (ADR 030); the section shrinks to the
+  switch plus "Show list". The preference stays everywhere.
 - **Pinned vs in-flow:** home's fixed bar and the in-flow bar are shown at each width, with the case page's sticky
   chrome (ChapterRail, phone bar and Overview button) stacked below the scrolled-away nav; the 30 percent pile budget
   must hold.

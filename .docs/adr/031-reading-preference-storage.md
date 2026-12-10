@@ -27,7 +27,7 @@ The site offers one reading preference with two values: motion (full or reduced,
 - **Shortcuts default on, before the applier runs:** the server renders and the client assumes `shortcuts: on`, and a stored `off` takes effect only once the applier has set the attribute. In that brief window after hydration a single-character key can fire. This is accepted: the window ends as soon as the applier runs after hydration, the only global key opens a dialog that can be closed with `?` or Esc and changes nothing on the page, and the alternative (a pre-paint script) is rejected above. A surface that registers a destructive shortcut must not rely on the default and has to revisit this.
 - **Defaults and no-JS path:** with no stored value, motion follows `prefers-reduced-motion`; layout defaults to the plain column. Until the applier runs, and with JavaScript off, the page is the plain column, and a media query in the base CSS applies the OS reduced-motion setting without any attribute. A surface opts into the narrative layout only when the attribute says so.
 - **Single source of logic:** the parse, validate and default rules live in one tested module (Vitest). A stored value that is not one of the known values is ignored. Invalid or unavailable storage (private mode, quota) falls back to the defaults and never throws.
-- **Scope:** the preference is global, its effect is local. A surface that ignores a setting says so in the Reading control rather than silently not responding.
+- **Scope:** the preference is global, its effect is local. The Reading control says so when no page uses a setting yet, rather than letting it silently do nothing.
 
 ## Consequences
 
