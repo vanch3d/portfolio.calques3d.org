@@ -147,6 +147,10 @@ Two commands in `.claude/commands/`:
 - `/comp-server [start|stop|status]` — manage the comp preview server at port 5001
 - `/comp-approve <filename>` — approve a draft comp, commit it, update the surface brief
 
+### Pull requests
+
+Commits go through `/pr-commits` (plan file, then an explicit go). The PR goes through `/pr-flow`: description, draft PR, two-axis review, then a check of the PR's CI (`gh pr checks`) and SonarQube analysis (the `sonarqube` MCP server, org `vanch3d`). Both checks are read-only: report, then ask before fixing. Never run `gh pr ready` or merge. See ADR 016 and `.claude/skills/pr-flow/SKILL.md`.
+
 ### Engineering process
 
 **Pragmatic TDD:** every component and utility ships with a co-located test. The test narrative is written when the component is created. Test execution is delegated to the `tester` sub-agent and runs in parallel. See `.claude/agents/nextjs-engineer.md` for the full process and done criteria.
