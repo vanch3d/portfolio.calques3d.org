@@ -6,6 +6,7 @@ plans:
   - .docs/tasks/2026-09-08-project-surface.md
   - .docs/tasks/2026-09-27-project-image-generation.md
   - .docs/tasks/2026-10-23-career-arc-fixes.md
+  - .docs/tasks/2026-12-07-site-nav.md
 epic: epic/design-compass-app
 status: in-progress
 ---
@@ -313,7 +314,9 @@ suppressHydrationWarning>` — `6d9198f`
 
 ## Track S — Site-wide top navigation
 
-Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` when Nicolas is satisfied. Flag: `siteNav` (ADR 028).
+Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` when Nicolas is satisfied. Flag: `siteNav` (ADR 028), now retired.
+Plan: `.docs/tasks/2026-12-07-site-nav.md` · Ticket: `.docs/issues/case-studies-narrative-rendering/20-site-wide-reading-preferences-and-shortcuts.md`
+Surface brief: `.impeccable/surfaces/src-app-components-sitenav-tsx.md` · Comps (approved 2026-12-07): `.docs/design/comps/site-nav-comp-v1*.html`
 
 - [x] PR A1 — atoms (`feat/site-nav-atoms`)
   - [x] prettier pass on three unrelated files
@@ -356,7 +359,7 @@ Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` whe
   - [x] review fixes: shortcut guards, ? toggles the list, hooks and namespace tidy
 - [x] Flag retirement — the `siteNav` flag, `LegacySiteNav`, the `SiteNav` selector and the `HomePage.nav_*` strings are gone (`refactor/site-nav-flag-retirement`)
   - [x] review fixes: PageShell loses the contextRow prop
-- [ ] PR 0 — design record (ADRs 030 and 031, comps, surface brief, plan, ticket 20, comps-structure ticket)
+- [x] PR 0 — design record (ADRs 030 and 031, comps, surface brief, plan, tickets 13 to 16 and 20, comps-structure ticket) (`docs/site-nav-design-record`)
 - [ ] PR T — Cypress assertion sweep, last PR of the epic (`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`; rule in `.claude/rules/cypress-tests.md`)
 - [ ] Retrospective per surface (ticket 20), after the case pages ship
 

@@ -1,0 +1,2286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Site nav comp v1: interactive prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&family=Spectral:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-ground: #f8f4ed;
+        --color-ink: #2a2a2a;
+        --color-ink-secondary: #6b6b6b;
+        --color-ink-ghost: #c8c4bc;
+        --color-active: #c0392b;
+        --color-ink-wash: color-mix(in oklab, var(--color-ink) 8%, transparent);
+        --font-display: 'STIX Two Text', Georgia, serif;
+        --font-body: 'Spectral', Georgia, serif;
+        --font-label: 'Space Mono', 'Courier New', monospace;
+        --text-display: clamp(3.5rem, 6vw, 4.5rem);
+        --text-headline: clamp(1.5rem, 2.5vw, 2rem);
+        --text-title: clamp(1.125rem, 1.5vw, 1.25rem);
+        --text-body: 1.0625rem;
+        --text-caption: 0.875rem;
+        --text-label: 0.6875rem;
+        --text-name: 1.0625rem;
+        --leading-display: 1.1;
+        --leading-headline: 1.25;
+        --leading-body: 1.7;
+        --leading-caption: 1.55;
+        --leading-label: 1.4;
+        --tracking-label: 0.1em;
+        --tracking-wide: 0.12em;
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 2rem;
+        --space-xl: 3rem;
+        --space-dense: 1.75rem;
+        --line-heavy: 1.5px;
+        --line-medium: 1px;
+        --line-ghost: 0.5px;
+        --line-tick-tall: 10px;
+        --line-tick-project: 16px;
+        --page-margin: clamp(1.5rem, 5vw, 3rem);
+        --page-max-width: 1080px;
+        --nav-height: 3.5rem;
+        --tap: 2.75rem;
+        --measure-body: 68ch;
+        --popover-w: 22rem;
+        --dialog-w: 30rem;
+        --z-index-nav: 100;
+        --z-index-rail: 10;
+        --z-index-overlay: 200;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        background: var(--color-ground);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        font-size: var(--text-body);
+        line-height: var(--leading-body);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: var(--line-medium) solid var(--color-active);
+        outline-offset: 3px;
+      }
+      .is-focus {
+        outline: var(--line-medium) solid var(--color-active);
+        outline-offset: 3px;
+      }
+
+      /* frame: board = fixed-size viewport; live = the real viewport */
+      .frame {
+        position: relative;
+        background: var(--color-ground);
+        font-size: var(--text-body);
+        --pos-fixed: absolute;
+        --vh: var(--h);
+      }
+      .frame--board {
+        container: frame / inline-size;
+        width: var(--w);
+        height: var(--h);
+        overflow: hidden;
+        --hero-h: var(--h);
+      }
+      .frame--live {
+        --pos-fixed: fixed;
+        --vh: 100dvh;
+        --hero-h: 100vh;
+        min-height: 100vh;
+      }
+      .zoom2 {
+        --text-label: 1.375rem;
+        --text-caption: 1.75rem;
+        --text-body: 2.125rem;
+        --text-name: 2.125rem;
+        --text-headline: 2.5rem;
+        --text-title: 2.25rem;
+      }
+      .page-wrap {
+        max-width: var(--page-max-width);
+        margin-inline: auto;
+        padding-inline: var(--page-margin);
+      }
+
+      /* shared atoms (mirror the production ones) */
+      .label {
+        font-family: var(--font-label);
+        font-size: var(--text-label);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        color: var(--color-ink-secondary);
+        line-height: var(--leading-label);
+        font-variant-numeric: tabular-nums;
+      }
+      .nav-link {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: var(--line-ghost);
+        text-decoration-color: var(--color-ink-ghost);
+        transition: color 0.15s;
+      }
+      .nav-link:hover {
+        color: var(--color-ink);
+        text-decoration-color: var(--color-ink);
+        text-decoration-thickness: var(--line-medium);
+      }
+      .nav-link[aria-current='page'] {
+        color: var(--color-ink);
+        text-decoration-color: var(--color-ink);
+        text-decoration-thickness: var(--line-heavy);
+      }
+      .btn-line {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-sm);
+        min-height: var(--tap);
+        min-width: var(--tap);
+        padding-inline: var(--space-md);
+        border: var(--line-medium) solid var(--color-ink-secondary);
+        color: var(--color-ink);
+        font-family: var(--font-label);
+        font-size: var(--text-label);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        line-height: var(--leading-label);
+        text-decoration: none;
+      }
+      .btn-line:hover {
+        border-color: var(--color-ink);
+      }
+      .btn-line[aria-expanded='true'],
+      .btn-line.is-selected {
+        background: var(--color-ink);
+        border-color: var(--color-ink);
+        color: var(--color-ground);
+      }
+      .sect-label {
+        font-family: var(--font-label);
+        font-style: normal;
+        font-weight: 400;
+        font-size: var(--text-label);
+        letter-spacing: var(--tracking-wide);
+        text-transform: uppercase;
+        color: var(--color-ink-secondary);
+        line-height: var(--leading-label);
+      }
+
+      /* ── site row ── */
+      .sitenav {
+        background: var(--color-ground);
+        z-index: var(--z-index-nav);
+        position: relative;
+      }
+      .sitenav--fixed {
+        position: var(--pos-fixed);
+        top: 0;
+        left: 0;
+        right: 0;
+        transform: translateY(-100%);
+        transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .sitenav--fixed.is-visible,
+      .sitenav--fixed:focus-within {
+        transform: translateY(0);
+      }
+      .sitenav__row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        min-height: var(--nav-height);
+        padding-block: var(--space-xs);
+        border-bottom: var(--line-ghost) solid var(--color-ink-ghost);
+      }
+      .sitenav--fixed .sitenav__row {
+        padding-inline: var(--page-margin);
+        border-bottom: var(--line-medium) solid var(--color-ink-ghost);
+      }
+      .sitenav__name {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: var(--text-name);
+        line-height: 1.25;
+        color: var(--color-ink);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .sitenav--fixed .sitenav__name {
+        opacity: 0;
+        transition: opacity 0.4s ease 0.2s;
+      }
+      .sitenav--fixed.is-visible .sitenav__name,
+      .sitenav--fixed:focus-within .sitenav__name {
+        opacity: 1;
+      }
+      .sitenav__rule {
+        display: none;
+        flex: 1;
+        height: var(--line-ghost);
+        background: var(--color-ink-ghost);
+      }
+      .sitenav__items {
+        display: none;
+        align-items: stretch;
+        gap: var(--space-md);
+      }
+      .sitenav__item {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+        text-decoration-line: underline;
+      }
+      .sitenav__more {
+        display: none;
+        position: relative;
+      }
+      .sitenav__menu-btn {
+        display: inline-flex;
+        flex: none;
+      }
+      .menu {
+        background: var(--color-ground);
+        border-bottom: var(--line-heavy) solid var(--color-ink);
+        max-height: calc(var(--vh) - var(--nav-height));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .sitenav--fixed .menu {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+      }
+      .menu__row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+        min-height: var(--tap);
+        padding-inline: var(--page-margin);
+        border-top: var(--line-ghost) solid var(--color-ink-ghost);
+        text-decoration: none;
+      }
+      .menu__row:first-child {
+        border-top: 0;
+      }
+      .menu__row[aria-current='page'] {
+        color: var(--color-ink);
+      }
+      .menu__row[aria-current='page']::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: var(--line-heavy);
+        background: var(--color-ink);
+      }
+      .menu .prefs {
+        --pad: var(--page-margin);
+      }
+      @media (min-width: 768px) {
+        .sitenav__items {
+          display: flex;
+          gap: var(--space-md);
+        }
+        .sitenav__more {
+          display: block;
+          flex: none;
+        }
+        .sitenav__menu-btn,
+        .menu {
+          display: none !important;
+        }
+        .sitenav__name {
+          flex: none;
+          white-space: nowrap;
+        }
+      }
+      @media (min-width: 1024px) {
+        .sitenav__items {
+          gap: var(--space-dense);
+        }
+        .sitenav__rule {
+          display: block;
+        }
+      }
+
+      /* popover (desktop) and shared prefs body */
+      .pop {
+        position: absolute;
+        right: 0;
+        top: calc(100% + var(--space-sm));
+        width: min(var(--popover-w), calc(100cqw - 2 * var(--page-margin)));
+        background: var(--color-ground);
+        border: var(--line-medium) solid var(--color-ink);
+        border-top: var(--line-heavy) solid var(--color-ink);
+        z-index: var(--z-index-nav);
+      }
+      .frame--live .pop {
+        width: min(var(--popover-w), calc(100vw - 2 * var(--page-margin)));
+      }
+      .prefs {
+        --pad: var(--space-md);
+      }
+      .prefs__sect {
+        padding: var(--space-md) var(--pad);
+        border-top: var(--line-ghost) solid var(--color-ink-ghost);
+      }
+      .prefs__sect:first-child {
+        border-top: 0;
+      }
+      .prefs__sect > .sect-label {
+        display: block;
+        margin-bottom: var(--space-sm);
+      }
+      .menu .prefs__sect:first-child {
+        border-top: var(--line-ghost) solid var(--color-ink-ghost);
+      }
+      .pref {
+        margin-bottom: var(--space-md);
+      }
+      .pref:last-child {
+        margin-bottom: 0;
+      }
+      .pref__name {
+        display: block;
+        margin-bottom: var(--space-xs);
+      }
+      .seg {
+        display: flex;
+      }
+      .seg button {
+        flex: 1 1 0;
+        min-height: var(--tap);
+        padding-inline: var(--space-sm);
+        border: var(--line-medium) solid var(--color-ink-secondary);
+        font-family: var(--font-label);
+        font-size: var(--text-label);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        line-height: var(--leading-label);
+        color: var(--color-ink);
+      }
+      .seg button + button {
+        margin-left: calc(-1 * var(--line-medium));
+      }
+      .seg button:hover {
+        border-color: var(--color-ink);
+        position: relative;
+      }
+      .seg button[aria-checked='true'] {
+        background: var(--color-ink);
+        border-color: var(--color-ink);
+        color: var(--color-ground);
+      }
+      .note {
+        font-family: var(--font-body);
+        font-size: var(--text-caption);
+        line-height: var(--leading-caption);
+        color: var(--color-ink-secondary);
+        max-width: var(--measure-body);
+      }
+      .switchrow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+        width: 100%;
+        min-height: var(--tap);
+        text-align: left;
+      }
+      .switchrow__name {
+        font-family: var(--font-label);
+        font-size: var(--text-label);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        color: var(--color-ink);
+        line-height: var(--leading-label);
+      }
+      .switch {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        flex: none;
+      }
+      .switch__track {
+        position: relative;
+        display: inline-block;
+        width: 2.75rem;
+        height: 1.5rem;
+        border: var(--line-medium) solid var(--color-ink-secondary);
+      }
+      .switch__knob {
+        position: absolute;
+        top: 2px;
+        bottom: 2px;
+        width: calc(50% - 2px);
+        background: var(--color-ink-secondary);
+        left: 2px;
+      }
+      .switchrow:hover .switch__track {
+        border-color: var(--color-ink);
+      }
+      .switch[aria-checked='true'] .switch__track,
+      [aria-checked='true'] > .switch .switch__track {
+        background: var(--color-ink);
+        border-color: var(--color-ink);
+      }
+      [aria-checked='true'] > .switch .switch__knob {
+        left: auto;
+        right: 2px;
+        background: var(--color-ground);
+      }
+      .switch__state {
+        font-family: var(--font-label);
+        font-size: var(--text-label);
+        letter-spacing: var(--tracking-label);
+        color: var(--color-ink);
+        min-width: 2.2em;
+        text-transform: uppercase;
+      }
+      .pref--shortcuts-help {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+        margin-top: var(--space-sm);
+      }
+      @media (max-width: 767.98px) {
+        .pref--shortcuts-help .btn-line {
+          flex: 1;
+        }
+      }
+
+      /* ── context row ── */
+      .context {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        column-gap: var(--space-lg);
+        min-height: var(--tap);
+        border-bottom: var(--line-medium) solid var(--color-ink-ghost);
+        margin-bottom: var(--space-lg);
+      }
+      .crumbs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: var(--space-sm);
+        min-width: 0;
+      }
+      .crumbs li {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        min-height: var(--tap);
+        min-width: 0;
+      }
+      .crumbs .sep {
+        color: var(--color-ink-ghost);
+      }
+      .crumb-current {
+        color: var(--color-active);
+        overflow-wrap: anywhere;
+      }
+      .crumb-current--ink {
+        color: var(--color-ink);
+      }
+      .crumb-more-li {
+        display: none !important;
+      }
+      .crumb-more {
+        display: none;
+        min-height: var(--tap);
+        min-width: var(--tap);
+        padding-inline: var(--space-sm);
+        border: var(--line-medium) solid var(--color-ink-secondary);
+        font-family: var(--font-label);
+        font-size: var(--text-label);
+        letter-spacing: 0.1em;
+        color: var(--color-ink);
+      }
+      @media (max-width: 767.98px) {
+        .crumbs.is-folded .crumb--fold {
+          display: none;
+        }
+        .crumbs.is-folded .crumb-more-li {
+          display: inline-flex !important;
+        }
+        .crumbs.is-folded .crumb-more {
+          display: inline-flex;
+        }
+      }
+      .local {
+        min-width: 0;
+      }
+      .local ul {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: var(--space-md);
+      }
+      .local a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+      }
+      @media (max-width: 767.98px) {
+        .local {
+          flex-basis: 100%;
+          border-top: var(--line-ghost) solid var(--color-ink-ghost);
+        }
+      }
+
+      /* ── page furniture ── */
+      .main {
+        padding-bottom: var(--space-xl);
+      }
+      .eyebrow {
+        display: block;
+        margin-bottom: var(--space-sm);
+      }
+      h1.h {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 400;
+        font-size: var(--text-headline);
+        line-height: var(--leading-headline);
+        margin-bottom: var(--space-md);
+      }
+      .prose {
+        max-width: var(--measure-body);
+        font-size: var(--text-body);
+        line-height: var(--leading-body);
+        margin-bottom: var(--space-md);
+      }
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+        gap: var(--space-md);
+        border-top: var(--line-medium) solid var(--color-ink);
+        padding-top: var(--space-sm);
+        margin-block: var(--space-md);
+      }
+      .meta dt {
+        display: block;
+      }
+      .meta dd {
+        font-size: var(--text-caption);
+      }
+      .hero {
+        position: relative;
+        height: var(--hero-h);
+        min-height: 34rem;
+        overflow: hidden;
+      }
+      .hero svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hero__id {
+        position: absolute;
+        left: var(--page-margin);
+        right: var(--page-margin);
+        bottom: clamp(6rem, 18%, 9rem);
+      }
+      .hero__name {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: var(--text-display);
+        line-height: var(--leading-display);
+        margin-bottom: var(--space-md);
+        transition: opacity 0.4s;
+      }
+      .hero__lede {
+        max-width: 46ch;
+        font-size: var(--text-body);
+      }
+      .hero__scroll {
+        position: absolute;
+        right: var(--page-margin);
+        bottom: var(--space-md);
+      }
+      .below-fold {
+        padding: var(--space-xl) var(--page-margin);
+        min-height: var(--hero-h);
+      }
+
+      /* case rail (reproduces the shipped ChapterRail) */
+      .rail {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr;
+        border-bottom: var(--line-medium) solid var(--color-ink-ghost);
+        background: var(--color-ground);
+        padding-top: var(--space-sm);
+        z-index: var(--z-index-rail);
+      }
+      .rail__label {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        padding-bottom: var(--space-sm);
+      }
+      .rail__label b {
+        font-weight: 400;
+        color: var(--color-ink);
+      }
+      .rail ol {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+      .rail a {
+        position: relative;
+        display: block;
+        min-height: var(--tap);
+        padding-top: var(--space-md);
+        padding-bottom: var(--space-xs);
+        text-align: center;
+        text-decoration: none;
+      }
+      .rail a::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--line-medium);
+        background: var(--color-ink-secondary);
+      }
+      .rail li:first-child a::before {
+        left: 50%;
+      }
+      .rail li:last-child a::before {
+        right: 50%;
+      }
+      .rail a::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: var(--line-medium);
+        height: var(--line-tick-tall);
+        background: var(--color-ink-secondary);
+        transform: translate(-50%, -50%);
+      }
+      .rail a[aria-current='page'] {
+        color: var(--color-ink);
+      }
+      .rail a[aria-current='page']::after {
+        height: var(--line-tick-project);
+        width: var(--line-heavy);
+        background: var(--color-active);
+      }
+      @media (min-width: 768px) {
+        .rail {
+          grid-template-columns: 1fr minmax(17.5rem, 22.5rem);
+          align-items: end;
+          column-gap: var(--space-lg);
+        }
+        .rail__label {
+          padding-bottom: var(--space-md);
+        }
+      }
+      /* sheet chrome sketch (owned by the case-page comp; drawn only to prove the stacking) */
+      .chrome {
+        position: sticky;
+        top: 0;
+        z-index: var(--z-index-rail);
+        background: var(--color-ground);
+      }
+      .frame--board .chrome {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        padding-inline: var(--page-margin);
+      }
+      .frame--board .chrome > * {
+        max-width: calc(var(--page-max-width) - 2 * var(--page-margin));
+        margin-inline: auto;
+      }
+      .pile {
+        border-bottom: var(--line-medium) solid var(--color-ink-ghost);
+      }
+      .pile__edge {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 1.1rem;
+        border-top: var(--line-ghost) solid var(--color-ink-ghost);
+        padding-inline: var(--space-sm);
+      }
+      .pile__line {
+        border-top: var(--line-ghost) solid var(--color-ink-ghost);
+        padding: 2px var(--space-sm);
+        font-size: var(--text-caption);
+        line-height: 1.5rem;
+        color: var(--color-ink-secondary);
+        overflow: hidden;
+      }
+      .pile__line--1 {
+        height: calc(1.5rem + 4px);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .pile__line--2 {
+        height: calc(3rem + 4px);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        min-height: var(--tap);
+        border-bottom: var(--line-medium) solid var(--color-ink-ghost);
+      }
+      .bar .ttl {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .sheet {
+        border: var(--line-heavy) solid var(--color-ink);
+        padding: var(--space-md);
+        max-width: var(--measure-body);
+        margin-top: var(--space-md);
+        font-size: var(--text-body);
+      }
+      .budget {
+        position: absolute;
+        right: var(--space-sm);
+        bottom: var(--space-sm);
+        background: var(--color-ground);
+        border: var(--line-medium) solid var(--color-ink-secondary);
+        padding: var(--space-xs) var(--space-sm);
+        z-index: 300;
+      }
+      .frame--board .case-flow {
+        position: absolute;
+        left: 0;
+        right: 0;
+      }
+
+      /* dialog / sheet */
+      .scrim {
+        position: var(--pos-fixed);
+        inset: 0;
+        z-index: var(--z-index-overlay);
+        background: var(--color-ink-wash);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-md);
+      }
+      .dialog {
+        background: var(--color-ground);
+        border: var(--line-heavy) solid var(--color-ink);
+        width: min(var(--dialog-w), 100%);
+        max-height: 100%;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+      }
+      @media (max-width: 767.98px) {
+        .scrim {
+          padding: 0;
+          align-items: stretch;
+        }
+        .dialog {
+          width: 100%;
+          height: 100%;
+          max-height: none;
+          border-inline: 0;
+          border-bottom: 0;
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+      }
+      .dialog__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+        padding: var(--space-sm) var(--space-md);
+        border-bottom: var(--line-medium) solid var(--color-ink);
+      }
+      .dialog__title {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 400;
+        font-size: var(--text-title);
+        line-height: var(--leading-headline);
+      }
+      .dialog__body {
+        padding: var(--space-md);
+        flex: 1;
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: 4rem 1fr;
+        border-top: var(--line-medium) solid var(--color-ink);
+      }
+      .keys > div {
+        display: contents;
+      }
+      .keys dt,
+      .keys dd {
+        display: flex;
+        align-items: center;
+        min-height: var(--tap);
+        border-bottom: var(--line-ghost) solid var(--color-ink-ghost);
+      }
+      .keys dt {
+        padding-right: var(--space-md);
+      }
+      .keys dd {
+        font-size: var(--text-caption);
+      }
+      kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2rem;
+        height: 2rem;
+        padding-inline: var(--space-sm);
+        border: var(--line-medium) solid var(--color-ink);
+        font-family: var(--font-label);
+        font-size: var(--text-label);
+        color: var(--color-ink);
+        text-transform: uppercase;
+      }
+      .is-off .keys dd,
+      .is-off .keys kbd {
+        color: var(--color-ink-secondary);
+      }
+      .is-off .keys kbd {
+        border-color: var(--color-ink-ghost);
+      }
+      .dialog .sect-label {
+        display: block;
+        margin: var(--space-md) 0 var(--space-xs);
+      }
+      .dialog .sect-label:first-child {
+        margin-top: 0;
+      }
+      .dialog__off {
+        border: var(--line-medium) solid var(--color-ink-secondary);
+        padding: var(--space-sm) var(--space-md);
+        margin-bottom: var(--space-md);
+      }
+
+      /* scaffold (not part of the design) */
+      .scaffold {
+        position: fixed;
+        left: var(--space-sm);
+        bottom: var(--space-sm);
+        z-index: 400;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        background: var(--color-ground);
+        border: var(--line-medium) solid var(--color-ink);
+        padding: var(--space-xs);
+        max-width: calc(100vw - 1rem);
+      }
+      .scaffold button {
+        min-height: 2rem;
+        padding-inline: var(--space-sm);
+        border: var(--line-medium) solid var(--color-ink-secondary);
+        font-family: var(--font-label);
+        font-size: 0.625rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .scaffold button[aria-pressed='true'] {
+        background: var(--color-ink);
+        color: var(--color-ground);
+        border-color: var(--color-ink);
+      }
+
+      /* board furniture */
+      .boardpage {
+        padding: var(--space-lg);
+        max-width: 2000px;
+      }
+      .boardpage > h1 {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 2rem;
+        margin-bottom: var(--space-sm);
+      }
+      .boardpage > section > h2 {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.5rem;
+        border-bottom: var(--line-heavy) solid var(--color-ink);
+        padding-bottom: var(--space-xs);
+        margin: var(--space-xl) 0 var(--space-sm);
+      }
+      .boardpage p.t,
+      .boardpage li.t {
+        max-width: 90ch;
+        margin-bottom: var(--space-sm);
+        font-size: 0.95rem;
+        line-height: 1.55;
+      }
+      .boardpage ul.t {
+        list-style: disc;
+        padding-left: 1.25rem;
+      }
+      .boardpage table {
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        margin: var(--space-sm) 0;
+      }
+      .boardpage th,
+      .boardpage td {
+        border: var(--line-ghost) solid var(--color-ink-secondary);
+        padding: var(--space-xs) var(--space-sm);
+        text-align: left;
+        vertical-align: top;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-lg);
+        align-items: flex-start;
+      }
+      .spec {
+        margin: 0;
+      }
+      .spec .frame--board {
+        outline: var(--line-medium) solid var(--color-ink-secondary);
+      }
+      .spec figcaption {
+        margin-top: var(--space-xs);
+        max-width: var(--w);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame frame--live" id="root">
+      <div data-scene="home">
+        <div class="sitenav sitenav--fixed" data-sitenav>
+          <nav class="sitenav__row" aria-label="Site">
+            <a class="sitenav__name" href="#">Dr Nicolas Van&nbsp;Labeke</a>
+            <span class="sitenav__rule" aria-hidden="true"></span>
+            <ul class="sitenav__items">
+              <li><a class="sitenav__item label nav-link" href="#">Research</a></li>
+              <li><a class="sitenav__item label nav-link" href="#">Engineering</a></li>
+              <li><a class="sitenav__item label nav-link" href="#">Case studies</a></li>
+              <li><a class="sitenav__item label nav-link" href="#">Publications</a></li>
+              <li><a class="sitenav__item label nav-link" href="#">Lab</a></li>
+            </ul>
+            <div class="sitenav__more">
+              <button
+                type="button"
+                class="btn-line"
+                aria-label="Reading, shortcuts and contact"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="pop1002"
+                data-more-toggle
+              >
+                &middot;&middot;&middot;
+              </button>
+              <div class="pop" id="pop1002" hidden data-pop>
+                <div class="prefs">
+                  <section class="prefs__sect" aria-labelledby="h1003">
+                    <h2 class="sect-label" id="h1003">Reading</h2>
+                    <div class="pref">
+                      <span class="pref__name label" id="l1005">Motion</span>
+                      <div class="seg" role="radiogroup" aria-labelledby="l1005">
+                        <button type="button" role="radio" aria-checked="true">Full</button
+                        ><button type="button" role="radio" aria-checked="false">Reduced</button>
+                      </div>
+                    </div>
+                    <div class="pref">
+                      <span class="pref__name label" id="l1006">Layout</span>
+                      <div class="seg" role="radiogroup" aria-labelledby="l1006">
+                        <button type="button" role="radio" aria-checked="true">Narrative</button
+                        ><button type="button" role="radio" aria-checked="false">
+                          Plain column
+                        </button>
+                      </div>
+                    </div>
+                    <p class="note" data-note>
+                      Motion applies to the arc. Layout applies to case studies only.
+                    </p>
+                  </section>
+                  <section class="prefs__sect" aria-labelledby="h1004">
+                    <h2 class="sect-label" id="h1004">Shortcuts</h2>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      class="switchrow"
+                      data-switch
+                    >
+                      <span class="switchrow__name">Keyboard shortcuts</span>
+                      <span class="switch" aria-hidden="true"
+                        ><span class="switch__track"><span class="switch__knob"></span></span
+                        ><span class="switch__state">On</span></span
+                      >
+                    </button>
+                    <div class="pref--shortcuts-help">
+                      <span class="note">Press ? to open the list.</span>
+                      <button type="button" class="btn-line" data-open-dialog>Show list</button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn-line sitenav__menu-btn"
+              aria-expanded="false"
+              aria-controls="menu1001"
+              data-menu-toggle
+            >
+              <span data-menu-label>Menu</span>
+            </button>
+          </nav>
+          <div class="menu" id="menu1001" hidden data-menu>
+            <nav aria-label="Site sections">
+              <ul>
+                <li><a class="menu__row label" href="#">Research</a></li>
+                <li><a class="menu__row label" href="#">Engineering</a></li>
+                <li><a class="menu__row label" href="#">Case studies</a></li>
+                <li><a class="menu__row label" href="#">Publications</a></li>
+                <li><a class="menu__row label" href="#">Lab</a></li>
+              </ul>
+            </nav>
+            <div class="prefs">
+              <section class="prefs__sect" aria-labelledby="h1007">
+                <h2 class="sect-label" id="h1007">Reading</h2>
+                <div class="pref">
+                  <span class="pref__name label" id="l1009">Motion</span>
+                  <div class="seg" role="radiogroup" aria-labelledby="l1009">
+                    <button type="button" role="radio" aria-checked="true">Full</button
+                    ><button type="button" role="radio" aria-checked="false">Reduced</button>
+                  </div>
+                </div>
+                <div class="pref">
+                  <span class="pref__name label" id="l1010">Layout</span>
+                  <div class="seg" role="radiogroup" aria-labelledby="l1010">
+                    <button type="button" role="radio" aria-checked="true">Narrative</button
+                    ><button type="button" role="radio" aria-checked="false">Plain column</button>
+                  </div>
+                </div>
+                <p class="note" data-note>
+                  Motion applies to the arc. Layout applies to case studies only.
+                </p>
+              </section>
+              <section class="prefs__sect" aria-labelledby="h1008">
+                <h2 class="sect-label" id="h1008">Shortcuts</h2>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  class="switchrow"
+                  data-switch
+                >
+                  <span class="switchrow__name">Keyboard shortcuts</span>
+                  <span class="switch" aria-hidden="true"
+                    ><span class="switch__track"><span class="switch__knob"></span></span
+                    ><span class="switch__state">On</span></span
+                  >
+                </button>
+                <div class="pref--shortcuts-help">
+                  <span class="note">Press ? to open the list.</span>
+                  <button type="button" class="btn-line" data-open-dialog>Show list</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+        <section class="hero" data-hero>
+          <div data-hero-art>
+            <svg
+              viewBox="0 0 1000 600"
+              preserveAspectRatio="xMidYMax slice"
+              aria-hidden="true"
+              fill="none"
+              stroke="var(--color-ink-ghost)"
+            >
+              <line
+                x1="0"
+                y1="540"
+                x2="1000"
+                y2="540"
+                stroke="var(--color-ink)"
+                stroke-width="1.5"
+                vector-effect="non-scaling-stroke"
+              />
+              <path
+                d="M0 540 A 640 640 0 0 1 640 -100"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+              />
+              <path
+                d="M120 540 A 520 520 0 0 1 640 20"
+                stroke-width=".5"
+                vector-effect="non-scaling-stroke"
+              />
+              <path
+                d="M300 540 A 420 420 0 0 1 720 120"
+                stroke="var(--color-ink-secondary)"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+              />
+              <line
+                x1="720"
+                y1="120"
+                x2="720"
+                y2="136"
+                stroke="var(--color-active)"
+                stroke-width="1.5"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+          </div>
+          <div class="hero__id">
+            <p class="hero__name" data-hero-name>Dr Nicolas Van&nbsp;Labeke</p>
+            <p class="hero__lede">
+              Twenty-five years of research and engineering, drawn as one continuous proof.
+            </p>
+          </div>
+          <span class="hero__scroll label">Scroll</span>
+        </section>
+        <section class="below-fold" data-below>
+          <h2 class="sect-label">Era 1 &middot; Research</h2>
+          <p class="prose">
+            Calques 3D, 1996 to 2005: a dynamic geometry environment built as a doctoral instrument.
+          </p>
+        </section>
+        <div class="scrim" data-dialog hidden>
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dt1011">
+            <div class="dialog__head">
+              <h2 class="dialog__title" id="dt1011">Keyboard shortcuts</h2>
+              <button type="button" class="btn-line" data-close-dialog>Close</button>
+            </div>
+            <div class="dialog__body">
+              <h3 class="sect-label">On this page</h3>
+              <p class="note" style="margin-bottom: var(--space-sm)">
+                This page has no shortcuts of its own.
+              </p>
+              <h3 class="sect-label">Everywhere</h3>
+              <dl class="keys">
+                <div>
+                  <dt><kbd>?</kbd></dt>
+                  <dd>This list</dd>
+                </div>
+                <div>
+                  <dt><kbd>Esc</kbd></dt>
+                  <dd>Close any panel</dd>
+                </div>
+              </dl>
+              <p class="note" style="margin-top: var(--space-md)">
+                Shortcuts need a keyboard. Reading preferences apply everywhere.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-scene="inner" hidden>
+        <div class="page-wrap">
+          <div class="sitenav sitenav--inline" data-sitenav>
+            <nav class="sitenav__row" aria-label="Site">
+              <a class="sitenav__name" href="#">Dr Nicolas Van&nbsp;Labeke</a>
+              <span class="sitenav__rule" aria-hidden="true"></span>
+              <ul class="sitenav__items">
+                <li><a class="sitenav__item label nav-link" href="#">Research</a></li>
+                <li>
+                  <a class="sitenav__item label nav-link" href="#" aria-current="page"
+                    >Engineering</a
+                  >
+                </li>
+                <li><a class="sitenav__item label nav-link" href="#">Case studies</a></li>
+                <li><a class="sitenav__item label nav-link" href="#">Publications</a></li>
+                <li><a class="sitenav__item label nav-link" href="#">Lab</a></li>
+              </ul>
+              <div class="sitenav__more">
+                <button
+                  type="button"
+                  class="btn-line"
+                  aria-label="Reading, shortcuts and contact"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="pop1013"
+                  data-more-toggle
+                >
+                  &middot;&middot;&middot;
+                </button>
+                <div class="pop" id="pop1013" hidden data-pop>
+                  <div class="prefs">
+                    <section class="prefs__sect" aria-labelledby="h1014">
+                      <h2 class="sect-label" id="h1014">Reading</h2>
+                      <div class="pref">
+                        <span class="pref__name label" id="l1016">Motion</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="l1016">
+                          <button type="button" role="radio" aria-checked="true">Full</button
+                          ><button type="button" role="radio" aria-checked="false">Reduced</button>
+                        </div>
+                      </div>
+                      <div class="pref">
+                        <span class="pref__name label" id="l1017">Layout</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="l1017">
+                          <button type="button" role="radio" aria-checked="true">Narrative</button
+                          ><button type="button" role="radio" aria-checked="false">
+                            Plain column
+                          </button>
+                        </div>
+                      </div>
+                      <p class="note" data-note>
+                        This page has no motion or layout options. They apply on case studies.
+                      </p>
+                    </section>
+                    <section class="prefs__sect" aria-labelledby="h1015">
+                      <h2 class="sect-label" id="h1015">Shortcuts</h2>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked="true"
+                        class="switchrow"
+                        data-switch
+                      >
+                        <span class="switchrow__name">Keyboard shortcuts</span>
+                        <span class="switch" aria-hidden="true"
+                          ><span class="switch__track"><span class="switch__knob"></span></span
+                          ><span class="switch__state">On</span></span
+                        >
+                      </button>
+                      <div class="pref--shortcuts-help">
+                        <span class="note">Press ? to open the list.</span>
+                        <button type="button" class="btn-line" data-open-dialog>Show list</button>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn-line sitenav__menu-btn"
+                aria-expanded="false"
+                aria-controls="menu1012"
+                data-menu-toggle
+              >
+                <span data-menu-label>Menu</span>
+              </button>
+            </nav>
+            <div class="menu" id="menu1012" hidden data-menu>
+              <nav aria-label="Site sections">
+                <ul>
+                  <li><a class="menu__row label" href="#">Research</a></li>
+                  <li><a class="menu__row label" href="#" aria-current="page">Engineering</a></li>
+                  <li><a class="menu__row label" href="#">Case studies</a></li>
+                  <li><a class="menu__row label" href="#">Publications</a></li>
+                  <li><a class="menu__row label" href="#">Lab</a></li>
+                </ul>
+              </nav>
+              <div class="prefs">
+                <section class="prefs__sect" aria-labelledby="h1018">
+                  <h2 class="sect-label" id="h1018">Reading</h2>
+                  <div class="pref">
+                    <span class="pref__name label" id="l1020">Motion</span>
+                    <div class="seg" role="radiogroup" aria-labelledby="l1020">
+                      <button type="button" role="radio" aria-checked="true">Full</button
+                      ><button type="button" role="radio" aria-checked="false">Reduced</button>
+                    </div>
+                  </div>
+                  <div class="pref">
+                    <span class="pref__name label" id="l1021">Layout</span>
+                    <div class="seg" role="radiogroup" aria-labelledby="l1021">
+                      <button type="button" role="radio" aria-checked="true">Narrative</button
+                      ><button type="button" role="radio" aria-checked="false">Plain column</button>
+                    </div>
+                  </div>
+                  <p class="note" data-note>
+                    This page has no motion or layout options. They apply on case studies.
+                  </p>
+                </section>
+                <section class="prefs__sect" aria-labelledby="h1019">
+                  <h2 class="sect-label" id="h1019">Shortcuts</h2>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    class="switchrow"
+                    data-switch
+                  >
+                    <span class="switchrow__name">Keyboard shortcuts</span>
+                    <span class="switch" aria-hidden="true"
+                      ><span class="switch__track"><span class="switch__knob"></span></span
+                      ><span class="switch__state">On</span></span
+                    >
+                  </button>
+                  <div class="pref--shortcuts-help">
+                    <span class="note">Press ? to open the list.</span>
+                    <button type="button" class="btn-line" data-open-dialog>Show list</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="context" data-context>
+            <nav aria-label="Breadcrumb">
+              <ol class="crumbs">
+                <li class="">
+                  <a class="label nav-link" href="#">Engineering</a
+                  ><span class="sep label" aria-hidden="true">/</span>
+                </li>
+                <li><span class="crumb-current label" aria-current="page">Atom system</span></li>
+              </ol>
+            </nav>
+          </div>
+          <main class="main">
+            <span class="eyebrow label">Engineering &middot; 2026</span>
+            <h1 class="h">Atom interaction system</h1>
+            <p class="prose">
+              Every control carries one line weight and one ink tone per state, drawn from the
+              graphite ramp. Seven atoms share the contract: rest, hover, focus, pressed, selected,
+              disabled.
+            </p>
+            <dl class="meta">
+              <div>
+                <dt class="label">Stack</dt>
+                <dd>Next.js, Base UI</dd>
+              </div>
+              <div>
+                <dt class="label">Role</dt>
+                <dd>Design and build</dd>
+              </div>
+              <div>
+                <dt class="label">Status</dt>
+                <dd>Shipped</dd>
+              </div>
+            </dl>
+            <p class="prose">
+              The design system page is the catalogue: each atom is drawn at every state, and each
+              state is tested for contrast and keyboard access.
+            </p>
+          </main>
+        </div>
+        <div class="scrim" data-dialog hidden>
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dt1022">
+            <div class="dialog__head">
+              <h2 class="dialog__title" id="dt1022">Keyboard shortcuts</h2>
+              <button type="button" class="btn-line" data-close-dialog>Close</button>
+            </div>
+            <div class="dialog__body">
+              <h3 class="sect-label">On this page</h3>
+              <p class="note" style="margin-bottom: var(--space-sm)">
+                This page has no shortcuts of its own.
+              </p>
+              <h3 class="sect-label">Everywhere</h3>
+              <dl class="keys">
+                <div>
+                  <dt><kbd>?</kbd></dt>
+                  <dd>This list</dd>
+                </div>
+                <div>
+                  <dt><kbd>Esc</kbd></dt>
+                  <dd>Close any panel</dd>
+                </div>
+              </dl>
+              <p class="note" style="margin-top: var(--space-md)">
+                Shortcuts need a keyboard. Reading preferences apply everywhere.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-scene="local" hidden>
+        <div class="page-wrap">
+          <div class="sitenav sitenav--inline" data-sitenav>
+            <nav class="sitenav__row" aria-label="Site">
+              <a class="sitenav__name" href="#">Dr Nicolas Van&nbsp;Labeke</a>
+              <span class="sitenav__rule" aria-hidden="true"></span>
+              <ul class="sitenav__items">
+                <li><a class="sitenav__item label nav-link" href="#">Research</a></li>
+                <li><a class="sitenav__item label nav-link" href="#">Engineering</a></li>
+                <li><a class="sitenav__item label nav-link" href="#">Case studies</a></li>
+                <li><a class="sitenav__item label nav-link" href="#">Publications</a></li>
+                <li>
+                  <a class="sitenav__item label nav-link" href="#" aria-current="page">Lab</a>
+                </li>
+              </ul>
+              <div class="sitenav__more">
+                <button
+                  type="button"
+                  class="btn-line"
+                  aria-label="Reading, shortcuts and contact"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="pop1024"
+                  data-more-toggle
+                >
+                  &middot;&middot;&middot;
+                </button>
+                <div class="pop" id="pop1024" hidden data-pop>
+                  <div class="prefs">
+                    <section class="prefs__sect" aria-labelledby="h1025">
+                      <h2 class="sect-label" id="h1025">Reading</h2>
+                      <div class="pref">
+                        <span class="pref__name label" id="l1027">Motion</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="l1027">
+                          <button type="button" role="radio" aria-checked="true">Full</button
+                          ><button type="button" role="radio" aria-checked="false">Reduced</button>
+                        </div>
+                      </div>
+                      <div class="pref">
+                        <span class="pref__name label" id="l1028">Layout</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="l1028">
+                          <button type="button" role="radio" aria-checked="true">Narrative</button
+                          ><button type="button" role="radio" aria-checked="false">
+                            Plain column
+                          </button>
+                        </div>
+                      </div>
+                      <p class="note" data-note>
+                        This page has no motion or layout options. They apply on case studies.
+                      </p>
+                    </section>
+                    <section class="prefs__sect" aria-labelledby="h1026">
+                      <h2 class="sect-label" id="h1026">Shortcuts</h2>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked="true"
+                        class="switchrow"
+                        data-switch
+                      >
+                        <span class="switchrow__name">Keyboard shortcuts</span>
+                        <span class="switch" aria-hidden="true"
+                          ><span class="switch__track"><span class="switch__knob"></span></span
+                          ><span class="switch__state">On</span></span
+                        >
+                      </button>
+                      <div class="pref--shortcuts-help">
+                        <span class="note">Press ? to open the list.</span>
+                        <button type="button" class="btn-line" data-open-dialog>Show list</button>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn-line sitenav__menu-btn"
+                aria-expanded="false"
+                aria-controls="menu1023"
+                data-menu-toggle
+              >
+                <span data-menu-label>Menu</span>
+              </button>
+            </nav>
+            <div class="menu" id="menu1023" hidden data-menu>
+              <nav aria-label="Site sections">
+                <ul>
+                  <li><a class="menu__row label" href="#">Research</a></li>
+                  <li><a class="menu__row label" href="#">Engineering</a></li>
+                  <li><a class="menu__row label" href="#">Case studies</a></li>
+                  <li><a class="menu__row label" href="#">Publications</a></li>
+                  <li><a class="menu__row label" href="#" aria-current="page">Lab</a></li>
+                </ul>
+              </nav>
+              <div class="prefs">
+                <section class="prefs__sect" aria-labelledby="h1029">
+                  <h2 class="sect-label" id="h1029">Reading</h2>
+                  <div class="pref">
+                    <span class="pref__name label" id="l1031">Motion</span>
+                    <div class="seg" role="radiogroup" aria-labelledby="l1031">
+                      <button type="button" role="radio" aria-checked="true">Full</button
+                      ><button type="button" role="radio" aria-checked="false">Reduced</button>
+                    </div>
+                  </div>
+                  <div class="pref">
+                    <span class="pref__name label" id="l1032">Layout</span>
+                    <div class="seg" role="radiogroup" aria-labelledby="l1032">
+                      <button type="button" role="radio" aria-checked="true">Narrative</button
+                      ><button type="button" role="radio" aria-checked="false">Plain column</button>
+                    </div>
+                  </div>
+                  <p class="note" data-note>
+                    This page has no motion or layout options. They apply on case studies.
+                  </p>
+                </section>
+                <section class="prefs__sect" aria-labelledby="h1030">
+                  <h2 class="sect-label" id="h1030">Shortcuts</h2>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    class="switchrow"
+                    data-switch
+                  >
+                    <span class="switchrow__name">Keyboard shortcuts</span>
+                    <span class="switch" aria-hidden="true"
+                      ><span class="switch__track"><span class="switch__knob"></span></span
+                      ><span class="switch__state">On</span></span
+                    >
+                  </button>
+                  <div class="pref--shortcuts-help">
+                    <span class="note">Press ? to open the list.</span>
+                    <button type="button" class="btn-line" data-open-dialog>Show list</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="context" data-context>
+            <nav aria-label="Breadcrumb">
+              <ol class="crumbs">
+                <li class="">
+                  <a class="label nav-link" href="#">Lab</a
+                  ><span class="sep label" aria-hidden="true">/</span>
+                </li>
+                <li><span class="crumb-current label" aria-current="page">Design system</span></li>
+              </ol>
+            </nav>
+            <nav class="local" aria-label="Design system sections">
+              <ul>
+                <li><a class="label nav-link" href="#">Colors</a></li>
+                <li><a class="label nav-link" href="#">Typography</a></li>
+                <li><a class="label nav-link" href="#" aria-current="page">Atoms</a></li>
+                <li><a class="label nav-link" href="#">Molecules</a></li>
+              </ul>
+            </nav>
+          </div>
+          <main class="main">
+            <span class="eyebrow label">Lab &middot; Atoms</span>
+            <h1 class="h">Atoms</h1>
+            <p class="prose">
+              The smallest controls: button, link, checkbox, radio, field. Each is drawn once, then
+              reused everywhere.
+            </p>
+            <dl class="meta">
+              <div>
+                <dt class="label">Atoms</dt>
+                <dd>12</dd>
+              </div>
+              <div>
+                <dt class="label">States each</dt>
+                <dd>6</dd>
+              </div>
+            </dl>
+          </main>
+        </div>
+        <div class="scrim" data-dialog hidden>
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dt1033">
+            <div class="dialog__head">
+              <h2 class="dialog__title" id="dt1033">Keyboard shortcuts</h2>
+              <button type="button" class="btn-line" data-close-dialog>Close</button>
+            </div>
+            <div class="dialog__body">
+              <h3 class="sect-label">On this page</h3>
+              <p class="note" style="margin-bottom: var(--space-sm)">
+                This page has no shortcuts of its own.
+              </p>
+              <h3 class="sect-label">Everywhere</h3>
+              <dl class="keys">
+                <div>
+                  <dt><kbd>?</kbd></dt>
+                  <dd>This list</dd>
+                </div>
+                <div>
+                  <dt><kbd>Esc</kbd></dt>
+                  <dd>Close any panel</dd>
+                </div>
+              </dl>
+              <p class="note" style="margin-top: var(--space-md)">
+                Shortcuts need a keyboard. Reading preferences apply everywhere.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-scene="case" hidden>
+        <div class="page-wrap">
+          <div class="sitenav sitenav--inline" data-sitenav>
+            <nav class="sitenav__row" aria-label="Site">
+              <a class="sitenav__name" href="#">Dr Nicolas Van&nbsp;Labeke</a>
+              <span class="sitenav__rule" aria-hidden="true"></span>
+              <ul class="sitenav__items">
+                <li><a class="sitenav__item label nav-link" href="#">Research</a></li>
+                <li><a class="sitenav__item label nav-link" href="#">Engineering</a></li>
+                <li>
+                  <a class="sitenav__item label nav-link" href="#" aria-current="page"
+                    >Case studies</a
+                  >
+                </li>
+                <li><a class="sitenav__item label nav-link" href="#">Publications</a></li>
+                <li><a class="sitenav__item label nav-link" href="#">Lab</a></li>
+              </ul>
+              <div class="sitenav__more">
+                <button
+                  type="button"
+                  class="btn-line"
+                  aria-label="Reading, shortcuts and contact"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="pop1035"
+                  data-more-toggle
+                >
+                  &middot;&middot;&middot;
+                </button>
+                <div class="pop" id="pop1035" hidden data-pop>
+                  <div class="prefs">
+                    <section class="prefs__sect" aria-labelledby="h1036">
+                      <h2 class="sect-label" id="h1036">Reading</h2>
+                      <div class="pref">
+                        <span class="pref__name label" id="l1038">Motion</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="l1038">
+                          <button type="button" role="radio" aria-checked="true">Full</button
+                          ><button type="button" role="radio" aria-checked="false">Reduced</button>
+                        </div>
+                      </div>
+                      <div class="pref">
+                        <span class="pref__name label" id="l1039">Layout</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="l1039">
+                          <button type="button" role="radio" aria-checked="true">Narrative</button
+                          ><button type="button" role="radio" aria-checked="false">
+                            Plain column
+                          </button>
+                        </div>
+                      </div>
+                    </section>
+                    <section class="prefs__sect" aria-labelledby="h1037">
+                      <h2 class="sect-label" id="h1037">Shortcuts</h2>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked="true"
+                        class="switchrow"
+                        data-switch
+                      >
+                        <span class="switchrow__name">Keyboard shortcuts</span>
+                        <span class="switch" aria-hidden="true"
+                          ><span class="switch__track"><span class="switch__knob"></span></span
+                          ><span class="switch__state">On</span></span
+                        >
+                      </button>
+                      <div class="pref--shortcuts-help">
+                        <span class="note">Press ? to open the list.</span>
+                        <button type="button" class="btn-line" data-open-dialog>Show list</button>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn-line sitenav__menu-btn"
+                aria-expanded="false"
+                aria-controls="menu1034"
+                data-menu-toggle
+              >
+                <span data-menu-label>Menu</span>
+              </button>
+            </nav>
+            <div class="menu" id="menu1034" hidden data-menu>
+              <nav aria-label="Site sections">
+                <ul>
+                  <li><a class="menu__row label" href="#">Research</a></li>
+                  <li><a class="menu__row label" href="#">Engineering</a></li>
+                  <li><a class="menu__row label" href="#" aria-current="page">Case studies</a></li>
+                  <li><a class="menu__row label" href="#">Publications</a></li>
+                  <li><a class="menu__row label" href="#">Lab</a></li>
+                </ul>
+              </nav>
+              <div class="prefs">
+                <section class="prefs__sect" aria-labelledby="h1040">
+                  <h2 class="sect-label" id="h1040">Reading</h2>
+                  <div class="pref">
+                    <span class="pref__name label" id="l1042">Motion</span>
+                    <div class="seg" role="radiogroup" aria-labelledby="l1042">
+                      <button type="button" role="radio" aria-checked="true">Full</button
+                      ><button type="button" role="radio" aria-checked="false">Reduced</button>
+                    </div>
+                  </div>
+                  <div class="pref">
+                    <span class="pref__name label" id="l1043">Layout</span>
+                    <div class="seg" role="radiogroup" aria-labelledby="l1043">
+                      <button type="button" role="radio" aria-checked="true">Narrative</button
+                      ><button type="button" role="radio" aria-checked="false">Plain column</button>
+                    </div>
+                  </div>
+                </section>
+                <section class="prefs__sect" aria-labelledby="h1041">
+                  <h2 class="sect-label" id="h1041">Shortcuts</h2>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    class="switchrow"
+                    data-switch
+                  >
+                    <span class="switchrow__name">Keyboard shortcuts</span>
+                    <span class="switch" aria-hidden="true"
+                      ><span class="switch__track"><span class="switch__knob"></span></span
+                      ><span class="switch__state">On</span></span
+                    >
+                  </button>
+                  <div class="pref--shortcuts-help">
+                    <span class="note">Press ? to open the list.</span>
+                    <button type="button" class="btn-line" data-open-dialog>Show list</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="context" data-context>
+            <nav aria-label="Breadcrumb">
+              <ol class="crumbs is-folded">
+                <li class="crumb-more-li">
+                  <button
+                    type="button"
+                    class="crumb-more"
+                    aria-label="Show full trail"
+                    aria-expanded="false"
+                    data-crumb-more
+                  >
+                    ...</button
+                  ><span class="sep label" aria-hidden="true">/</span>
+                </li>
+                <li class="crumb--fold">
+                  <a class="label nav-link" href="#">Case studies</a
+                  ><span class="sep label" aria-hidden="true">/</span>
+                </li>
+                <li class="crumb--fold">
+                  <a class="label nav-link" href="#">HiveMQ Edge</a
+                  ><span class="sep label" aria-hidden="true">/</span>
+                </li>
+                <li class="crumb--fold">
+                  <a class="label nav-link" href="#">Design retrospective</a
+                  ><span class="sep label" aria-hidden="true">/</span>
+                </li>
+                <li>
+                  <span class="crumb-current crumb-current--ink label" aria-current="page"
+                    >Data Hub</span
+                  >
+                </li>
+              </ol>
+            </nav>
+            <nav class="local" aria-label="This case">
+              <ul>
+                <li><a class="label nav-link" href="#">Project: HiveMQ Edge &rarr;</a></li>
+              </ul>
+            </nav>
+          </div>
+          <main class="main">
+            <span class="eyebrow label">Chapter 3 of 7</span>
+            <h1 class="h">Data Hub</h1>
+            <div class="chrome" data-live-chrome>
+              <nav class="rail" aria-label="Chapters">
+                <p class="rail__label label"><b>3 / 7</b> &middot; Data Hub</p>
+                <ol>
+                  <li><a class="label" href="#" aria-label="Chapter 1">1</a></li>
+                  <li><a class="label" href="#" aria-label="Chapter 2">2</a></li>
+                  <li>
+                    <a class="label" href="#" aria-current="page" aria-label="Chapter 3">3</a>
+                  </li>
+                  <li><a class="label" href="#" aria-label="Chapter 4">4</a></li>
+                  <li><a class="label" href="#" aria-label="Chapter 5">5</a></li>
+                  <li><a class="label" href="#" aria-label="Chapter 6">6</a></li>
+                  <li><a class="label" href="#" aria-label="Chapter 7">7</a></li>
+                  <li><a class="label" href="#">End</a></li>
+                </ol>
+              </nav>
+              <div class="pile" data-pile hidden>
+                <div class="pile__edge label"><span>Sheet 05</span><span>Fig. 3</span></div>
+                <p class="pile__line pile__line--1">
+                  Policies had to be data, not code, so the editor became a front end&hellip;
+                </p>
+                <p class="pile__line pile__line--2">
+                  The operator reads a policy as a drawing: nodes for the topics, edges for the
+                  rules. Nothing hidden in a form field, nothing that cannot be inspected before it
+                  ships&hellip;
+                </p>
+              </div>
+            </div>
+            <div class="sheet">
+              <span class="label">Sheet 07</span>
+              <p>
+                Sheet 7. The operator reads a policy as a drawing: nodes for the topics, edges for
+                the rules. Nothing hidden in a form field, nothing that cannot be inspected before
+                it ships.
+              </p>
+            </div>
+            <div class="sheet">
+              <span class="label">Sheet 08</span>
+              <p>
+                Sheet 8. The operator reads a policy as a drawing: nodes for the topics, edges for
+                the rules. Nothing hidden in a form field, nothing that cannot be inspected before
+                it ships.
+              </p>
+            </div>
+            <div class="sheet">
+              <span class="label">Sheet 09</span>
+              <p>
+                Sheet 9. The operator reads a policy as a drawing: nodes for the topics, edges for
+                the rules. Nothing hidden in a form field, nothing that cannot be inspected before
+                it ships.
+              </p>
+            </div>
+            <div class="sheet">
+              <span class="label">Sheet 10</span>
+              <p>
+                Sheet 10. The operator reads a policy as a drawing: nodes for the topics, edges for
+                the rules. Nothing hidden in a form field, nothing that cannot be inspected before
+                it ships.
+              </p>
+            </div>
+            <div class="sheet">
+              <span class="label">Sheet 11</span>
+              <p>
+                Sheet 11. The operator reads a policy as a drawing: nodes for the topics, edges for
+                the rules. Nothing hidden in a form field, nothing that cannot be inspected before
+                it ships.
+              </p>
+            </div>
+            <div class="sheet">
+              <span class="label">Sheet 12</span>
+              <p>
+                Sheet 12. The operator reads a policy as a drawing: nodes for the topics, edges for
+                the rules. Nothing hidden in a form field, nothing that cannot be inspected before
+                it ships.
+              </p>
+            </div>
+            <div class="sheet">
+              <span class="label">Sheet 13</span>
+              <p>
+                Sheet 13. The operator reads a policy as a drawing: nodes for the topics, edges for
+                the rules. Nothing hidden in a form field, nothing that cannot be inspected before
+                it ships.
+              </p>
+            </div>
+            <div class="sheet">
+              <span class="label">Sheet 14</span>
+              <p>
+                Sheet 14. The operator reads a policy as a drawing: nodes for the topics, edges for
+                the rules. Nothing hidden in a form field, nothing that cannot be inspected before
+                it ships.
+              </p>
+            </div>
+          </main>
+        </div>
+        <div class="scrim" data-dialog hidden>
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dt1044">
+            <div class="dialog__head">
+              <h2 class="dialog__title" id="dt1044">Keyboard shortcuts</h2>
+              <button type="button" class="btn-line" data-close-dialog>Close</button>
+            </div>
+            <div class="dialog__body">
+              <h3 class="sect-label">On this page</h3>
+              <dl class="keys">
+                <div>
+                  <dt><kbd>N</kbd></dt>
+                  <dd>Next sheet</dd>
+                </div>
+                <div>
+                  <dt><kbd>P</kbd></dt>
+                  <dd>Previous sheet</dd>
+                </div>
+                <div>
+                  <dt><kbd>O</kbd></dt>
+                  <dd>Overview</dd>
+                </div>
+                <div>
+                  <dt><kbd>E</kbd></dt>
+                  <dd>Expand the plate</dd>
+                </div>
+              </dl>
+              <h3 class="sect-label">Everywhere</h3>
+              <dl class="keys">
+                <div>
+                  <dt><kbd>?</kbd></dt>
+                  <dd>This list</dd>
+                </div>
+                <div>
+                  <dt><kbd>Esc</kbd></dt>
+                  <dd>Close any panel</dd>
+                </div>
+              </dl>
+              <p class="note" style="margin-top: var(--space-md)">
+                Shortcuts need a keyboard. Reading preferences apply everywhere.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-scene="404" hidden>
+        <div class="page-wrap">
+          <div class="sitenav sitenav--inline" data-sitenav>
+            <nav class="sitenav__row" aria-label="Site">
+              <a class="sitenav__name" href="#">Dr Nicolas Van&nbsp;Labeke</a>
+              <span class="sitenav__rule" aria-hidden="true"></span>
+              <ul class="sitenav__items">
+                <li><a class="sitenav__item label nav-link" href="#">Research</a></li>
+                <li><a class="sitenav__item label nav-link" href="#">Engineering</a></li>
+                <li><a class="sitenav__item label nav-link" href="#">Case studies</a></li>
+                <li><a class="sitenav__item label nav-link" href="#">Publications</a></li>
+                <li><a class="sitenav__item label nav-link" href="#">Lab</a></li>
+              </ul>
+              <div class="sitenav__more">
+                <button
+                  type="button"
+                  class="btn-line"
+                  aria-label="Reading, shortcuts and contact"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="pop1046"
+                  data-more-toggle
+                >
+                  &middot;&middot;&middot;
+                </button>
+                <div class="pop" id="pop1046" hidden data-pop>
+                  <div class="prefs">
+                    <section class="prefs__sect" aria-labelledby="h1047">
+                      <h2 class="sect-label" id="h1047">Reading</h2>
+                      <div class="pref">
+                        <span class="pref__name label" id="l1049">Motion</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="l1049">
+                          <button type="button" role="radio" aria-checked="true">Full</button
+                          ><button type="button" role="radio" aria-checked="false">Reduced</button>
+                        </div>
+                      </div>
+                      <div class="pref">
+                        <span class="pref__name label" id="l1050">Layout</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="l1050">
+                          <button type="button" role="radio" aria-checked="true">Narrative</button
+                          ><button type="button" role="radio" aria-checked="false">
+                            Plain column
+                          </button>
+                        </div>
+                      </div>
+                      <p class="note" data-note>
+                        This page has no motion or layout options. They apply on case studies.
+                      </p>
+                    </section>
+                    <section class="prefs__sect" aria-labelledby="h1048">
+                      <h2 class="sect-label" id="h1048">Shortcuts</h2>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked="true"
+                        class="switchrow"
+                        data-switch
+                      >
+                        <span class="switchrow__name">Keyboard shortcuts</span>
+                        <span class="switch" aria-hidden="true"
+                          ><span class="switch__track"><span class="switch__knob"></span></span
+                          ><span class="switch__state">On</span></span
+                        >
+                      </button>
+                      <div class="pref--shortcuts-help">
+                        <span class="note">Press ? to open the list.</span>
+                        <button type="button" class="btn-line" data-open-dialog>Show list</button>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn-line sitenav__menu-btn"
+                aria-expanded="false"
+                aria-controls="menu1045"
+                data-menu-toggle
+              >
+                <span data-menu-label>Menu</span>
+              </button>
+            </nav>
+            <div class="menu" id="menu1045" hidden data-menu>
+              <nav aria-label="Site sections">
+                <ul>
+                  <li><a class="menu__row label" href="#">Research</a></li>
+                  <li><a class="menu__row label" href="#">Engineering</a></li>
+                  <li><a class="menu__row label" href="#">Case studies</a></li>
+                  <li><a class="menu__row label" href="#">Publications</a></li>
+                  <li><a class="menu__row label" href="#">Lab</a></li>
+                </ul>
+              </nav>
+              <div class="prefs">
+                <section class="prefs__sect" aria-labelledby="h1051">
+                  <h2 class="sect-label" id="h1051">Reading</h2>
+                  <div class="pref">
+                    <span class="pref__name label" id="l1053">Motion</span>
+                    <div class="seg" role="radiogroup" aria-labelledby="l1053">
+                      <button type="button" role="radio" aria-checked="true">Full</button
+                      ><button type="button" role="radio" aria-checked="false">Reduced</button>
+                    </div>
+                  </div>
+                  <div class="pref">
+                    <span class="pref__name label" id="l1054">Layout</span>
+                    <div class="seg" role="radiogroup" aria-labelledby="l1054">
+                      <button type="button" role="radio" aria-checked="true">Narrative</button
+                      ><button type="button" role="radio" aria-checked="false">Plain column</button>
+                    </div>
+                  </div>
+                  <p class="note" data-note>
+                    This page has no motion or layout options. They apply on case studies.
+                  </p>
+                </section>
+                <section class="prefs__sect" aria-labelledby="h1052">
+                  <h2 class="sect-label" id="h1052">Shortcuts</h2>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    class="switchrow"
+                    data-switch
+                  >
+                    <span class="switchrow__name">Keyboard shortcuts</span>
+                    <span class="switch" aria-hidden="true"
+                      ><span class="switch__track"><span class="switch__knob"></span></span
+                      ><span class="switch__state">On</span></span
+                    >
+                  </button>
+                  <div class="pref--shortcuts-help">
+                    <span class="note">Press ? to open the list.</span>
+                    <button type="button" class="btn-line" data-open-dialog>Show list</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="context" data-context>
+            <nav aria-label="Breadcrumb">
+              <ol class="crumbs">
+                <li><span class="crumb-current label" aria-current="page">Not found</span></li>
+              </ol>
+            </nav>
+          </div>
+          <main class="main">
+            <span class="eyebrow label">404</span>
+            <h1 class="h">No sheet at this address</h1>
+            <p class="prose">
+              The page you asked for is not in the drawer. Use the sections above, or return to the
+              first sheet.
+            </p>
+            <p><a class="label nav-link" href="#">Back to the home page</a></p>
+          </main>
+        </div>
+        <div class="scrim" data-dialog hidden>
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dt1055">
+            <div class="dialog__head">
+              <h2 class="dialog__title" id="dt1055">Keyboard shortcuts</h2>
+              <button type="button" class="btn-line" data-close-dialog>Close</button>
+            </div>
+            <div class="dialog__body">
+              <h3 class="sect-label">On this page</h3>
+              <p class="note" style="margin-bottom: var(--space-sm)">
+                This page has no shortcuts of its own.
+              </p>
+              <h3 class="sect-label">Everywhere</h3>
+              <dl class="keys">
+                <div>
+                  <dt><kbd>?</kbd></dt>
+                  <dd>This list</dd>
+                </div>
+                <div>
+                  <dt><kbd>Esc</kbd></dt>
+                  <dd>Close any panel</dd>
+                </div>
+              </dl>
+              <p class="note" style="margin-top: var(--space-md)">
+                Shortcuts need a keyboard. Reading preferences apply everywhere.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="scaffold"
+        role="group"
+        aria-label="Scaffold: switch state (not part of the design)"
+      >
+        <span class="label" style="align-self: center; padding: 0 0.25rem">Scaffold</span
+        ><button type="button" data-go="home" aria-pressed="true">Home</button
+        ><button type="button" data-go="inner" aria-pressed="false">Inner</button
+        ><button type="button" data-go="local" aria-pressed="false">Inner + local</button
+        ><button type="button" data-go="case" aria-pressed="false">Case chapter</button
+        ><button type="button" data-go="404" aria-pressed="false">404</button>
+      </div>
+    </div>
+    <script>
+      ;(() => {
+        const root = document.getElementById('root')
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)]
+        let scene = 'home',
+          shortcuts = true
+        function show(k) {
+          scene = k
+          $$('[data-scene]').forEach((s) => (s.hidden = s.dataset.scene !== k))
+          $$('[data-go]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.go === k)))
+          closeAll()
+          window.scrollTo(0, 0)
+          onScroll()
+        }
+        $$('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)))
+        function closeAll() {
+          $$('[data-pop]').forEach((p) => (p.hidden = true))
+          $$('[data-more-toggle]').forEach((b) => b.setAttribute('aria-expanded', 'false'))
+          $$('[data-menu]').forEach((p) => (p.hidden = true))
+          $$('[data-menu-toggle]').forEach((b) => {
+            b.setAttribute('aria-expanded', 'false')
+            b.querySelector('[data-menu-label]').textContent = 'Menu'
+          })
+          $$('[data-dialog]').forEach((d) => (d.hidden = true))
+        }
+        document.addEventListener('click', (e) => {
+          const t = e.target.closest('button,a')
+          if (t && t.hasAttribute('data-more-toggle')) {
+            const p = t.parentElement.querySelector('[data-pop]')
+            const o = p.hidden
+            closeAll()
+            p.hidden = !o
+            t.setAttribute('aria-expanded', String(o))
+            return
+          }
+          if (t && t.hasAttribute('data-menu-toggle')) {
+            const nav = t.closest('[data-sitenav]')
+            const m = nav.querySelector('[data-menu]')
+            const o = m.hidden
+            closeAll()
+            m.hidden = !o
+            t.setAttribute('aria-expanded', String(o))
+            t.querySelector('[data-menu-label]').textContent = o ? 'Close' : 'Menu'
+            return
+          }
+          if (t && t.hasAttribute('data-open-dialog')) {
+            const sc = t.closest('[data-scene]')
+            closeAll()
+            sc.querySelector('[data-dialog]').hidden = false
+            sc.querySelector('[data-close-dialog]').focus()
+            return
+          }
+          if (t && t.hasAttribute('data-close-dialog')) {
+            t.closest('[data-dialog]').hidden = true
+            return
+          }
+          if (t && t.hasAttribute('data-crumb-more')) {
+            const c = t.closest('.crumbs')
+            const o = !c.classList.contains('is-folded')
+            c.classList.toggle('is-folded', o)
+            t.setAttribute('aria-expanded', String(!o))
+            return
+          }
+          if (t && t.getAttribute('role') === 'radio') {
+            $$('[role=radio]', t.parentElement).forEach((r) =>
+              r.setAttribute('aria-checked', String(r === t))
+            )
+            return
+          }
+          if (t && t.hasAttribute('data-switch')) {
+            shortcuts = t.getAttribute('aria-checked') !== 'true'
+            sync()
+            return
+          }
+          if (!e.target.closest('[data-pop]') && !e.target.closest('[data-more-toggle]')) {
+            $$('[data-pop]').forEach((p) => {
+              p.hidden = true
+            })
+            $$('[data-more-toggle]').forEach((b) => b.setAttribute('aria-expanded', 'false'))
+          }
+        })
+        function sync() {
+          $$('[data-switch]').forEach((s) => {
+            s.setAttribute('aria-checked', String(shortcuts))
+            const st = s.querySelector('.switch__state')
+            if (st) st.textContent = shortcuts ? 'On' : 'Off'
+          })
+          $$('.dialog').forEach((d) => d.classList.toggle('is-off', !shortcuts))
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const open = $$(
+              '[data-pop]:not([hidden]),[data-menu]:not([hidden]),[data-dialog]:not([hidden])'
+            )
+            if (open.length) {
+              const t = $$(
+                '[data-more-toggle][aria-expanded=true],[data-menu-toggle][aria-expanded=true]'
+              )[0]
+              closeAll()
+              t && t.focus()
+            }
+          }
+          if (
+            e.key === '?' &&
+            shortcuts &&
+            !/INPUT|TEXTAREA/.test(document.activeElement.tagName)
+          ) {
+            const sc = $$('[data-scene]').find((s) => !s.hidden)
+            closeAll()
+            sc.querySelector('[data-dialog]').hidden = false
+            sc.querySelector('[data-close-dialog]').focus()
+          }
+        })
+        function onScroll() {
+          const home = $$('[data-scene=home]')[0]
+          const nav = home.querySelector('[data-sitenav]'),
+            hero = home.querySelector('[data-hero]'),
+            name = home.querySelector('[data-hero-name]')
+          const v = scene === 'home' && window.scrollY > hero.offsetHeight * 0.3
+          nav.classList.toggle('is-visible', v)
+          name.style.opacity = v ? '0' : '1'
+          const cs = $$('[data-scene=case]')[0]
+          const ch = cs.querySelector('[data-live-chrome]'),
+            pile = cs.querySelector('[data-pile]')
+          pile.hidden = !(
+            scene === 'case' &&
+            window.scrollY >
+              cs.querySelector('.context').getBoundingClientRect().bottom + window.scrollY
+          )
+        }
+        window.addEventListener('scroll', onScroll, { passive: true })
+        onScroll()
+        window.__setScene = show
+      })()
+    </script>
+  </body>
+</html>
