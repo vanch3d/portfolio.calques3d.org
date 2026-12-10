@@ -1,34 +1,31 @@
 /**
- * SiteNav — Cypress CT spec for the flag selector.
+ * SiteNav — Cypress CT spec for the layout placement wrapper.
  *
- * CT bundles the app with `NEXT_PUBLIC_FLAG_SITE_NAV` unset, so the flag is off here and
- * the legacy bar renders. The flag-on bar is covered in SiteNavBar.spec.cy.tsx.
+ * The bar itself is covered in SiteNavBar.spec.cy.tsx; here only the pathname-to-placement
+ * wiring and the nav#site-nav reveal contract. CT mounts at `/`, so the fixed bar renders.
  */
 
 import { SiteNav } from './SiteNav'
 
 describe('SiteNav', () => {
-  it('renders the legacy bar while the siteNav flag is off', () => {
+  it('renders the site bar as nav#site-nav', () => {
     cy.mountAccessible(<SiteNav id="site-nav" />)
-    cy.get('nav#site-nav').should('have.class', 'nav-hidden')
-    cy.get("a[href='/contact']").should('exist')
+    cy.get('nav#site-nav').should('have.attr', 'aria-label', 'Site navigation')
+    cy.get("nav#site-nav a[href='/research']").should('exist')
   })
 
-  it('keeps nav#site-nav with the nav-hidden contract', () => {
+  it('keeps the nav-hidden contract until revealed', () => {
     cy.mountAccessible(<SiteNav id="site-nav" />)
-    cy.get('nav#site-nav')
-      .should('have.attr', 'aria-label', 'Site navigation')
-      .and('not.have.class', 'nav-visible')
+    cy.get('nav#site-nav').should('have.class', 'nav-hidden').and('not.have.class', 'nav-visible')
   })
 
-  it('renders nothing from the layout mount while the flag is off', () => {
-    cy.mountAccessible(<SiteNav id="site-nav" mount="layout" />)
-    cy.get('nav#site-nav').should('not.exist')
-    cy.get('nav[aria-label="Site navigation"]').should('not.exist')
+  it('shows the bar when revealed is true', () => {
+    cy.mountAccessible(<SiteNav id="site-nav" revealed />)
+    cy.get('nav#site-nav').should('have.class', 'nav-visible').and('not.have.class', 'nav-hidden')
   })
 
   it('has no axe accessibility violations', () => {
-    cy.mountAccessible(<SiteNav id="site-nav" />)
+    cy.mountAccessible(<SiteNav id="site-nav" revealed />)
     cy.get('nav#site-nav').should('have.attr', 'aria-label', 'Site navigation')
     cy.checkA11y()
   })

@@ -35,8 +35,8 @@ describe('/lab — index', () => {
 
   // ── Breadcrumb ───────────────────────────────────────────────────────────
 
-  it('breadcrumb contains a link to the homepage', () => {
-    cy.get("nav[aria-label='Breadcrumb'] a[href='/']").should('exist')
+  it('the site nav links to the homepage', () => {
+    cy.get("nav#site-nav a[href='/']").should('exist')
   })
 
   it("breadcrumb marks 'Lab' as the current page with aria-current", () => {

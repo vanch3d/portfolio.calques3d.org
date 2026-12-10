@@ -20,6 +20,10 @@ Raised while building PR B2 (context row in `PageShell`), 2026-12-07.
 
 The narrow trail folds as drawn; local links are 44px high on a phone; the route specs no longer assume a home crumb.
 
+## Resolved at flag retirement
+
+Item 3: the route E2E specs (`adr`, `design-system`, `engineering`, `lab`, `publications`, `research`) assert the site nav's name link to `/` instead of a home crumb.
+
 ## Resolved in B2
 
 The PageShell spec runs axe with every rule on. `PageShell` renders its own `<main>`, so the spec mounts it with the new `cy.mountPage()` (`cypress/support/commands/index.ts`), which swaps the scaffold's `<main>` for a `<div>`, drops the scaffold `<h1>` and `<h2>`, and restores them after the test. The fixture brings its own `<h1>`.

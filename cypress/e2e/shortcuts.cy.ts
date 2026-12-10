@@ -3,15 +3,10 @@
  *
  * Once the page has hydrated, "?" opens the shortcut list from any page, the "Show list" button in
  * the site nav popover does the same, and the global switch turns every single-character shortcut
- * off, persistently. The provider and the controls exist only with the siteNav flag on, which is
- * inlined at build time: run against a server started with NEXT_PUBLIC_FLAG_SITE_NAV=true and
- * Cypress started with --expose SITE_NAV=true.
+ * off, persistently.
  */
 
-export {} // a module, so its flag constants do not collide with the other E2E specs' globals
-
-const siteNavFlagOn = String(Cypress.expose('SITE_NAV')) === 'true'
-const describeFlagOn = siteNavFlagOn ? describe : describe.skip
+export {} // a module, so its helpers do not collide with the other E2E specs' globals
 
 /**
  * Visits a route and waits until the key listener is bound. The listener is added in an effect,
@@ -40,7 +35,7 @@ function openPopover() {
   cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('be.visible')
 }
 
-describeFlagOn('keyboard shortcuts (siteNav on)', () => {
+describe('keyboard shortcuts', () => {
   beforeEach(() => {
     cy.viewport(1280, 800)
     cy.clearAllLocalStorage()

@@ -41,22 +41,4 @@ describe('isFlagEnabled', () => {
     vi.stubEnv('NEXT_PUBLIC_FLAG_CHAPTER_RAIL', 'banana')
     expect(isFlagEnabled('chapterRail')).toBe(FLAGS.chapterRail.default)
   })
-
-  it('keeps the site nav off by default', () => {
-    vi.stubEnv('NEXT_PUBLIC_FLAG_SITE_NAV', '')
-    expect(FLAGS.siteNav.default).toBe(false)
-    expect(isFlagEnabled('siteNav')).toBe(false)
-  })
-
-  it('lets NEXT_PUBLIC_FLAG_SITE_NAV switch the site nav on', () => {
-    vi.stubEnv('NEXT_PUBLIC_FLAG_SITE_NAV', 'true')
-    expect(isFlagEnabled('siteNav')).toBe(true)
-  })
-
-  it('reads the site nav flag independently of the chapter rail flag', () => {
-    vi.stubEnv('NEXT_PUBLIC_FLAG_CHAPTER_RAIL', 'false')
-    vi.stubEnv('NEXT_PUBLIC_FLAG_SITE_NAV', 'on')
-    expect(isFlagEnabled('chapterRail')).toBe(false)
-    expect(isFlagEnabled('siteNav')).toBe(true)
-  })
 })

@@ -2,7 +2,7 @@
  * Page shell — Cypress E2E spec
  *
  * Every route except the homepage is framed by PageShell: a <header> holding
- * the shared Breadcrumb (with a way back to the home page), <main id="main-content">
+ * the shared Breadcrumb (the way home is the site nav's name link), <main id="main-content">
  * and a <footer>. Every route, the homepage included, starts with the SkipNav link.
  *
  * Per-route axe checks live in each route's own spec.
@@ -39,20 +39,11 @@ function expectSkipNavFirst() {
   cy.get('main#main-content').should('have.focus')
 }
 
-// The flag is inlined at build time, so the flag-on tests run only against a server started with
-// NEXT_PUBLIC_FLAG_SITE_NAV=true, and Cypress started with --expose SITE_NAV=true.
-const siteNavFlagOn = String(Cypress.expose('SITE_NAV')) === 'true'
-const describeFlagOn = siteNavFlagOn ? describe : describe.skip
-
-// The way back to the home page: the breadcrumb's first crumb, or with the site nav on, the name in its first row.
+// The way back to the home page: the name in the site nav's first row, not a leading breadcrumb crumb.
 function expectWayHome() {
   cy.get('header nav[aria-label="Breadcrumb"]').should('have.length', 1)
-  if (siteNavFlagOn) {
-    cy.get('header nav[aria-label="Breadcrumb"] a[href="/"]').should('not.exist')
-    cy.get('nav#site-nav a[href="/"]').should('have.length', 1)
-  } else {
-    cy.get('header nav[aria-label="Breadcrumb"] a[href="/"]').should('exist')
-  }
+  cy.get('header nav[aria-label="Breadcrumb"] a[href="/"]').should('not.exist')
+  cy.get('nav#site-nav a[href="/"]').should('have.length', 1)
   cy.get('header nav[aria-label="Breadcrumb"] [aria-current="page"]').should('exist')
 }
 
@@ -125,7 +116,7 @@ describe('page shell', () => {
     { route: '/this-page-does-not-exist', current: null, status: 404 },
   ]
 
-  describeFlagOn('site nav in the root layout (siteNav flag on)', () => {
+  describe('site nav in the root layout', () => {
     NAV_ROUTES.forEach(({ route, current, status }) => {
       describe(route, () => {
         beforeEach(() => {

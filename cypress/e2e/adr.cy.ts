@@ -21,34 +21,34 @@
  *   - Page-level a11y
  */
 
+import {
+  itHasNoAxeViolations,
+  itLoadsWithoutError,
+  itMarksCurrentCrumb,
+  itSiteNavLinksHome,
+  visitWithAxe,
+} from '../support/route-checks'
+
 describe('/lab/adr — register index', () => {
   beforeEach(() => {
     cy.viewport(1280, 900)
-    cy.visit('/lab/adr')
-    cy.injectAxe()
+    visitWithAxe('/lab/adr')
   })
 
   // ── Page load ────────────────────────────────────────────────────────────
 
-  it('loads without error', () => {
-    cy.location('pathname').should('eq', '/lab/adr')
-    cy.get('main').should('exist')
-  })
-
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itLoadsWithoutError('/lab/adr')
+  itHasNoAxeViolations()
 
   // ── Breadcrumb / One Red Rule ────────────────────────────────────────────
 
-  it('breadcrumb contains links to / and /lab', () => {
-    cy.get("nav[aria-label='Breadcrumb'] a[href='/']").should('exist')
+  itSiteNavLinksHome()
+
+  it('the breadcrumb links to /lab', () => {
     cy.get("nav[aria-label='Breadcrumb'] a[href='/lab']").should('exist')
   })
 
-  it("breadcrumb marks 'ADR' as current with aria-current", () => {
-    cy.get("[aria-current='page']").should('contain.text', 'ADR')
-  })
+  itMarksCurrentCrumb('ADR')
 
   it('marks the current crumb with the single header active-mark (shared Breadcrumb)', () => {
     cy.get('header .active-mark').should('have.length', 1).and('contain.text', 'ADR')

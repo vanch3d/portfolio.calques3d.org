@@ -1,7 +1,6 @@
 import type { Route } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { MAIN_CONTENT_ID } from '@/components/ui/main-content-id'
-import { SiteNav } from './_components/SiteNav'
 import { HomepageScrollHandler } from './_components/HomepageScrollHandler'
 import { CareerArc } from './_components/CareerArc'
 import { IdentityBlock } from './_components/IdentityBlock'
@@ -47,7 +46,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <SiteNav id="site-nav" />
       <HomepageScrollHandler />
 
       <main id={MAIN_CONTENT_ID}>

@@ -2,7 +2,7 @@
 
 /**
  * ShortcutProvider — owns the one keydown listener and the shortcut list dialog (ADR 031).
- * Mounted once in the root layout, behind the siteNav flag. Surfaces add their own keys with
+ * Mounted once in the root layout. Surfaces add their own keys with
  * `useShortcut`; the global "?" opens the list, and closes it again while it is open. Nothing
  * else fires while the global switch is off, while the list is open, while another modal is
  * open, or while the visitor types in a field (see `resolveShortcut`).
