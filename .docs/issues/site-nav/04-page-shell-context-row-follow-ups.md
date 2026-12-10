@@ -24,6 +24,8 @@ The narrow trail folds as drawn; local links are 44px high on a phone; the route
 
 Item 3: the route E2E specs (`adr`, `design-system`, `engineering`, `lab`, `publications`, `research`) assert the site nav's name link to `/` instead of a home crumb.
 
+Item 4: the NavLink preview `nav` in `src/app/lab/design-system/page.tsx` now has `flex-wrap`. Measured at 375px on an own server: the page's scroll width was 425 and is now 375. Items 1 and 2 remain open.
+
 ## Resolved in B2
 
 The PageShell spec runs axe with every rule on. `PageShell` renders its own `<main>`, so the spec mounts it with the new `cy.mountPage()` (`cypress/support/commands/index.ts`), which swaps the scaffold's `<main>` for a `<div>`, drops the scaffold `<h1>` and `<h2>`, and restores them after the test. The fixture brings its own `<h1>`.
