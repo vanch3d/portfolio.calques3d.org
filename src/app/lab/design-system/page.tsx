@@ -156,7 +156,7 @@ export default async function DesignSystemPage() {
         <div className="mb-md flex flex-col border-t-ghost border-ink-ghost">
           <div className="grid grid-cols-[100px_1fr] items-baseline gap-lg border-b-ghost border-ink-ghost py-md">
             <span className="label text-ink-secondary">NavLink</span>
-            <nav aria-label="NavLink preview" className="flex items-baseline gap-lg">
+            <nav aria-label="NavLink preview" className="flex flex-wrap items-baseline gap-lg">
               <NavLink href="/">Nicolas Van Labeke</NavLink>
               <span className="label text-ink-ghost" aria-hidden="true">
                 /
