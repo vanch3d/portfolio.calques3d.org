@@ -1,4 +1,4 @@
-Status: open
+Status: resolved
 
 # Does `@.claude/rules/graphify.md` resolve inside agent definition files?
 
@@ -30,4 +30,6 @@ The result of the canary check is recorded under Answer, and every agent that ne
 
 ## Answer
 
-(open)
+Resolved 2026-12-11, second attempt (fresh session, canary line added before the session started): `validate-runner` (imports the file) answered `heron-47`, so the `@.claude/rules/graphify.md` import resolves in agent definition files. The control (`Explore`, no import) said it had no canary word. No change to the six agents is needed.
+
+Earlier note: first attempt inconclusive. Both `validate-runner` (imports the file) and `general-purpose` (control) said they had no canary word. The control also reported receiving the graphify rules without the canary line, so the rules reached it as a copy loaded at session start, before the canary was added. A canary added mid-session cannot show anything. Rerun in a fresh session: add the canary line first, then start the session, then run the two agents.
