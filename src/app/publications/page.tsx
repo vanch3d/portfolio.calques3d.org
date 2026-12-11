@@ -10,7 +10,7 @@
  * `PublicationSearchBar`) that own the client-side tag filtering.
  */
 
-import type { Metadata, Route } from 'next'
+import type { Metadata } from 'next'
 
 import { getTranslations } from 'next-intl/server'
 import { getCachedPublications } from '@/lib/publications'
@@ -33,7 +33,7 @@ export default async function PublicationsPage() {
   return (
     <PageShell
       breadcrumb={{
-        items: [{ label: t('breadcrumb_home'), href: '/' as Route }],
+        items: [],
         current: t('publications_heading'),
       }}
     >

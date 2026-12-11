@@ -44,11 +44,12 @@ describe('Badge', () => {
   it('has no axe accessibility violations inside a Tag', () => {
     cy.mountAccessible(
       <div>
-        <Tag>
-          Case studies <Badge>3</Badge>
+        <Tag data-testid="tag">
+          Case studies <Badge data-testid="badge">3</Badge>
         </Tag>
       </div>
     )
+    cy.findByTestId('tag').findByTestId('badge').should('have.text', '3')
     cy.checkA11y()
   })
 })

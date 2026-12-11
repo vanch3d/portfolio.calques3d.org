@@ -79,6 +79,11 @@ describe('MoleculeFrame', () => {
         <div>specimen content</div>
       </MoleculeFrame>
     )
+    cy.findByTestId('molecule-frame-description').should(
+      'contain.text',
+      'No tags selected, drawer closed.'
+    )
+    cy.findAllByTestId('decision-note').should('have.length', DECISIONS.length)
     cy.checkA11y()
   })
 

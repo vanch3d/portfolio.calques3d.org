@@ -48,6 +48,8 @@ describe('TagFilterDrawerDemo', () => {
   it('has no axe accessibility violations (default state)', () => {
     cy.viewport(1024, 768)
     cy.mountAccessible(<TagFilterDrawerDemo tags={SAMPLE_TAGS} />)
+    cy.findByTestId('drawer-toggle').should('be.visible')
+    cy.findByTestId('active-chip-testing').should('not.exist')
     cy.checkA11y()
   })
 })

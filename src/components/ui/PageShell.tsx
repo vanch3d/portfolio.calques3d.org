@@ -1,10 +1,15 @@
 /**
  * PageShell — Server-safe, no i18n strings of its own
  *
- * The one page frame for every route except the homepage (which has its own
- * fixed SiteNav): a single `page-wrap` container with the landmarks every page
- * must carry — <header> (the Breadcrumb, plus an optional `headerExtra`),
- * <main id="main-content"> (the SkipNav target) and <footer>.
+ * The one page frame for every route except the homepage: a single `page-wrap`
+ * container with the landmarks every page must carry — <header> (the
+ * Breadcrumb, plus the page's `localControls`), <main id="main-content"> (the
+ * SkipNav target) and <footer>.
+ *
+ * The site nav above supplies the way home (ADR 030), so the header is the context
+ * row: the breadcrumb on the left without its leading "/" crumb, the page's local
+ * controls on the right, one ruled band. It is rendered here on the server, so it
+ * exists with JavaScript off.
  *
  * The footer is a structural landmark. It renders empty unless the page has
  * something that obviously belongs at the bottom (e.g. the project page's
@@ -19,26 +24,55 @@ import { cn } from '@/lib/utils'
 
 type PageShellProps = {
   breadcrumb: { items: BreadcrumbItem[]; current: string }
-  /** Extra header content under the breadcrumb (e.g. a section nav). */
-  headerExtra?: ReactNode
+  /** Page-local links or controls (e.g. a section nav): right of the breadcrumb, or under it on a phone. */
+  localControls?: ReactNode
+  /** Render the current crumb in ink, for a page whose own chrome carries the one red. */
+  currentCrumbInk?: boolean
   /** Bottom-of-page content. The <footer> landmark renders either way. */
   footer?: ReactNode
   className?: string
   children: ReactNode
 }
 
+const HOME_HREF = '/'
+
+/** ADR 030: only a leading crumb that points home is dropped; the site nav's name link is the way home. */
+function withoutLeadingHomeCrumb(items: BreadcrumbItem[]): BreadcrumbItem[] {
+  return items[0]?.href === HOME_HREF ? items.slice(1) : items
+}
+
 export function PageShell({
   breadcrumb,
-  headerExtra,
+  localControls,
+  currentCrumbInk,
   footer,
   className,
   children,
 }: PageShellProps) {
   return (
-    <div className={cn('page-wrap flex min-h-screen flex-col bg-ground py-xl text-ink', className)}>
+    <div
+      className={cn(
+        // the site row above already frames the top, hence pt-md
+        'page-wrap flex min-h-screen flex-col bg-ground pt-md pb-xl text-ink',
+        className
+      )}
+    >
       <header>
-        <Breadcrumb items={breadcrumb.items} current={breadcrumb.current} />
-        {headerExtra}
+        <div className="mb-lg flex flex-wrap items-center justify-between gap-x-lg border-b-medium border-ink-ghost">
+          <Breadcrumb
+            embedded
+            // The name in the site row is the home link: a leading "/" crumb would repeat it.
+            items={withoutLeadingHomeCrumb(breadcrumb.items)}
+            current={breadcrumb.current}
+            currentInk={currentCrumbInk}
+          />
+          {localControls ? (
+            // The controls carry their own stacked-layout margin; the row owns the spacing here.
+            <div className="min-w-0 *:mb-0! max-md:basis-full max-md:border-t-ghost max-md:border-ink-ghost">
+              {localControls}
+            </div>
+          ) : null}
+        </div>
       </header>
       <main id={MAIN_CONTENT_ID} className="flex-1">
         {children}

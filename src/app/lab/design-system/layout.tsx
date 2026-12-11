@@ -21,8 +21,11 @@ export default async function DesignSystemLayout({ children }: DesignSystemLayou
         ],
         current: t('nav_design_system'),
       }}
-      headerExtra={
-        <nav aria-label={t('nav_section_links_aria')} className="mb-lg flex items-baseline gap-lg">
+      localControls={
+        <nav
+          aria-label={t('nav_section_links_aria')}
+          className="mb-lg flex flex-wrap items-baseline gap-x-lg"
+        >
           <NavLink href="/lab/design-system/colors">{t('nav_colors')}</NavLink>
           <NavLink href="/lab/design-system/typography">{t('nav_typography')}</NavLink>
           <NavLink href="/lab/design-system/atoms">{t('nav_atoms')}</NavLink>

@@ -9,7 +9,7 @@ tags: ['claude-code', 'agents', 'workflow', 'pr', 'cypress', 'code-review', 'dx'
 
 # ADR 016 — Agentic PR Snapshot and Review Workflow
 
-**Date:** 2026-09-04
+**Date:** 2026-09-04 · **Amended:** 2026-12-10
 **Status:** Accepted
 
 ## Context
@@ -49,6 +49,7 @@ orchestrator sequences them and manages the PR lifecycle.
 | PR body generation          | `pr-description-writer` (LobeHub, meriley)   | Body markdown                     |
 | Code review                 | `mattpocock-skills/code-review`              | Standards + Spec report           |
 | PR lifecycle                | `pr-flow` skill (new)                        | Draft PR → review comment → ready |
+| CI and SonarQube check      | `pr-flow` (`gh pr checks`, `sonarqube` MCP)  | CI result, quality gate, issues   |
 
 ### `pr-flow` sequence
 
@@ -61,8 +62,9 @@ orchestrator sequences them and manages the PR lifecycle.
 6. gh pr create --draft --body-file .local/tmp/pr-body.md
 7. Run mattpocock/code-review (base branch as fixed point)
 8. Post review as gh pr review <number> --comment (see Review identity below)
-9. Inform user: PR is draft pending their review of the findings
-   User runs `gh pr ready <number>` once satisfied
+8b. Check the PR's CI and SonarQube analysis (read-only, see below)
+9. Inform user: PR is draft pending their review of the findings, with the
+   CI and SonarQube results. User runs `gh pr ready <number>` once satisfied
 ```
 
 Steps 3 and 4 can run in parallel (screenshots and description generation
@@ -128,6 +130,19 @@ the machine origin unambiguous:
 A dedicated bot account (`vanch3d-bot` or similar) would give a genuinely
 independent reviewer identity in GitHub's UI, but is not required for a
 solo portfolio and is deferred until it becomes part of the portfolio story.
+
+### CI and SonarQube check
+
+The agentic review reads the diff; CI and SonarQube read the build. After the
+review is posted, `pr-flow` reads the PR's GitHub checks (`gh pr checks`) and
+its SonarQube Cloud analysis through the `sonarqube` MCP server: the quality
+gate status and the issues on the PR's new code. Both are reported to the owner
+alongside the review findings.
+
+The check is read-only and never a verdict. Like the review, it does not
+promote the PR, block it, or trigger a fix: a failing check or a Sonar issue is
+a finding for the owner, who decides what is fixed. A pending check is
+reported as pending, never as green.
 
 ### Draft → ready lifecycle
 
@@ -208,3 +223,4 @@ Automated promotion would overstate their precision.
 - `.claude/skills/pr-snapshots/` — screenshot capture skill
 - `.claude/skills/pr-description-writer/` — PR body generation (to install)
 - `.claude/skills/mattpocock-skills/code-review/` — two-axis review
+- `.claude/skills/pr-flow/` — the orchestrator, including the CI and SonarQube check

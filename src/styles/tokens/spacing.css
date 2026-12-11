@@ -121,6 +121,13 @@
   /* Tier 2 — Checkbox / Radio control tokens (atom/interaction-system Track I, PR 3) */
   --control-size: 1.25rem; /* 20px: checkbox/radio box */
   --control-dot-size: 0.5rem; /* 8px: radio selected-state dot */
+
+  /* Tier 2 — site nav atoms (Popover, Dialog, Switch, tap targets) */
+  --tap: 2.75rem; /* 44px: minimum touch target */
+  --popover-w: 22rem; /* 352px: popover panel width */
+  --dialog-w: 30rem; /* 480px: dialog max width above the sheet breakpoint */
+  --switch-w: 2.75rem; /* 44px: switch track width */
+  --switch-h: 1.5rem; /* 24px: switch track height */
 }
 
 /* Tier 3 — Tailwind bridge
@@ -237,4 +244,13 @@
   /* Checkbox / Radio control size → h-control, w-control, h-control-dot, w-control-dot */
   --spacing-control: var(--control-size);
   --spacing-control-dot: var(--control-dot-size);
+
+  /* Tap target and switch track → min-h-tap, min-w-tap, w-switch-w, h-switch-h */
+  --spacing-tap: var(--tap);
+  --spacing-switch-w: var(--switch-w);
+  --spacing-switch-h: var(--switch-h);
+
+  /* Popover width → w-popover; dialog max width → max-w-dialog */
+  --spacing-popover: var(--popover-w);
+  --max-width-dialog: var(--dialog-w);
 }

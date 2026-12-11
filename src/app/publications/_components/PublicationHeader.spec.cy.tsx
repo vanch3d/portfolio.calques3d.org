@@ -38,6 +38,7 @@ describe('PublicationHeader', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<PublicationHeader pubCount={42} minYear={1995} maxYear={2016} />)
+    cy.findByTestId('counter-records').should('contain.text', '42')
     cy.checkA11y()
   })
 })

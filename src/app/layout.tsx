@@ -3,6 +3,9 @@ import { STIX_Two_Text, Spectral, Space_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages } from 'next-intl/server'
 import { SkipNav } from '@/components/ui/SkipNav'
+import { ReadingPreferenceApplier } from './_components/ReadingPreferenceApplier'
+import { ShortcutProvider } from './_components/ShortcutProvider'
+import { SiteNav } from './_components/SiteNav'
 import '@/styles/globals.css'
 
 // ── Fonts ────────────────────────────────────────────────────────────────────
@@ -64,8 +67,12 @@ export default async function RootLayout({ children }: RootLayoutProps) {
     >
       <body suppressHydrationWarning>
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <ReadingPreferenceApplier />
           <SkipNav />
-          {children}
+          <ShortcutProvider>
+            <SiteNav id="site-nav" />
+            {children}
+          </ShortcutProvider>
         </NextIntlClientProvider>
       </body>
     </html>

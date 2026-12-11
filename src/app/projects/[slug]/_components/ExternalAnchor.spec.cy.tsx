@@ -34,6 +34,7 @@ describe('ExternalAnchor', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<ExternalAnchor href="https://example.com">Visit</ExternalAnchor>)
+    cy.contains('a', 'Visit').should('be.visible')
     cy.checkA11y()
   })
 })

@@ -17,6 +17,7 @@ describe('CaseWip', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<CaseWip text="Unfinished." />)
+    cy.findByTestId('case-wip').should('contain.text', 'Unfinished.')
     cy.checkA11y()
   })
 })

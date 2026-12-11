@@ -43,6 +43,8 @@ describe('ChapterNav', () => {
     cy.mountAccessible(
       <ChapterNav project="hivemq-edge" slug="design-retro" prev={PREV} next={NEXT} />
     )
+    cy.get('a').should('have.length', 2)
+    cy.contains('a', 'The Bet That Worked').should('be.visible')
     cy.checkA11y()
   })
 })

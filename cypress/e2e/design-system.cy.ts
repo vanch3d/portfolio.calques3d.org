@@ -18,31 +18,31 @@
 
 // ── /lab/design-system ───────────────────────────────────────────────────────
 
+import {
+  itHasNoAxeViolations,
+  itLoadsWithoutError,
+  itMarksCurrentCrumb,
+  itSiteNavLinksHome,
+  visitWithAxe,
+} from '../support/route-checks'
+
 describe('/lab/design-system — index', () => {
   beforeEach(() => {
-    cy.visit('/lab/design-system')
-    cy.injectAxe()
+    visitWithAxe('/lab/design-system')
   })
 
-  it('loads without error', () => {
-    cy.location('pathname').should('eq', '/lab/design-system')
-    cy.get('main').should('exist')
-  })
-
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itLoadsWithoutError('/lab/design-system')
+  itHasNoAxeViolations()
 
   // ── Breadcrumb / nav ────────────────────────────────────────────────────
 
-  it('breadcrumb contains links to / and /lab', () => {
-    cy.get("nav[aria-label='Breadcrumb'] a[href='/']").should('exist')
+  itSiteNavLinksHome()
+
+  it('the breadcrumb links to /lab', () => {
     cy.get("nav[aria-label='Breadcrumb'] a[href='/lab']").should('exist')
   })
 
-  it("breadcrumb marks 'Design System' as current with aria-current", () => {
-    cy.get("[aria-current='page']").should('contain.text', 'Design System')
-  })
+  itMarksCurrentCrumb('Design System')
 
   it('has exactly one active-mark in the navigation header (One Red Rule)', () => {
     // Scoped to header: the page content includes active-mark in specimens
@@ -137,9 +137,7 @@ describe('/lab/design-system/colors', () => {
     cy.get('main').should('exist')
   })
 
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itHasNoAxeViolations()
 
   it("renders the page heading 'Colours'", () => {
     cy.get('h1').should('contain.text', 'Colours')
@@ -196,9 +194,7 @@ describe('/lab/design-system/typography', () => {
     cy.get('main').should('exist')
   })
 
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itHasNoAxeViolations()
 
   it("renders the page heading 'Typography'", () => {
     cy.get('h1').should('contain.text', 'Typography')
@@ -246,9 +242,7 @@ describe('/lab/design-system/atoms', () => {
     cy.get('main').should('exist')
   })
 
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itHasNoAxeViolations()
 
   it("renders the page heading 'Atoms'", () => {
     cy.get('h1').should('contain.text', 'Atoms')

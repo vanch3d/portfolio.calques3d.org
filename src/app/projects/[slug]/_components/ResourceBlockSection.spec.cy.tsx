@@ -77,6 +77,7 @@ describe('ResourceBlockSection', () => {
         <p>Body content</p>
       </ResourceBlockSection>
     )
+    cy.findByRole('region', { name: 'Example heading' }).should('be.visible')
     cy.checkA11y()
   })
 })

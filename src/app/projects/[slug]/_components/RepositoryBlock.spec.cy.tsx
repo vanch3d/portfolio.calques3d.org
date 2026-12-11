@@ -36,11 +36,13 @@ describe('RepositoryBlock', () => {
     cy.mountAccessible(
       <RepositoryBlock repos={['hivemq/hivemq-edge', 'vanch3d/portfolio']} visibility="public" />
     )
+    cy.findByTestId('repository-block').find('a').should('have.length', 2)
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations (proprietary state)', () => {
     cy.mountAccessible(<RepositoryBlock repos={[]} visibility="proprietary" />)
+    cy.findByTestId('restricted-block').should('be.visible')
     cy.checkA11y()
   })
 })

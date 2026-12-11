@@ -126,6 +126,7 @@ describe('CaseStudyBody — flat case', () => {
         <CaseStudyBody Content={FLAT} images={IMAGES} lead />
       </div>
     )
+    cy.findByTestId('case-body').contains('h2', 'Second section').should('be.visible')
     cy.checkA11y()
   })
 })
@@ -170,6 +171,7 @@ describe('CaseStudyBody — chapter', () => {
         <CaseStudyBody Content={CHAPTER} chapterNo={3} />
       </div>
     )
+    cy.findByTestId('case-body').contains('h2', 'What it grew into').should('contain.text', '3.2')
     cy.checkA11y()
   })
 })

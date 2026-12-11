@@ -101,6 +101,8 @@ describe('ClassificationHeader', () => {
         contextLabel="HiveMQ Edge"
       />
     )
+    cy.findByTestId('status-stamp').should('contain.text', 'Ongoing')
+    cy.findByTestId('type-line').should('contain.text', 'Primary')
     cy.checkA11y()
   })
 
@@ -113,6 +115,8 @@ describe('ClassificationHeader', () => {
         contextLabel="Calques 3D"
       />
     )
+    cy.findByTestId('status-stamp').should('contain.text', 'Archived')
+    cy.findByTestId('classification-header').should('contain.text', 'Era I')
     cy.checkA11y()
   })
 })

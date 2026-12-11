@@ -42,6 +42,7 @@ describe('ChapterList', () => {
         <ChapterList project="p" slug="s" chapters={CHAPTERS} />
       </div>
     )
+    cy.findAllByTestId('chapter-list-item').should('have.length', 2)
     cy.checkA11y()
   })
 })

@@ -44,6 +44,25 @@ describe('Breadcrumb', () => {
     cy.findByTestId('breadcrumb').should('have.attr', 'aria-label', 'Breadcrumb')
   })
 
+  it('draws the current crumb in red by default', () => {
+    cy.mountAccessible(<Breadcrumb items={[]} current="Research" />)
+    cy.findByTestId('breadcrumb-current').should('have.class', 'active-mark')
+  })
+
+  it('draws the current crumb in ink with currentInk', () => {
+    cy.mountAccessible(<Breadcrumb items={[]} current="Research" currentInk />)
+    cy.findByTestId('breadcrumb-current')
+      .should('not.have.class', 'active-mark')
+      .and('have.css', 'color', 'rgb(42, 42, 42)')
+  })
+
+  it('drops its own margin and rule when embedded in the context row', () => {
+    cy.mountAccessible(<Breadcrumb embedded items={[]} current="Research" />)
+    cy.findByTestId('breadcrumb')
+      .should('have.css', 'margin-bottom', '0px')
+      .and('have.css', 'border-bottom-width', '0px')
+  })
+
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(
       <Breadcrumb
@@ -55,6 +74,8 @@ describe('Breadcrumb', () => {
         current="HiveMQ Edge"
       />
     )
+    cy.findByTestId('breadcrumb').find('a').should('have.length', 3)
+    cy.findByTestId('breadcrumb-current').should('have.attr', 'aria-current', 'page')
     cy.checkA11y()
   })
 })

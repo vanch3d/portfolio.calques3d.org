@@ -12,8 +12,8 @@ describe('CaseTitleBlock', () => {
 
   it('shows the draft mark and the chapter count on a hub', () => {
     cy.mountAccessible(<CaseTitleBlock title="Hub" status="draft" chapterCount={6} />)
-    cy.contains('Draft')
-    cy.contains('6 chapters')
+    cy.contains('Draft').should('be.visible')
+    cy.contains('6 chapters').should('be.visible')
   })
 
   it('shows no reading time', () => {
@@ -61,6 +61,10 @@ describe('CaseTitleBlock', () => {
         <CaseTitleBlock title="T" status="draft" lead={<p>Lead</p>} tags={['A']} chapterCount={2} />
       </div>
     )
+    cy.findByTestId('case-title-block')
+      .should('contain.text', 'Lead')
+      .and('contain.text', '2 chapters')
+    cy.get('ul[aria-label="Tags"] li').should('have.length', 1)
     cy.checkA11y()
   })
 })

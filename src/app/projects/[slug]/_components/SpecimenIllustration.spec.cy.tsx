@@ -104,6 +104,7 @@ describe('SpecimenIllustration', () => {
 
   it('has no axe accessibility violations (placeholder state)', () => {
     cy.mountAccessible(<SpecimenIllustration alt="HiveMQ Edge" />)
+    cy.findByTestId('specimen-illustration-placeholder').should('have.attr', 'role', 'img')
     cy.checkA11y()
   })
 
@@ -116,6 +117,10 @@ describe('SpecimenIllustration', () => {
         specimenTotal={24}
       />
     )
+    cy.findByTestId('specimen-illustration-image')
+      .should('have.attr', 'src', '/covers/hivemq.png')
+      .and('have.attr', 'alt', 'HiveMQ Edge')
+    cy.findByTestId('specimen-mount-band').should('contain.text', '7')
     cy.checkA11y()
   })
 })

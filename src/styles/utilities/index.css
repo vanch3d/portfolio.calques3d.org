@@ -42,6 +42,13 @@
     text-decoration-color: var(--color-ink);
     text-decoration-thickness: var(--line-medium);
   }
+
+  /* Current page: ink at heavy weight, no colour change to red. */
+  &[aria-current='page'] {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-ink);
+    text-decoration-thickness: var(--line-heavy);
+  }
 }
 
 /* Filter input — the bordered container for a search/filter text input.
@@ -150,6 +157,16 @@
 @utility nav-visible {
   transform: translateY(0);
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Top safe-area inset for full-height sheets on notched phones. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Bottom safe-area inset for full-height sheets on notched phones. */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* Nav name fade — used on the STIX italic name span inside SiteNav.

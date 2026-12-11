@@ -66,8 +66,9 @@
         - page-has-heading-one → provided by the visually hidden <h1>
         - region → all content is inside the <main> landmark
 
-      If a component under test itself renders a <main> or <h1>, the
-      corresponding axe rule should be disabled in that spec via cy.configureAxe().
+      A component that itself renders a <main> (a page frame such as PageShell) is
+      mounted with cy.mountPage() instead, which leaves this <main> and <h1> out.
+      Do not disable axe rules to work around the scaffold.
     -->
     <!--
       Required anchor for next-style-loader. Without this div, the loader's

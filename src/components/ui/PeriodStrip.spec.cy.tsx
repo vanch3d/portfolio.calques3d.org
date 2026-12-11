@@ -97,6 +97,8 @@ describe('PeriodStrip', () => {
     cy.mountAccessible(
       <PeriodStrip domain={{ start: 1995, end: 2010 }} contextLabel="Calques 3D" />
     )
+    cy.findByRole('img', { name: 'Calques 3D period, 1995 to 2010' }).should('exist')
+    cy.findByTestId('period-end').should('contain.text', '2010')
     cy.checkA11y()
   })
 
@@ -104,6 +106,8 @@ describe('PeriodStrip', () => {
     cy.mountAccessible(
       <PeriodStrip domain={{ start: 2023, end: 2026 }} ongoing={true} contextLabel="HiveMQ Edge" />
     )
+    cy.findByRole('img', { name: 'HiveMQ Edge period, 2023 to 2026' }).should('exist')
+    cy.findByTestId('period-end').should('contain.text', 'present')
     cy.checkA11y()
   })
 })

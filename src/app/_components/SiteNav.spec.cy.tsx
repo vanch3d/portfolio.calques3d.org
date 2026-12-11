@@ -1,100 +1,32 @@
 /**
- * SiteNav — Cypress CT spec
+ * SiteNav — Cypress CT spec for the layout placement wrapper.
  *
- * Coverage:
- *   - Renders the nav element with accessible label
- *   - Hidden by default (nav-hidden class present, visible class absent)
- *   - When visible class is added to the nav, the component shows
- *   - All five nav links are rendered with correct hrefs
- *   - Contact link has aria-label="Contact"
- *   - Contact link carries the active border style (border-active class)
- *   - a11y: default state
- *   - a11y: visible state
+ * The bar itself is covered in SiteNavBar.spec.cy.tsx; here only the pathname-to-placement
+ * wiring and the nav#site-nav reveal contract. CT mounts at `/`, so the fixed bar renders.
  */
 
 import { SiteNav } from './SiteNav'
 
 describe('SiteNav', () => {
-  it('renders a nav element with aria-label', () => {
+  it('renders the site bar as nav#site-nav', () => {
     cy.mountAccessible(<SiteNav id="site-nav" />)
-    cy.get('nav').should('have.attr', 'aria-label', 'Site navigation')
+    cy.get('nav#site-nav').should('have.attr', 'aria-label', 'Site navigation')
+    cy.get("nav#site-nav a[href='/research']").should('exist')
   })
 
-  it('has nav-hidden class by default (hidden above viewport)', () => {
+  it('keeps the nav-hidden contract until revealed', () => {
     cy.mountAccessible(<SiteNav id="site-nav" />)
-    cy.get('nav').should('have.class', 'nav-hidden')
+    cy.get('nav#site-nav').should('have.class', 'nav-hidden').and('not.have.class', 'nav-visible')
   })
 
-  it('does not have nav-visible class by default', () => {
-    cy.mountAccessible(<SiteNav id="site-nav" />)
-    cy.get('nav').should('not.have.class', 'nav-visible')
+  it('shows the bar when revealed is true', () => {
+    cy.mountAccessible(<SiteNav id="site-nav" revealed />)
+    cy.get('nav#site-nav').should('have.class', 'nav-visible').and('not.have.class', 'nav-hidden')
   })
 
-  it('shows when the nav-visible class is added by JS', () => {
-    cy.mountAccessible(<SiteNav id="site-nav" />)
-    cy.get('nav').then(($nav) => {
-      $nav[0].classList.add('nav-visible')
-    })
-    cy.get('nav').should('have.class', 'nav-visible')
-  })
-
-  it('renders the Research nav link', () => {
-    cy.mountAccessible(<SiteNav />)
-    cy.get("a[href='/research']").should('exist').and('contain.text', 'Research')
-  })
-
-  it('renders the Engineering nav link', () => {
-    cy.mountAccessible(<SiteNav />)
-    cy.get("a[href='/engineering']").should('exist').and('contain.text', 'Engineering')
-  })
-
-  it('renders the Case studies nav link', () => {
-    cy.mountAccessible(<SiteNav />)
-    cy.get("a[href='/case-studies']").should('exist').and('contain.text', 'Case studies')
-  })
-
-  it('shows the Case studies link on desktop widths', () => {
-    cy.viewport(1024, 800)
-    cy.mountAccessible(<SiteNav />)
-    cy.get("a[href='/case-studies']").closest('li').should('not.have.css', 'display', 'none')
-  })
-
-  it('hides the Case studies link below the md breakpoint (mobile nav is a separate issue)', () => {
-    cy.viewport(600, 800)
-    cy.mountAccessible(<SiteNav />)
-    cy.get("a[href='/case-studies']").closest('li').should('have.css', 'display', 'none')
-  })
-
-  it('renders the Publications nav link', () => {
-    cy.mountAccessible(<SiteNav />)
-    cy.get("a[href='/publications']").should('exist').and('contain.text', 'Publications')
-  })
-
-  it('renders the Lab nav link', () => {
-    cy.mountAccessible(<SiteNav />)
-    cy.get("a[href='/lab']").should('exist').and('contain.text', 'Lab')
-  })
-
-  it('renders the contact link with aria-label', () => {
-    cy.mountAccessible(<SiteNav />)
-    cy.get("a[href='/contact']").should('have.attr', 'aria-label', 'Contact')
-  })
-
-  it('contact link carries active border styling', () => {
-    cy.mountAccessible(<SiteNav />)
-    cy.get("a[href='/contact']").should('have.class', 'border-active')
-  })
-
-  it('has no axe accessibility violations (default state)', () => {
-    cy.mountAccessible(<SiteNav id="site-nav" />)
-    cy.checkA11y()
-  })
-
-  it('has no axe accessibility violations (visible state)', () => {
-    cy.mountAccessible(<SiteNav id="site-nav" />)
-    cy.get('nav').then(($nav) => {
-      $nav[0].classList.add('nav-visible')
-    })
+  it('has no axe accessibility violations', () => {
+    cy.mountAccessible(<SiteNav id="site-nav" revealed />)
+    cy.get('nav#site-nav').should('have.attr', 'aria-label', 'Site navigation')
     cy.checkA11y()
   })
 })

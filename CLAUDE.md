@@ -93,6 +93,8 @@ npm run test:zotero      # test live Zotero API fetch + transformation
 - **Component naming:** PascalCase files, named function declaration exports.
 - **Test co-location:** `ResearchProjectDetail.spec.cy.tsx` beside `ResearchProjectDetail.tsx`.
   Extract any sub-component from `page.tsx` the moment it needs a test.
+- **Cypress assertions:** every `it()` has an explicit `.should`/`expect`/`assert`; `cy.checkA11y()` alone does
+  not count (SonarCloud S2699). Assert the state first, then run axe. See @.claude/rules/cypress-tests.md.
 - **Mermaid:** use the `/mermaid` skill when authoring any diagram. Run `/validate` before committing.
 - **Content changes:** always run `/validate` after editing MDX/JSON.
 - **ADRs:** one per significant decision, `NNN-short-title.md`, frontmatter required. Use `adr-skill`.
@@ -144,6 +146,10 @@ Two commands in `.claude/commands/`:
 
 - `/comp-server [start|stop|status]` — manage the comp preview server at port 5001
 - `/comp-approve <filename>` — approve a draft comp, commit it, update the surface brief
+
+### Pull requests
+
+Commits go through `/pr-commits` (plan file, then an explicit go). The PR goes through `/pr-flow`: description, draft PR, two-axis review, then a check of the PR's CI (`gh pr checks`) and SonarQube analysis (the `sonarqube` MCP server, org `vanch3d`). Both checks are read-only: report, then ask before fixing. Never run `gh pr ready` or merge. See ADR 016 and `.claude/skills/pr-flow/SKILL.md`.
 
 ### Engineering process
 

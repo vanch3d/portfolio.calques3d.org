@@ -44,6 +44,8 @@ describe('ProjectNarrative', () => {
         <p>Engineering narrative.</p>
       </ProjectNarrative>
     )
+    cy.findByTestId('highlights-block').should('be.visible')
+    cy.findByTestId('project-narrative').should('contain.text', 'Engineering narrative.')
     cy.checkA11y()
   })
 })

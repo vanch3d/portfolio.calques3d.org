@@ -133,6 +133,8 @@ describe('PeriodRuler', () => {
       { year: 2026, role: 'default' },
     ]
     cy.mountAccessible(<PeriodRuler domain={domain} datums={datums} contextLabel="Career" />)
+    cy.findByRole('img', { name: 'Career timeline, 1995 to 2026' }).should('exist')
+    cy.findByTestId('period-ruler').contains('2018').should('exist')
     cy.checkA11y()
   })
 
@@ -146,6 +148,7 @@ describe('PeriodRuler', () => {
     cy.mountAccessible(
       <PeriodRuler domain={domain} datums={datums} ongoing={true} contextLabel="HiveMQ Edge" />
     )
+    cy.findByTestId('period-ruler').contains('Present').should('have.class', 'text-active')
     cy.checkA11y()
   })
 
@@ -163,6 +166,8 @@ describe('PeriodRuler', () => {
         contextLabel="HiveMQ Edge"
       />
     )
+    cy.findByTestId('period-ruler').find('.ruler-span-bar').should('have.length', 1)
+    cy.findByRole('img', { name: 'HiveMQ Edge timeline, 1995 to 2026' }).should('exist')
     cy.checkA11y()
   })
 })

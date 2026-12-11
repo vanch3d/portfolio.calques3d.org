@@ -89,6 +89,34 @@ describe('NavLink', () => {
     cy.get('a').should('have.class', 'label').and('have.class', 'nav-link')
   })
 
+  // ── Current page ───────────────────────────────────────────────────────────
+
+  it('has no aria-current by default', () => {
+    cy.mountAccessible(<NavLink href="/lab">Lab</NavLink>)
+    cy.get('a').should('not.have.attr', 'aria-current')
+  })
+
+  it('sets aria-current="page" when current', () => {
+    cy.mountAccessible(
+      <NavLink href="/lab" current>
+        Lab
+      </NavLink>
+    )
+    cy.get('a').should('have.attr', 'aria-current', 'page')
+  })
+
+  it('draws the current link in ink with a heavy underline, never red', () => {
+    cy.mountAccessible(
+      <NavLink href="/lab" current>
+        Lab
+      </NavLink>
+    )
+    cy.get('a')
+      .should('have.css', 'text-decoration-thickness', '1.5px')
+      .and('have.css', 'color', 'rgb(42, 42, 42)')
+      .and('have.css', 'text-decoration-color', 'rgb(42, 42, 42)')
+  })
+
   // ── Composition patterns ───────────────────────────────────────────────────
 
   it('renders a breadcrumb row without layout issues', () => {
@@ -125,8 +153,23 @@ describe('NavLink', () => {
 
   // ── Accessibility ──────────────────────────────────────────────────────────
 
+  it('has no axe accessibility violations (current link)', () => {
+    cy.mountAccessible(
+      <nav aria-label="Sections">
+        <NavLink href="/lab">Lab</NavLink>
+        <NavLink href="/research" current>
+          Research
+        </NavLink>
+      </nav>
+    )
+    cy.findByRole('link', { name: 'Research' }).should('have.attr', 'aria-current', 'page')
+    cy.findByRole('link', { name: 'Lab' }).should('not.have.attr', 'aria-current')
+    cy.checkA11y()
+  })
+
   it('has no axe accessibility violations (single link)', () => {
     cy.mountAccessible(<NavLink href="/lab">Lab</NavLink>)
+    cy.findByRole('link', { name: 'Lab' }).should('have.attr', 'href', '/lab')
     cy.checkA11y()
   })
 
@@ -146,6 +189,10 @@ describe('NavLink', () => {
         </span>
       </nav>
     )
+    cy.findByRole('navigation', { name: 'Breadcrumb' }).find('a').should('have.length', 2)
+    cy.findByRole('navigation', { name: 'Breadcrumb' })
+      .find("[aria-current='page']")
+      .should('have.text', 'Design System')
     cy.checkA11y()
   })
 
@@ -156,6 +203,9 @@ describe('NavLink', () => {
         <NavLink href="/lab/design-system/typography">Typography</NavLink>
       </nav>
     )
+    cy.findByRole('navigation', { name: 'Design system sections' })
+      .findAllByRole('link')
+      .should('have.length', 2)
     cy.checkA11y()
   })
 })

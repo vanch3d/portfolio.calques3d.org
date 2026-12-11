@@ -1,4 +1,3 @@
-import type { Route } from 'next'
 import { NavLink } from '@/components/ui/NavLink'
 import { PageShell } from '@/components/ui/PageShell'
 import { getTranslations } from 'next-intl/server'
@@ -8,7 +7,7 @@ export default async function NotFound() {
   return (
     <PageShell
       breadcrumb={{
-        items: [{ label: t('breadcrumb_home'), href: '/' as Route }],
+        items: [],
         current: t('not_found_title'),
       }}
     >

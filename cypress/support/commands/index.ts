@@ -93,10 +93,47 @@ Cypress.Commands.add(
   }
 )
 
+// ── cy.mountPage ──────────────────────────────────────────────────────────
+// For a component that is itself a page frame (PageShell): it renders its own
+// <main>, so the scaffold's <main> and <h1> (component-index.html) must not be
+// there, or axe reports duplicate and nested landmarks. The scaffold <main> is
+// swapped for a <div>, its <h1> removed, and both put back when the test ends.
+// The fixture supplies its own <h1>. No hidden h2 is inserted either.
+// A second mountPage in the same test finds the <div> already in place and
+// skips the swap: the first call's restore still runs when the test ends.
+Cypress.Commands.add(
+  'mountPage',
+  (component: Parameters<typeof cy.mount>[0], routerOptions?: RouterWrapperOptions) => {
+    cy.document().then((doc) => {
+      const scaffoldMain = doc.getElementById('cy-component-root')
+      if (scaffoldMain?.tagName === 'MAIN') {
+        const scaffoldH1 = scaffoldMain.querySelector(':scope > h1')
+        const frame = doc.createElement('div')
+        frame.id = scaffoldMain.id
+        scaffoldH1?.remove()
+        frame.append(...Array.from(scaffoldMain.childNodes))
+        scaffoldMain.replaceWith(frame)
+        Cypress.once('test:after:run', () => {
+          scaffoldMain.append(...Array.from(frame.childNodes))
+          if (scaffoldH1) scaffoldMain.prepend(scaffoldH1)
+          frame.replaceWith(scaffoldMain)
+        })
+      }
+    })
+    cy.mount(wrapWithIntl(wrapWithRouter(component, routerOptions), messages))
+    cy.injectAxe()
+  }
+)
+
 declare global {
   namespace Cypress {
     interface Chainable {
       mountAccessible(
+        component: Parameters<typeof cy.mount>[0],
+        routerOptions?: RouterWrapperOptions
+      ): Chainable
+      /** Like mountAccessible, for a component that renders its own <main>: no scaffold <main>, <h1> or <h2>. */
+      mountPage(
         component: Parameters<typeof cy.mount>[0],
         routerOptions?: RouterWrapperOptions
       ): Chainable

@@ -177,6 +177,7 @@ describe('myFunction', () => {
 - [ ] Tester sub-agent returns green (or escalation has been resolved)
 - [ ] All user-facing strings in `messages/en.json`
 - [ ] PR created with: Summary (what + why), Changes (bullet list), Testing (checklist)
+- [ ] The PR's CI checks and SonarQube analysis have been checked (`pr-flow` step 8b), and any failing check or Sonar issue is reported, not left unmentioned
 
 ## Spawning the tester
 

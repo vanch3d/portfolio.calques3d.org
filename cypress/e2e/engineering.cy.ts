@@ -10,6 +10,8 @@
  * in .local/test-review-design-issues.md.
  */
 
+import { itHasNoAxeViolations } from '../support/route-checks'
+
 describe('/engineering', () => {
   beforeEach(() => {
     cy.viewport(1280, 900)
@@ -22,16 +24,14 @@ describe('/engineering', () => {
     cy.get('main').should('exist')
   })
 
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itHasNoAxeViolations()
 
   it("renders a visible h1 containing 'Engineering'", () => {
     cy.get('h1').should('be.visible').and('contain.text', 'Engineering')
   })
 
-  it('breadcrumb links back to /', () => {
-    cy.get("nav[aria-label='Breadcrumb'] a[href='/']").should('exist')
+  it('the site nav links back to /', () => {
+    cy.get("nav#site-nav a[href='/']").should('exist')
   })
 
   it("breadcrumb marks 'Engineering' as current with aria-current", () => {

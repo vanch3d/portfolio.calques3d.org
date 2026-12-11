@@ -58,7 +58,9 @@ candidate (`main` or a local `epic/*`) the branch is the fewest commits ahead of
    `.local/tmp/commit-msgs/NN.txt`, `git commit -F <file>`, from the repo root.
 5. **Verify**: `git log --oneline <base>..HEAD`, and `git status --short` is clean (except
    what is deliberately left, see graphify in section 7).
-6. **Push only on approval**, then hand over to `pr-flow`.
+6. **Push only on approval**, then hand over to `pr-flow`. It checks the PR's CI and SonarQube
+   analysis (its step 8b); a failing check or a Sonar issue is a report to the user, not a go
+   to commit a fix (section 1).
 
 Do **not** re-run tsc/Vitest/Cypress for each commit: they are run once on the final
 tree before the PR; CI covers the rest.

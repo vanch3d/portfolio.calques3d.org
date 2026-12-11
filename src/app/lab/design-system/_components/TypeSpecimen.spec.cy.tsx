@@ -167,6 +167,7 @@ describe('TypeSpecimen', () => {
     // on ground (#f8f4ed) exceeds 4.5:1 for all text sizes.
     // Spec annotations use text-ink-secondary (#6b6b6b, ~4.6:1) — passes WCAG AA.
     cy.mountAccessible(<TypeSpecimen {...DISPLAY} />)
+    cy.contains(DISPLAY.specimenText).should('be.visible').and('have.class', 'font-display')
     cy.checkA11y()
   })
 
@@ -174,6 +175,7 @@ describe('TypeSpecimen', () => {
     // Smallest text — 11px uppercase monospace in ink-secondary (#6b6b6b).
     // Contrast: #6b6b6b on #f8f4ed is ~4.6:1 — passes WCAG AA for large/bold text.
     cy.mountAccessible(<TypeSpecimen {...LABEL} />)
+    cy.contains(LABEL.specimenText).should('be.visible').and('have.class', 'label')
     cy.checkA11y()
   })
 
@@ -187,6 +189,8 @@ describe('TypeSpecimen', () => {
         <TypeSpecimen {...LABEL} />
       </div>
     )
+    cy.contains(BODY.specimenText).should('have.class', 'max-w-prose')
+    cy.contains(TITLE.specimenText).should('have.class', 'font-medium')
     cy.checkA11y()
   })
 })

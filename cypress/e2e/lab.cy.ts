@@ -14,6 +14,8 @@
  * Requires: pnpm build && pnpm start (or pnpm dev)
  */
 
+import { itHasNoAxeViolations } from '../support/route-checks'
+
 describe('/lab — index', () => {
   beforeEach(() => {
     cy.visit('/lab')
@@ -29,14 +31,12 @@ describe('/lab — index', () => {
 
   // ── Accessibility — must be first substantive check ──────────────────────
 
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itHasNoAxeViolations()
 
   // ── Breadcrumb ───────────────────────────────────────────────────────────
 
-  it('breadcrumb contains a link to the homepage', () => {
-    cy.get("nav[aria-label='Breadcrumb'] a[href='/']").should('exist')
+  it('the site nav links to the homepage', () => {
+    cy.get("nav#site-nav a[href='/']").should('exist')
   })
 
   it("breadcrumb marks 'Lab' as the current page with aria-current", () => {

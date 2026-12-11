@@ -84,6 +84,8 @@ describe('SkipNav', () => {
         <div id="main-content">Content</div>
       </div>
     )
+    cy.findByRole('link', { name: 'Skip to content' }).should('have.attr', 'href', '#main-content')
+    cy.get('#main-content').should('have.text', 'Content')
     cy.checkA11y()
   })
 })

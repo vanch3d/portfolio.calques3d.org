@@ -31,4 +31,30 @@
     outline: var(--line-medium) solid var(--color-active);
     outline-offset: 3px;
   }
+
+  /* Reduced motion (ADR 031). Once the page has hydrated, ReadingPreferenceApplier sets
+     data-motion from the stored choice or the OS setting, and the first rule applies. Until then,
+     and with no JavaScript, the media query applies the OS setting. Durations collapse rather
+     than the properties vanishing, so every end state is still reached. */
+  html[data-motion='reduced'] *,
+  html[data-motion='reduced'] *::before,
+  html[data-motion='reduced'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-motion]) *,
+    html:not([data-motion]) *::before,
+    html:not([data-motion]) *::after {
+      animation-duration: 0.001ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.001ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

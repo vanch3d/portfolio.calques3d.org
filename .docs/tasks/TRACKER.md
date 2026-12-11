@@ -6,6 +6,7 @@ plans:
   - .docs/tasks/2026-09-08-project-surface.md
   - .docs/tasks/2026-09-27-project-image-generation.md
   - .docs/tasks/2026-10-23-career-arc-fixes.md
+  - .docs/tasks/2026-12-07-site-nav.md
 epic: epic/design-compass-app
 status: in-progress
 ---
@@ -133,7 +134,7 @@ Last updated: 2026-10-11
 - [x] **P-FIX-2: SiblingNav hides when only one project in position** — SUPERSEDED: `SiblingNav` was replaced entirely by `ProjectNav` (career-wide chronological prev/next, not position-scoped), which structurally can't hit this bug — the middle "{position} · N projects" zone always renders regardless of prev/next presence.
 - [ ] **P-FIX-3: --color-ink-secondary (#c8c4bc) at small sizes yields ~1.58:1 against --color-ground (#f8f4ed), below the 4.5:1 AA threshold. Known design-system token issue. See below
 - [ ] **P-FIX-4: month-precision project periods render as a single tick, not a tracked range** — `extractYear()` truncates `period.start`/`period.end` to year-only before it reaches `PeriodRuler`/`PeriodStrip`. A project whose start and end fall in the same year (e.g. Intrica: `2018-10` → `2018-12`) ends up with `span.from === span.to`, so the span bar has zero width — it reads as a single bar/point, not a tracked range. Needs either month-precision positioning in `PeriodRuler`'s `toPercent()` (fractional-year domain support) or a minimum-width guarantee on the span bar when start and end round to the same year.
-- [ ] **P-FIX-5: top navbar is not unified across the app** (cross-cutting, not Track-P-scoped) — the homepage has its own fixed nav (`SiteNav` + `HomepageScrollHandler`, scroll-driven show/hide) that isn't reused by `/projects/[slug]`, `/lab/*`, or any other route. Needs a single shared nav component applied app-wide (likely in the root layout), reconciling the homepage's scroll behaviour with a simpler static treatment for inner pages.
+- [ ] **P-FIX-5 (superseded by Track S below, 2026-12-07): top navbar is not unified across the app** (cross-cutting, not Track-P-scoped) — the homepage has its own fixed nav (`SiteNav` + `HomepageScrollHandler`, scroll-driven show/hide) that isn't reused by `/projects/[slug]`, `/lab/*`, or any other route. Needs a single shared nav component applied app-wide (likely in the root layout), reconciling the homepage's scroll behaviour with a simpler static treatment for inner pages.
 - [ ] **P-FIX-6: growing page/component structure divergence across routes** (cross-cutting, not Track-P-scoped) — as `/projects/[slug]`, `/lab/*`, the homepage, etc. accumulate independently-built page shells and components, repeated patterns (breadcrumbs, section headers, resource lists) are being reimplemented per-route instead of shared. Needs an audit pass to identify and extract common primitives before divergence compounds further — likely an extension of the Track H atomic-refactor methodology (currently `/lab`-scoped) applied app-wide.
 - [ ] **P-FIX-7: Playwright E2E doesn't cover real end-user scenarios against live data** (cross-cutting, not Track-P-scoped; surfaced auditing `/publications` on `feat/publications-audit`) — per ADR 002, Cypress E2E (`cypress/e2e/*.cy.ts`) is correctly scoped: short, focused specs covering server pages CT can't reach, complementing the CT suite. Playwright (`tests/e2e/*.spec.ts`) is supposed to be the "Full E2E" layer exercising real end-user scenarios against live data, but currently it only checks route availability, a visible `h1`, and axe violations per page — duplicating page-level smoke coverage rather than testing real flows (e.g. browsing to a project, viewing real publications, following a real citation/PDF link). Needs a design pass on what real scenarios this layer should cover. Separately, `tests/e2e/smoke.spec.ts`'s name/self-description ("Smoke tests") collides with ADR 002's terminology, which reserves "Smoke E2E" for the Cypress/MSW layer and calls this one "Full E2E" — rename once scope is settled.
 
@@ -308,6 +309,74 @@ suppressHydrationWarning>` — `6d9198f`
       this branch (file unchanged since before this branch; this branch touches nothing in
       publications/zotero) and pre-existing on `main`; flagged, not fixed here.
 - [ ] PR ready-for-review (`gh pr ready 41`) once Nicolas is satisfied
+
+---
+
+## Track S — Site-wide top navigation
+
+Epic: `epic/site-nav`. Each PR targets the epic; the epic merges into `main` when Nicolas is satisfied. Flag: `siteNav` (ADR 028), now retired.
+Plan: `.docs/tasks/2026-12-07-site-nav.md` · Ticket: `.docs/issues/case-studies-narrative-rendering/20-site-wide-reading-preferences-and-shortcuts.md`
+Surface brief: `.impeccable/surfaces/src-app-components-sitenav-tsx.md` · Comps (approved 2026-12-07): `.docs/design/comps/site-nav-comp-v1*.html`
+
+- [x] PR A1 — atoms (`feat/site-nav-atoms`)
+  - [x] prettier pass on three unrelated files
+  - [x] cn() keeps type-scale sizes next to colour classes
+  - [x] NavLink current state, NavItem
+  - [x] Popover, Menu, Dialog, Switch
+  - [x] SegmentedControl
+  - [x] review fixes: shared control class fragments, NavItem on cn()
+  - [x] review fixes: Dialog focus return and dvh sheet
+  - [x] review fixes: SegmentedControl focus stacking, axe ticket cited
+- [x] PR A2 — SiteNav refactor on the atoms, behind the flag
+  - [x] siteNav flag, site sections
+  - [x] SiteNav on atoms, flag-on E2E
+  - [x] review fixes: revealed prop wording and test
+- [x] PR B1 — nav mounted in the root layout (flag-guarded), in-flow mode for inner pages, phone panel on a Popover of real links
+  - [x] navPlacementFor, in-flow placement
+  - [x] in-flow bar, Popover phone panel
+  - [x] SiteNav mounted in the layout
+  - [x] flag-on E2E
+  - [x] review fixes: focus return through a trigger ref
+- [x] PR B2 — context row in PageShell, leading crumb dropped, ink-current prop (case chapter page), ADR 029 amendment, page-shell E2E
+  - [x] Breadcrumb embedded and ink-current options
+  - [x] PageShell context row, localControls, ADR 029 amendment
+  - [x] flag-on page-shell E2E
+  - [x] review fixes: only a leading home crumb is dropped
+- [x] PR C — reading preference store, applied after hydration, Reading control
+  - [x] reading preference module (Vitest)
+  - [x] ReadingControl over the reading store
+  - [x] ReadingPreferenceApplier and reduced-motion CSS in the root layout
+  - [x] Reading popover and phone panel section in the site nav
+  - [x] reading preference E2E
+  - [x] review fixes: typed narrowing, one commitReading, popup named by its title
+  - Follow-ups: `.docs/issues/site-nav/05-ct-specs-read-the-siteNav-flag-from-env-local.md`
+- [x] PR D — shortcut provider, global switch, help dialog
+  - [x] shortcuts setting in the reading store
+  - [x] shortcut rules, ShortcutProvider and list dialog
+  - [x] Shortcuts section in the nav popover and panel, provider in the layout
+  - [x] shortcuts E2E
+  - [x] review fixes: readingFromAttributes takes one options object
+  - [x] review fixes: shortcut guards, ? toggles the list, hooks and namespace tidy
+- [x] Flag retirement — the `siteNav` flag, `LegacySiteNav`, the `SiteNav` selector and the `HomePage.nav_*` strings are gone (`refactor/site-nav-flag-retirement`)
+  - [x] review fixes: PageShell loses the contextRow prop
+- [x] PR 0 — design record (ADRs 030 and 031, comps, surface brief, plan, tickets 13 to 16 and 20, comps-structure ticket) (`docs/site-nav-design-record`)
+- [ ] Home page: the nav popovers close when scrolling back up hides the bar (`fix/site-nav-popover-closes-with-nav`)
+  - [x] reveal state shared by the scroll hook and the bar (no class toggled from outside, no DOM event)
+  - [x] bar reveals on `:focus-visible`, so a click-focused trigger no longer holds it open
+  - [x] popup fixed beside the fixed bar, so it no longer rides the scroll
+  - [x] keyboard users can still open the popovers on the hidden bar
+- [x] PR T — Cypress assertion sweep, last PR of the epic (`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`; rule in `.claude/rules/cypress-tests.md`)
+  - [x] e2e specs
+  - [x] homepage components (`src/app/_components`)
+  - [x] publications and shared case-study components
+  - [x] case-studies route components
+  - [x] lab components
+  - [x] project page components
+  - [x] ui atoms and molecules
+- [ ] Small fixes before the epic merges (`fix/site-nav-small-fixes`)
+  - [x] design-system page no longer scrolls sideways at 375px
+  - [x] review follow-ups: dead home crumb strings, unused reading-preference exports
+- [ ] Retrospective per surface (ticket 20), after the case pages ship
 
 ---
 

@@ -66,6 +66,7 @@ describe('CaseBeat', () => {
         Text.
       </CaseBeat>
     )
+    cy.findByTestId('case-beat-margin').find('figure').should('have.length', 2)
     cy.checkA11y()
   })
 })

@@ -1,4 +1,6 @@
 // Page-composition level only — does not re-test what CT specs already cover.
+import { itHasNoAxeViolations } from '../support/route-checks'
+
 describe('/ — homepage', () => {
   beforeEach(() => {
     cy.visit('/')
@@ -9,9 +11,7 @@ describe('/ — homepage', () => {
     cy.location('pathname').should('eq', '/')
   })
 
-  it('has no axe accessibility violations', () => {
-    cy.checkA11y()
-  })
+  itHasNoAxeViolations()
 
   it('renders a hero section with aria-label', () => {
     cy.get('section[aria-label]').should('exist')
@@ -53,7 +53,7 @@ describe('/ — homepage', () => {
     cy.get("a[href='/engineering']").should('exist')
   })
 
-  // IdentityBlock is an async Server Component, can't be mounted in CT — see IdentityBlock.spec.cy.tsx.
+  // IdentityBlock is an async Server Component, so it can't be mounted in CT: this block is its only test.
   describe('IdentityBlock', () => {
     it('renders an h1', () => {
       cy.get('h1').should('exist')
@@ -91,6 +91,99 @@ describe('/ — homepage', () => {
         cy.scrollTo(0, scrollTarget)
       })
       cy.get('nav#site-nav').should('have.class', 'nav-visible')
+    })
+  })
+
+  describe('site nav', () => {
+    it('reveals when keyboard focus enters it', () => {
+      cy.viewport(1280, 800)
+      cy.get('nav#site-nav a[href="/research"]').focus()
+      cy.get('nav#site-nav').should(($nav) => {
+        expect($nav[0].getBoundingClientRect().top).to.be.gte(0)
+      })
+    })
+
+    it('lists the five sections with no current item on home', () => {
+      cy.viewport(1280, 800)
+      cy.get('nav#site-nav ul a').should('have.length', 5)
+      cy.get('nav#site-nav [aria-current="page"]').should('not.exist')
+    })
+
+    it('does not render the contact item yet', () => {
+      cy.get('nav#site-nav a[href="/contact"]').should('not.exist')
+    })
+
+    it('keeps Case studies reachable on a phone through the Menu panel', () => {
+      cy.viewport(375, 667)
+      cy.visit('/')
+      cy.get('#hero').then(($hero) => {
+        cy.scrollTo(0, Math.floor($hero[0].offsetHeight * 0.35))
+      })
+      // A click before React hydrates the button does nothing; wait for the props React attaches.
+      cy.contains('nav#site-nav button', 'Menu').should(($button) => {
+        expect(
+          Object.keys($button[0]).some((key) => key.startsWith('__reactProps')),
+          'button is hydrated'
+        ).to.equal(true)
+      })
+      cy.contains('nav#site-nav button', 'Menu').click()
+      cy.findByRole('dialog', { name: 'Site menu' })
+        .findByRole('link', { name: 'Case studies' })
+        .should('be.visible')
+    })
+
+    // The Reading popover is portalled out of the bar: it must follow the bar when scrolling back up hides it.
+    // Whether the bar then slides away depends on real pointer input (a click-focused trigger must not hold
+    // it open), which Cypress's synthetic events cannot reproduce: tests/e2e/site-nav-popover.spec.ts covers it.
+    function revealBarAndOpenReadingPopover() {
+      cy.viewport(1280, 800)
+      cy.get('#hero').then(($hero) => {
+        cy.scrollTo(0, Math.floor($hero[0].offsetHeight * 0.35))
+      })
+      cy.get('nav#site-nav').should('have.class', 'nav-visible')
+      // A click before React hydrates the button does nothing; wait for the props React attaches.
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).should(($button) => {
+        expect(
+          Object.keys($button[0]).some((key) => key.startsWith('__reactProps')),
+          'button is hydrated'
+        ).to.equal(true)
+      })
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('be.visible')
+    }
+
+    function expectBarHiddenAndPopoverClosed() {
+      cy.get('nav#site-nav').should('not.have.class', 'nav-visible')
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('not.exist')
+    }
+
+    it('closes the Reading popover and hides the bar when scrolling back up', () => {
+      revealBarAndOpenReadingPopover()
+      cy.scrollTo(0, 0)
+      expectBarHiddenAndPopoverClosed()
+    })
+
+    it('still closes the popover with the bar after navigating away and back', () => {
+      cy.viewport(1280, 800)
+      cy.get('#hero').then(($hero) => {
+        cy.scrollTo(0, Math.floor($hero[0].offsetHeight * 0.35))
+      })
+      cy.get('nav#site-nav a[href="/research"]').should('be.visible').click()
+      cy.location('pathname').should('eq', '/research')
+      cy.get('nav#site-nav a[href="/"]').first().click()
+      cy.location('pathname').should('eq', '/')
+      revealBarAndOpenReadingPopover()
+      cy.scrollTo(0, 0)
+      expectBarHiddenAndPopoverClosed()
+    })
+
+    it('has no axe violations with the nav revealed', () => {
+      cy.viewport(1280, 800)
+      cy.get('#hero').then(($hero) => {
+        cy.scrollTo(0, Math.floor($hero[0].offsetHeight * 0.35))
+      })
+      cy.get('nav#site-nav').should('have.class', 'nav-visible')
+      cy.checkA11y()
     })
   })
 

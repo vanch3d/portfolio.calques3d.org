@@ -66,11 +66,17 @@ describe('ChapterRail', () => {
 
   it('has no axe accessibility violations', () => {
     mountRail()
+    cy.findByTestId('chapter-rail').find("[aria-current='page']").should('have.length', 1)
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations on the last chapter', () => {
     mountRail('six')
+    cy.get("[aria-current='page']").should(
+      'have.attr',
+      'aria-label',
+      'Chapter 6: Where the Practice Is Now (current)'
+    )
     cy.checkA11y()
   })
 })

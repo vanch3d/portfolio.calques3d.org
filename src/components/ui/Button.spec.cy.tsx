@@ -118,21 +118,25 @@ describe('Button', () => {
   describe('accessibility', () => {
     it('has no axe accessibility violations (primary)', () => {
       cy.mountAccessible(<Button variant="primary">Apply filters</Button>)
+      cy.findByRole('button', { name: 'Apply filters' }).should('be.visible')
       cy.checkA11y()
     })
 
     it('has no axe accessibility violations (secondary)', () => {
       cy.mountAccessible(<Button variant="secondary">Cancel</Button>)
+      cy.findByRole('button', { name: 'Cancel' }).should('be.visible').and('be.enabled')
       cy.checkA11y()
     })
 
     it('has no axe accessibility violations (text-action)', () => {
       cy.mountAccessible(<Button variant="text-action">Clear all</Button>)
+      cy.findByRole('button', { name: 'Clear all' }).should('have.text', 'Clear all')
       cy.checkA11y()
     })
 
     it('has no axe accessibility violations (disabled)', () => {
       cy.mountAccessible(<Button disabled>Apply filters</Button>)
+      cy.findByRole('button', { name: 'Apply filters' }).should('be.disabled')
       cy.checkA11y()
     })
   })

@@ -154,12 +154,18 @@ describe('CareerArc responsive density', () => {
   it('has no axe accessibility violations at the base tier', () => {
     cy.viewport(390, 844)
     cy.mountAccessible(<CareerArc {...PROPS} />)
+    visibleTestIdsFor('base').forEach((testId) => {
+      cy.get(`[data-testid='${testId}']`).should('be.visible')
+    })
     cy.checkA11y()
   })
 
   it('has no axe accessibility violations at the ultra tier', () => {
     cy.viewport(1920, 1080)
     cy.mountAccessible(<CareerArc {...PROPS} />)
+    visibleTestIdsFor('md+').forEach((testId) => {
+      cy.get(`[data-testid='${testId}']`).should('be.visible')
+    })
     cy.checkA11y()
   })
 })

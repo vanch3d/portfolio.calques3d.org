@@ -23,6 +23,12 @@ const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
       'font-size': [
+        'text-display',
+        'text-headline',
+        'text-title',
+        'text-body',
+        'text-caption',
+        'text-positioning',
         'text-label',
         'text-tag-w1',
         'text-tag-w2',

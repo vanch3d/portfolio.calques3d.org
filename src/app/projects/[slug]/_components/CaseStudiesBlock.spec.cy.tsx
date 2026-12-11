@@ -40,6 +40,8 @@ describe('CaseStudiesBlock', () => {
 
   it('has no axe accessibility violations', () => {
     cy.mountAccessible(<CaseStudiesBlock projectSlug="hivemq-edge" caseStudies={[STUDY]} />)
+    cy.findByTestId('case-studies-block').should('be.visible')
+    cy.findAllByTestId('case-study-card').should('have.length', 1)
     cy.checkA11y()
   })
 })
