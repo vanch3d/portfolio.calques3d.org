@@ -16,6 +16,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "comps": "node scripts/comps-server.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
