@@ -1,6 +1,5 @@
 {
   "AppNav": {
-    "breadcrumb_home": "Nicolas Van Labeke",
     "not_found_title": "Page not found",
     "not_found_message": "This page doesn't exist or has moved.",
     "return_home": "← Return home"
@@ -302,7 +301,6 @@
     "records_count": "RECORDS: {count}",
     "insights_count": "INSIGHTS: {count}",
     "as_of": "AS OF: {date}",
-    "breadcrumb_home": "Nicolas Van Labeke",
     "breadcrumb_lab": "Lab",
     "breadcrumb_adr": "ADR",
     "dimension_start_label": "001",
@@ -356,7 +354,6 @@
     "records_count": "INSIGHTS: {count}",
     "as_of": "AS OF: {date}",
     "breadcrumb_aria": "Breadcrumb",
-    "breadcrumb_home": "Nicolas Van Labeke",
     "breadcrumb_lab": "Lab",
     "breadcrumb_insights": "INSIGHTS",
     "register_aria": "Insights Register",
@@ -408,14 +405,12 @@
     "drawer_region_aria": "Tag filter"
   },
   "ResearchPage": {
-    "breadcrumb_home": "Nicolas Van Labeke",
     "era_label": "ERA I · 1995–2017",
     "title": "Research",
     "intro": "AI in Education · Human-Computer Interaction · Peer-reviewed scholarship across seven institutions. This section is under construction.",
     "return_home": "← Return home"
   },
   "EngineeringPage": {
-    "breadcrumb_home": "Nicolas Van Labeke",
     "era_label": "ERA II · 2018–present",
     "title": "Engineering",
     "intro": "Frontend engineering · Product UX · IoT & SaaS platforms at HubSpot, HiveMQ, Matillion. This section is under construction.",
@@ -564,7 +559,6 @@
     "segmented_option_large": "Large"
   },
   "ProjectDetail": {
-    "breadcrumb_home": "Nicolas Van Labeke",
     "breadcrumb_research": "Research",
     "breadcrumb_engineering": "Engineering",
     "era_research_label": "Era I — Research",
@@ -628,7 +622,6 @@
     "case_studies_all_link": "All case studies →"
   },
   "Publications": {
-    "breadcrumb_home": "Nicolas Van Labeke",
     "publications_heading": "Publications",
     "publications_count": "Records: {count}",
     "as_of": "Since: {date}",
@@ -638,7 +631,6 @@
   },
   "CaseStudiesIndex": {
     "heading": "Case studies",
-    "breadcrumb_home": "Nicolas Van Labeke",
     "list_aria": "All case studies",
     "group_engineering": "Engineering",
     "group_research": "Research",

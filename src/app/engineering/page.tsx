@@ -1,4 +1,4 @@
-import type { Metadata, Route } from 'next'
+import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { NavLink } from '@/components/ui/NavLink'
 import { PageShell } from '@/components/ui/PageShell'
@@ -19,7 +19,7 @@ export default async function EngineeringPage() {
   return (
     <PageShell
       breadcrumb={{
-        items: [{ label: t('breadcrumb_home'), href: '/' as Route }],
+        items: [],
         current: t('title'),
       }}
     >

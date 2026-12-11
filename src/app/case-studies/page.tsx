@@ -4,7 +4,7 @@
  * Rendering: SSG
  */
 
-import type { Metadata, Route } from 'next'
+import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { PageShell } from '@/components/ui/PageShell'
 import { importCollectionIntroMDX } from '@/lib/content/case-studies'
@@ -26,7 +26,7 @@ export default async function CaseStudiesPage() {
   return (
     <PageShell
       breadcrumb={{
-        items: [{ label: t('breadcrumb_home'), href: '/' as Route }],
+        items: [],
         current: t('heading'),
       }}
     >

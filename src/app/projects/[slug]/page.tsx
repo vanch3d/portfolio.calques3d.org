@@ -151,10 +151,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <PageShell
       breadcrumb={{
-        items: [
-          { label: t('breadcrumb_home'), href: '/' as Route },
-          { label: eraCrumbLabel, href: eraHref(type) as Route },
-        ],
+        items: [{ label: eraCrumbLabel, href: eraHref(type) as Route }],
         current: project.title,
       }}
       footer={

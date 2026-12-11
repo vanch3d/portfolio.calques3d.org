@@ -32,10 +32,7 @@ export default async function AdrIndexPage() {
   return (
     <PageShell
       breadcrumb={{
-        items: [
-          { label: t('breadcrumb_home'), href: '/' as Route },
-          { label: t('breadcrumb_lab'), href: '/lab' as Route },
-        ],
+        items: [{ label: t('breadcrumb_lab'), href: '/lab' as Route }],
         current: t('breadcrumb_adr'),
       }}
     >

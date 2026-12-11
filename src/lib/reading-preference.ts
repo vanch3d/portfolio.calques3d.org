@@ -14,7 +14,7 @@
 export const MOTION_VALUES = ['full', 'reduced'] as const
 export const LAYOUT_VALUES = ['narrative', 'plain'] as const
 
-export const SHORTCUTS_VALUES = ['on', 'off'] as const
+const SHORTCUTS_VALUES = ['on', 'off'] as const
 
 export type Motion = (typeof MOTION_VALUES)[number]
 export type Layout = (typeof LAYOUT_VALUES)[number]
@@ -25,8 +25,8 @@ export const MOTION_KEY = 'reading-motion'
 export const LAYOUT_KEY = 'reading-layout'
 export const SHORTCUTS_KEY = 'reading-shortcuts'
 
-export const DEFAULT_LAYOUT: Layout = 'plain'
-export const DEFAULT_SHORTCUTS: Shortcuts = 'on'
+const DEFAULT_LAYOUT: Layout = 'plain'
+const DEFAULT_SHORTCUTS: Shortcuts = 'on'
 
 /** What the server renders and what the client assumes before it has read anything. */
 export const SERVER_READING: Reading = {

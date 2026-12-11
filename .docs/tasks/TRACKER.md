@@ -375,6 +375,7 @@ Surface brief: `.impeccable/surfaces/src-app-components-sitenav-tsx.md` · Comps
   - [x] ui atoms and molecules
 - [ ] Small fixes before the epic merges (`fix/site-nav-small-fixes`)
   - [x] design-system page no longer scrolls sideways at 375px
+  - [x] review follow-ups: dead home crumb strings, unused reading-preference exports
 - [ ] Retrospective per surface (ticket 20), after the case pages ship
 
 ---
