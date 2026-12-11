@@ -1,3 +1,9 @@
+---
+paths:
+  - "src/**"
+  - "cypress/**"
+---
+
 # Accessibility Rules
 
 Components and pages MUST be accessible in the widest range of scenarios

@@ -1,3 +1,9 @@
+---
+paths:
+  - "src/**/*.spec.cy.tsx"
+  - "cypress/**"
+---
+
 # Cypress Test Rules
 
 Applies to every Cypress spec: component tests (`*.spec.cy.tsx`) and E2E (`cypress/e2e/*.cy.ts`).

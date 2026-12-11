@@ -1,3 +1,8 @@
+---
+paths:
+  - "src/**"
+---
+
 # Component Conventions
 
 Applies to all React components in `src/`. See ADR 004 for the broader component strategy.

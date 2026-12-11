@@ -24,28 +24,7 @@ The site is itself an engineering artefact: the GitHub repo, CI pipeline, ADRs, 
 **Deploy:** Vercel (primary) → `portfolio.calques3d.org` · GitHub: `vanch3d/portfolio.calques3d.org`
 **Content:** MDX + JSON in `src/content/` · Publications via Zotero API (SSG + `unstable_cache`)
 
-```
-src/
-  app/          # App Router: thin page.tsx shells + co-located components
-  components/   # Shared UI primitives (src/components/ui/)
-  lib/
-    content/    # Local file readers (positions, research, engineering)
-    api/        # External API wrappers (Zotero, Piwigo, Speakerdeck)
-  types/        # TypeScript types (generated from src/schemas/ — see generate:types)
-  schemas/      # JSON Schema definitions — source of truth for content types
-  content/
-    positions/  # Employment/academic positions (JSON)
-    research/   # Research project narratives (MDX)
-    engineering/# Engineering project case studies (MDX)
-    cv/         # Skills and education (JSON)
-.docs/
-  adr/          # Architecture Decision Records — also rendered on the site
-  design/       # Design specs
-  engineering/  # Engineering notes (toolkit, conventions)
-.claude/
-  commands/     # Slash commands: /validate
-  rules/        # Domain rule files (created when CLAUDE.md grows too large)
-```
+`src/schemas/` (JSON Schema) is the source of truth for the types in `src/types/`. `.docs/adr/` is also rendered on the site.
 
 ---
 
@@ -57,22 +36,9 @@ This project has a knowledge graph at graphify-out/ with god nodes, community st
 
 Rules of engagement: @.claude/rules/graphify.md
 
-### Key commands
+### Commands
 
-```bash
-npm run dev              # local dev server
-npm run build            # production build
-npm run validate         # run all validation (content schema + Mermaid diagrams + tsc)
-npm run validate:content # JSON schema validation only
-npm run validate:diagrams# Mermaid syntax check only
-npm run test:zotero      # test live Zotero API fetch + transformation
-```
-
-### Slash commands
-
-| Command     | Purpose                           |
-| ----------- | --------------------------------- |
-| `/validate` | Run all checks and report results |
+Use **pnpm**, not npm. Scripts are in `package.json`; `/validate` runs all checks.
 
 ### Rendering strategy (intentional — document in ADR when adding a new route)
 
