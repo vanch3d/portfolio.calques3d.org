@@ -11,6 +11,8 @@ No GitHub Issues, no `gh` CLI. This is a solo, private repo with no external con
 - Tickets are one file per ticket at `.docs/issues/<feature-slug>/NN-<slug>.md`, numbered from `01`, never a single combined file.
 - Each ticket file starts with a YAML frontmatter block (below). The epic is the directory name, so it is not a field.
 - **Status vocabulary** (no `triage` skill installed, so the canonical triage-role strings don't apply): `open` → `claimed` → `resolved` | `wontfix`.
+- Judgment calls, verification results, and decision narrative belong in the ticket file, not in `TRACKER.md`. `TRACKER.md` only carries a one-line pointer per active spec.
+- Comments and conversation history append to the bottom of the file under a `## Comments` heading; the resolution answer goes under `## Answer` or `## Resolution`.
 
 ## Frontmatter
 
@@ -33,9 +35,6 @@ Only `status` is required; do not invent the others. Prose context (the spec lin
 A resolved ticket **stays in its directory** with `status: resolved`, `resolved`, `resolved-by` and an `## Answer` (or `## Resolution`) section. It is not moved to a `resolved/` subfolder: a move would break the `blocked-by` numbers and paths other tickets use, break links from specs and ADRs, and hide the ticket from `/wayfinder`, which scans the effort directory. Resolved tickets are filtered out of the listing instead.
 
 `pnpm tickets` lists open and claimed tickets per epic; `--all` adds the resolved ones, `--frontier` lists only what can be taken now (open, every blocker resolved), `--epic <name>` narrows to one directory. When a feature ships and its branch merges, its directory is deleted (Persistence, below), which is the only archive step.
-
-- Judgment calls, verification results, and decision narrative belong in the ticket file, not in `TRACKER.md`. `TRACKER.md` only carries a one-line pointer per active spec.
-- Comments and conversation history append to the bottom of the file under a `## Comments` heading; the resolution answer goes under `## Answer` or `## Resolution`.
 
 ## Persistence
 

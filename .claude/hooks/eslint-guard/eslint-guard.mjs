@@ -12,7 +12,7 @@
  * Output: JSON on stdout { systemMessage } when errors are found (advisory)
  * Exit:   0 always — lint errors are surfaced as context, not a hard block.
  *
- * Skips: non-JS/TS files, node_modules / .next / dist, test files.
+ * Skips: non-JS/TS files, and anything under node_modules, .next, dist, build or coverage.
  */
 
 import { execFileSync } from 'node:child_process';

@@ -14,7 +14,11 @@
  * Exit:   0 always — type errors are surfaced as context, not a hard block,
  *         because a partial implementation may be intentionally incomplete.
  *
- * Skips: non-.ts/.tsx files, files in node_modules / .next / dist.
+ * Skips: non-.ts/.tsx files, and anything under node_modules, .next, dist, build or coverage.
+ *
+ * One type check at a time: a run takes the lock `.local/tmp/ts-guard.lock`; a run that
+ * finds it held exits silently (exit 0, no output). A lock older than 45 s is stale and is
+ * removed.
  */
 
 import { execFileSync } from 'node:child_process';

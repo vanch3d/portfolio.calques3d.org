@@ -53,7 +53,7 @@ resolved-by: PR #57 # when resolved
 
 Done 2026-12-11.
 
-- **Fields:** `status` (required), `type`, `blocked-by`, `raised`, `source`, `resolved`, `resolved-by`. The proposed `epic` field is dropped: the epic is the directory name, and a field would only drift from it. Fields are filled only where a ticket stated them; all 29 existing tickets were converted by a throwaway script that removed only the `Status:`/`Type:` lines.
+- **Fields:** `status` (required), `type`, `blocked-by`, `raised`, `source`, `resolved`, `resolved-by`. The proposed `epic` field is dropped: the epic is the directory name, and a field would only drift from it. Fields are filled only where a ticket stated them; every ticket under `.docs/issues/` (29 at the time) was converted by a throwaway script that removed only the `Status:`/`Type:` lines.
 - **Resolved tickets:** they stay in place with `status: resolved`, `resolved` and `resolved-by`; no `resolved/` subfolder. A move would break `blocked-by` references, links from specs and ADRs, and `/wayfinder`'s scan of the effort directory. The directory is deleted when its feature merges, as before.
 - **Listing:** `pnpm tickets` (`--all`, `--frontier`, `--epic <name>`) in `scripts/validate/tickets.mjs`. No `00-index` files exist in the repo, so none were retired. `pnpm validate` now runs `validate:tickets`, which checks status, type and `blocked-by` references.
 - **`/wayfinder`:** its `SKILL.md` (mattpocock-skills 1.2.3) defers to the tracker doc's "Wayfinding operations" for how blocking, the frontier, claim and resolve are expressed, so rewording that section in `.docs/agents/issue-tracker.md` is enough. It was not run against the converted tickets.
