@@ -1,4 +1,6 @@
-Status: resolved
+---
+status: resolved
+---
 
 # Site nav has no mobile pattern; needs a collapse
 

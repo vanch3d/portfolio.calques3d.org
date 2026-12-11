@@ -1,5 +1,7 @@
-Status: open
-Type: grilling
+---
+status: open
+type: grilling
+---
 
 # Should `Collapsible` be documented on `/lab/design-system` as an atom in its own right?
 

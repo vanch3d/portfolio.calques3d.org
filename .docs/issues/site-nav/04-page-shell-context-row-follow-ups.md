@@ -1,4 +1,7 @@
-Status: open
+---
+status: open
+raised: 2026-12-07
+---
 
 # PageShell context row: follow-ups
 

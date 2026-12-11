@@ -1,4 +1,7 @@
-Status: open
+---
+status: open
+raised: 2026-12-09
+---
 
 # The nav settings panel grows too tall for phones and small viewports
 

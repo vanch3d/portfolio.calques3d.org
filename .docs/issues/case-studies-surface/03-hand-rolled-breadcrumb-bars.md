@@ -1,4 +1,6 @@
-Status: resolved
+---
+status: resolved
+---
 
 # Four routes hand-roll the breadcrumb bar instead of using Breadcrumb
 

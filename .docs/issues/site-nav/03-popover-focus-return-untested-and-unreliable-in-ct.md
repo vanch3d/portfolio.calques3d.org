@@ -1,4 +1,7 @@
-Status: open
+---
+status: open
+raised: 2026-12-07
+---
 
 # Popover atom: focus return is untested and did not work in Cypress component tests
 

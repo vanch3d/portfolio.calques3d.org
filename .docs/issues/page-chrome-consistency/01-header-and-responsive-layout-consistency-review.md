@@ -1,4 +1,6 @@
-Status: open
+---
+status: open
+---
 
 # Header and responsive-layout consistency review across routes
 

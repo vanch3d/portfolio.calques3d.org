@@ -1,18 +1,18 @@
 /**
  * Validates all content JSON files against their JSON Schema definitions.
- * Run with: node scripts/validate-content.mjs
+ * Run with: pnpm validate:content
  * Intended for use in CI and as a pre-build check.
  */
 
 import Ajv from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
-import { existsSync, readFileSync, readdirSync } from 'fs'
-import { join, resolve } from 'path'
-import { fileURLToPath } from 'url'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
-const root = resolve(__dirname, '..')
+const root = resolve(__dirname, '../..')
 
 const ajv = new Ajv({ strict: false, allErrors: true, validateSchema: false })
 addFormats(ajv)

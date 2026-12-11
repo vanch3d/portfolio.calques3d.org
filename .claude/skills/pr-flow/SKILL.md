@@ -5,7 +5,6 @@ description: >
   creates a draft PR, runs a two-axis code review, posts it as a formal
   GitHub review comment, then checks the PR's CI and SonarQube analysis.
   Use this whenever the user asks to open a PR or create a pull request.
-  Replaces the old pr-snapshots PR-creation flow.
 license: MIT
 metadata:
   author: vanch3d

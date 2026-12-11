@@ -1,4 +1,7 @@
-Status: open
+---
+status: open
+raised: 2026-12-08
+---
 
 # next-intl message keys are not type-checked
 

@@ -1,5 +1,7 @@
-Status: open
-Type: task
+---
+status: open
+type: task
+---
 
 # Button pressed-state outline conflicts with the `:focus-visible` ring
 

@@ -1,3 +1,9 @@
+---
+paths:
+  - "src/**/*.spec.cy.tsx"
+  - "cypress/**"
+---
+
 # Cypress Test Rules
 
 Applies to every Cypress spec: component tests (`*.spec.cy.tsx`) and E2E (`cypress/e2e/*.cy.ts`).
@@ -40,10 +46,3 @@ it('has no axe accessibility violations (menu open)', () => {
 
 A spec file whose only content is a comment saying the component is covered by E2E does not belong in the
 tree. Delete it, and let the E2E spec carry the coverage. Do not keep an assertion-free `it()` as a marker.
-
----
-
-## The sweep is done
-
-The assertion-free tests that predated this rule were fixed in the last PR of the site-nav epic
-(`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`). Every spec follows the rule now.

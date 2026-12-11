@@ -1,6 +1,10 @@
+---
+status: resolved
+resolved: 2026-11-27
+---
+
 # 16 Narrow screens: the sticky bar and the Overview
 
-Status: resolved
 Decided: 2026-11-27.
 Source: design-director, round 3 comp `case-study-page-comp-v5-sheets`, 2026-11-27.
 

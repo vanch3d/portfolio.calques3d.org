@@ -1,3 +1,9 @@
+---
+paths:
+  - "src/**"
+  - "cypress/**"
+---
+
 # Accessibility Rules
 
 Components and pages MUST be accessible in the widest range of scenarios
@@ -71,14 +77,14 @@ state AND key variants (e.g. optional fields populated, empty states).
 
 ```tsx
 it("has no axe accessibility violations (default state)", () => {
-  cy.mountAccessible(<ProjectCard project={base} labels={labels} />);
+  cy.mountAccessible(<ProjectCard project={base} />);
   cy.findByRole("article").should("be.visible");
   cy.checkA11y();
 });
 
 it("has no axe accessibility violations (with optional fields)", () => {
   cy.mountAccessible(
-    <ProjectCard project={{ ...base, funding: "EPSRC" }} labels={labels} />
+    <ProjectCard project={{ ...base, funding: "EPSRC" }} />
   );
   cy.contains("EPSRC").should("be.visible");
   cy.checkA11y();

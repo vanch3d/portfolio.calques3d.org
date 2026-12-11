@@ -8,8 +8,9 @@
  * Claude Code PreToolUse hook — runs `pnpm validate` before any `git commit`.
  * Blocks the commit if validation fails.
  *
- * Validates: content schema · Mermaid diagram syntax · TypeScript (tsc --noEmit)
- * See: npm run validate in package.json
+ * Validates: whatever `pnpm validate` runs (content schema, Mermaid diagram syntax, ticket
+ * frontmatter at the time of writing).
+ * See: the `validate` script in package.json
  *
  * Input:  JSON on stdin  { tool_name, tool_input: { command } }
  * Output: JSON on stdout { decision: "block", reason } when validation fails

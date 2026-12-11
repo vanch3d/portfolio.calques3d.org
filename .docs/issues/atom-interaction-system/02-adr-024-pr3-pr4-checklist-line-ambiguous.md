@@ -1,5 +1,7 @@
-Status: open
-Type: grilling
+---
+status: open
+type: grilling
+---
 
 # ADR 024's "PR 3/4 follow this same pattern" checklist line is ambiguous
 

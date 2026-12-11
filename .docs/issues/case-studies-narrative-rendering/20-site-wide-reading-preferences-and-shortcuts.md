@@ -1,6 +1,9 @@
+---
+status: resolved
+---
+
 # 20 Site-wide reading preferences and shortcut help in the nav bar
 
-Status: resolved
 Resolution: shipped in the site-nav epic (`epic/site-nav`, ADR 030 and ADR 031): the nav, the reading preference and the shortcut switch and list are live. The per-surface retrospective stays open until the case pages ship (TRACKER, Track S).
 Source: Nicolas, 2026-11-27, decision on ticket 13. Cross-app: not specific to case studies.
 

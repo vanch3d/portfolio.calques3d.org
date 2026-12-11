@@ -1,4 +1,7 @@
-Status: resolved
+---
+status: resolved
+raised: 2026-12-08
+---
 
 # CT specs for the flag-off path fail when `.env.local` turns the siteNav flag on
 

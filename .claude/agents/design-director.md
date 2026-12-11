@@ -32,17 +32,7 @@ Each comp is a self-contained HTML file:
 - Is fully responsive (test at 375px, 768px, 1280px)
 - Has no build step, no dependencies, no JavaScript framework
 
-Token reference (from DESIGN.md — use these exact values):
-```css
---color-ground:        #f8f4ed;   /* cream draughting paper */
---color-ink:           #2a2a2a;   /* primary graphite */
---color-ink-secondary: #6b6b6b;   /* faded graphite */
---color-ink-ghost:     #c8c4bc;   /* ghost line */
---color-active:        #c0392b;   /* ONE active element — The One Red Rule */
---font-display: 'STIX Two Text', Georgia, serif;
---font-body:    'Spectral', Georgia, serif;
---font-label:   'Departure Mono', 'Courier New', monospace;
-```
+Token values come from `DESIGN.md` and `src/styles/tokens/` (`colors.css`, `typography.css`, `spacing.css`). Copy them into each comp's `:root` from there; do not retype them from memory. The five colours are ground, ink, ink-secondary, ink-ghost and active (the One Red Rule: one active element per surface).
 
 Named rules that are never negotiable:
 - **The One Red Rule** — `--color-active` appears exactly once per surface. A second red is wrong.
@@ -53,13 +43,14 @@ Named rules that are never negotiable:
 
 ### 2. Serve
 
-Start the comp server to preview drafts:
+**Never start, stop or restart the comp server.** Nicolas runs `pnpm comps` himself (`scripts/dev/comps-server.mjs`, port 5001). Tell him the URL and filename. Never open a file:// URL — fonts and relative paths break.
 
-```bash
-npx serve .impeccable/mocks -p 5001 --no-clipboard
-```
+**The index at `http://localhost:5001/` is automatic.** It lists every `.html` in `.impeccable/mocks/`, grouped by task, from a live feed. Never edit `index.html`. Instead, maintain `.impeccable/mocks/comps.meta.json`:
+- Set `activeTask` at the start of a task (new comps are grouped under it by default).
+- For each comp you draft, add a `files["<name>.html"]` entry with `strategy`, `description`, `redRule`.
+- Set `status` (`pending` | `approved` | `rejected` | `superseded`) the moment a comp is decided. A stale `pending` on a decided comp is a defect.
 
-The server runs at `http://localhost:5001`. Tell the user the URL and filename. Never open a file:// URL — fonts and relative paths break.
+**Check your own comps before reporting them:** screenshot every comp yourself (Playwright via `@playwright/test`, script in `.local/tmp/`, at 1280, 768 and 375, and the interactive states: focus, hover, filter on/off), and fix what you see. Do not hand back unchecked work or write "not viewed". For a test server use `COMPS_PORT=5099 node scripts/dev/comps-server.mjs` and stop it afterwards.
 
 ### 3. Iterate
 

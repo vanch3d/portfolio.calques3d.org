@@ -1,3 +1,8 @@
+---
+paths:
+  - "src/**"
+---
+
 # Tailwind CSS & Token Architecture
 
 Applies to all styled components in `src/`. See `.docs/engineering/2026-09-05-tailwind-agent-guidelines.md` for extended rationale.
@@ -18,22 +23,7 @@ The only legitimate use of `style={}` is a truly dynamic/computed value that can
 
 **Entry point:** `src/styles/globals.css` — `@import "tailwindcss"` + imports for all sub-files.
 
-**Style architecture:**
-```
-src/styles/
-  globals.css          ← entry point
-  tokens/
-    colors.css         ← :root color tokens + @theme inline bridge
-    typography.css     ← font-family, type scale, leading, tracking tokens
-    spacing.css        ← spacing scale, line weights, layout tokens
-  base/
-    reset.css          ← html/body baseline, focus ring
-    elements.css       ← prose element defaults (h*, p, a, code, hr)
-  utilities/
-    index.css          ← @utility classes (label, active-mark, border-heavy, …)
-  themes/
-    index.css          ← theme overrides (dark mode placeholder)
-```
+Tokens live in `src/styles/tokens/` (`colors.css`, `typography.css`, `spacing.css`), `@utility` classes in `src/styles/utilities/index.css`, the global focus ring in `src/styles/base/reset.css`.
 
 **`cn()` utility:** always use `cn()` from `src/lib/utils.ts` for conditional or composed class strings.
 
@@ -179,39 +169,11 @@ className="border-l-heavy border-ink-ghost"
 
 ## Stay within the type and leading scales
 
-**Type scale** — six levels, do not interpolate:
+The scales are defined in `src/styles/tokens/typography.css` and `spacing.css`; read them for the values. Do not interpolate between steps or use raw numbers.
 
-| Class           | Token             | Usage                                  |
-|-----------------|-------------------|----------------------------------------|
-| `text-display`  | `--text-display`  | Name / era headings — once per surface |
-| `text-headline` | `--text-headline` | Section titles                         |
-| `text-title`    | `--text-title`    | Position names, chapter titles         |
-| `text-body`     | `--text-body`     | Narrative prose                        |
-| `text-caption`  | `--text-caption`  | Supporting description text            |
-| `text-label`    | `--text-label`    | Dates, tags, ticks, annotations        |
-
-**Leading scale** — five levels, do not use raw numbers:
-
-| Class              | Value | Usage                           |
-|--------------------|-------|---------------------------------|
-| `leading-display`  | 1.10  | Display headings                |
-| `leading-headline` | 1.25  | Headline headings               |
-| `leading-title`    | 1.35  | Title specimens, position names |
-| `leading-body`     | 1.70  | Body prose                      |
-| `leading-label`    | 1.40  | Label / dense annotations       |
-
-**Spacing scale** — use named steps:
-
-| Class    | Value                    |
-|----------|--------------------------|
-| `*-xs`   | 0.25rem                  |
-| `*-sm`   | 0.5rem                   |
-| `*-md`   | 1rem                     |
-| `*-lg`   | 2rem                     |
-| `*-xl`   | 3rem                     |
-| `*-2xl`  | 5rem                     |
-| `*-3xl`  | 8rem                     |
-| `*-page` | clamp(1.5rem, 5vw, 3rem) |
+- **Type** (`text-*`): `display` (name / era headings, once per surface), `headline` (section titles), `title` (position names, chapter titles), `body` (prose), `caption` (supporting text), `label` (dates, tags, ticks, annotations).
+- **Leading** (`leading-*`): `display`, `headline`, `title`, `body`, `label`.
+- **Spacing** (`*-xs` to `*-3xl`, plus `*-page` for the responsive page gutter).
 
 Do not use micro-values like `0.35rem`, `0.65rem`, `0.85rem`. Choose the nearest step or add a named one to `src/styles/tokens/spacing.css`.
 
@@ -309,7 +271,7 @@ className="bg-ink/8"      /* ❌ opacity modifier on a non-alpha token */
 |---------------------------------------------|------------------------------------------|
 | `@tailwind base/components/utilities`       | `@import "tailwindcss"`                  |
 | `tailwind.config.js`                        | `@theme` blocks in CSS                   |
-| `bg-opacity-50` / `text-opacity-75`         | `bg-ink/50` / `text-ink/75`              |
+| `bg-opacity-50` / `text-opacity-75`         | a named semi-transparent token (above)   |
 | `bg-gradient-to-r`                          | `bg-linear-to-r`                         |
 | `shadow-sm` (smallest shadow)               | `shadow-xs`                              |
 | `@layer utilities { .x { } }`               | `@utility x { }`                         |
