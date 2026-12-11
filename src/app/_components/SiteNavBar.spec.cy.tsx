@@ -1,13 +1,14 @@
 /**
  * SiteNavBar — Cypress CT spec (the site bar).
  *
- * Coverage: nav#site-nav reveal contract (nav-hidden / nav-visible, focus-within,
+ * Coverage: nav#site-nav reveal contract (nav-hidden / nav-visible, focus-visible,
  * `revealed` prop); five items in order; the current section; width behaviour at
  * 1280, 768 and 375 (no item hidden by width alone); the Popover phone panel; the in-flow
  * placement used on inner pages; no red; axe in each mode.
  */
 
 import type { ComponentProps } from 'react'
+import { setNavRevealed } from '@/lib/nav-reveal'
 import { ShortcutProvider } from './ShortcutProvider'
 import { SiteNavBar } from './SiteNavBar'
 
@@ -22,6 +23,9 @@ function Bar(props: ComponentProps<typeof SiteNavBar>) {
 const SECTION_ORDER = ['Research', 'Engineering', 'Case studies', 'Publications', 'Lab']
 
 describe('SiteNavBar', () => {
+  // The reveal state is module-level (what the home page publishes): reset it between tests.
+  afterEach(() => setNavRevealed(false))
+
   describe('reveal', () => {
     it('is nav#site-nav, hidden by default and hero-linked', () => {
       cy.mountAccessible(<Bar id="site-nav" />)
@@ -31,22 +35,30 @@ describe('SiteNavBar', () => {
         .and('not.have.class', 'nav-visible')
     })
 
-    it('slides in when the hero hook adds nav-visible', () => {
+    it('slides in when the hero is scrolled past', () => {
       cy.mountAccessible(<Bar id="site-nav" />)
-      cy.get('nav#site-nav').then(($nav) => {
-        $nav[0].classList.add('nav-visible')
-      })
+      cy.then(() => setNavRevealed(true))
+      cy.get('nav#site-nav').should('have.class', 'nav-visible')
       cy.get('nav#site-nav').should('have.css', 'transform', 'matrix(1, 0, 0, 1, 0, 0)')
+    })
+
+    it('hides again when the hero is scrolled back', () => {
+      cy.mountAccessible(<Bar id="site-nav" />)
+      cy.then(() => setNavRevealed(true))
+      cy.get('nav#site-nav').should('have.class', 'nav-visible')
+      cy.then(() => setNavRevealed(false))
+      cy.get('nav#site-nav').should('not.have.class', 'nav-visible').and('have.class', 'nav-hidden')
     })
 
     it('stays above the viewport while hidden', () => {
       cy.mountAccessible(<Bar id="site-nav" />)
-      cy.get('nav#site-nav').then(($nav) => {
+      // Retries: the bar may still be sliding up from the previous test's revealed state.
+      cy.get('nav#site-nav').should(($nav) => {
         expect($nav[0].getBoundingClientRect().bottom).to.be.lte(0)
       })
     })
 
-    it('reveals while focus is inside it', () => {
+    it('reveals while keyboard focus is inside it', () => {
       cy.viewport(1280, 800)
       cy.mountAccessible(<Bar id="site-nav" />)
       cy.get("a[href='/research']").focus()
@@ -60,12 +72,10 @@ describe('SiteNavBar', () => {
       cy.get('nav#site-nav').should('have.class', 'nav-visible').and('not.have.class', 'nav-hidden')
     })
 
-    it('treats revealed={false} like no prop: hidden, and the hero hook can still reveal it', () => {
+    it('treats revealed={false} like no prop: hidden, and the hero can still reveal it', () => {
       cy.mountAccessible(<Bar id="site-nav" revealed={false} />)
       cy.get('nav#site-nav').should('have.class', 'nav-hidden')
-      cy.get('nav#site-nav').then(($nav) => {
-        $nav[0].classList.add('nav-visible')
-      })
+      cy.then(() => setNavRevealed(true))
       cy.get('nav#site-nav').should('have.class', 'nav-visible')
     })
   })
@@ -199,6 +209,15 @@ describe('SiteNavBar', () => {
       cy.contains('button', 'Menu').should('have.focus')
     })
 
+    it('closes when the bar hides', () => {
+      setNavRevealed(true)
+      cy.mountAccessible(<Bar id="site-nav" />)
+      cy.contains('button', 'Menu').click()
+      cy.findByRole('dialog', { name: 'Site menu' }).should('be.visible')
+      cy.then(() => setNavRevealed(false))
+      cy.findByRole('dialog', { name: 'Site menu' }).should('not.exist')
+    })
+
     it('closes on an outside press', () => {
       cy.mountAccessible(<Bar revealed />)
       cy.contains('button', 'Menu').click()
@@ -283,6 +302,47 @@ describe('SiteNavBar', () => {
       cy.get('body').type('{esc}')
       cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('not.exist')
       cy.findByRole('button', { name: 'Reading and shortcuts' }).should('have.focus')
+    })
+
+    it('fixes the popup beside the fixed bar, so it does not ride the scroll', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<Bar revealed />)
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' })
+        .parent()
+        .should('have.css', 'position', 'fixed')
+    })
+
+    it('leaves the popup absolute beside the in-flow bar, which scrolls with the page', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<Bar placement="inline" />)
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' })
+        .parent()
+        .should('have.css', 'position', 'absolute')
+    })
+
+    it('closes when the bar hides', () => {
+      cy.viewport(1280, 800)
+      setNavRevealed(true)
+      cy.mountAccessible(<Bar id="site-nav" />)
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('be.visible')
+      cy.then(() => setNavRevealed(false))
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('not.exist')
+    })
+
+    it('closes every time the bar hides, not only the first', () => {
+      cy.viewport(1280, 800)
+      setNavRevealed(true)
+      cy.mountAccessible(<Bar id="site-nav" />)
+      for (const round of [1, 2]) {
+        cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+        cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('be.visible')
+        cy.then(() => setNavRevealed(false))
+        cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('not.exist')
+        if (round === 1) cy.then(() => setNavRevealed(true))
+      }
     })
 
     it('offers the shortcuts switch and list in the popover, with shortcuts on by default', () => {

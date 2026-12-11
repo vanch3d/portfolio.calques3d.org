@@ -132,6 +132,51 @@ describe('/ — homepage', () => {
         .should('be.visible')
     })
 
+    // The Reading popover is portalled out of the bar: it must follow the bar when scrolling back up hides it.
+    // Whether the bar then slides away depends on real pointer input (a click-focused trigger must not hold
+    // it open), which Cypress's synthetic events cannot reproduce: tests/e2e/site-nav-popover.spec.ts covers it.
+    function revealBarAndOpenReadingPopover() {
+      cy.viewport(1280, 800)
+      cy.get('#hero').then(($hero) => {
+        cy.scrollTo(0, Math.floor($hero[0].offsetHeight * 0.35))
+      })
+      cy.get('nav#site-nav').should('have.class', 'nav-visible')
+      // A click before React hydrates the button does nothing; wait for the props React attaches.
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).should(($button) => {
+        expect(
+          Object.keys($button[0]).some((key) => key.startsWith('__reactProps')),
+          'button is hydrated'
+        ).to.equal(true)
+      })
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click()
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('be.visible')
+    }
+
+    function expectBarHiddenAndPopoverClosed() {
+      cy.get('nav#site-nav').should('not.have.class', 'nav-visible')
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('not.exist')
+    }
+
+    it('closes the Reading popover and hides the bar when scrolling back up', () => {
+      revealBarAndOpenReadingPopover()
+      cy.scrollTo(0, 0)
+      expectBarHiddenAndPopoverClosed()
+    })
+
+    it('still closes the popover with the bar after navigating away and back', () => {
+      cy.viewport(1280, 800)
+      cy.get('#hero').then(($hero) => {
+        cy.scrollTo(0, Math.floor($hero[0].offsetHeight * 0.35))
+      })
+      cy.get('nav#site-nav a[href="/research"]').should('be.visible').click()
+      cy.location('pathname').should('eq', '/research')
+      cy.get('nav#site-nav a[href="/"]').first().click()
+      cy.location('pathname').should('eq', '/')
+      revealBarAndOpenReadingPopover()
+      cy.scrollTo(0, 0)
+      expectBarHiddenAndPopoverClosed()
+    })
+
     it('has no axe violations with the nav revealed', () => {
       cy.viewport(1280, 800)
       cy.get('#hero').then(($hero) => {

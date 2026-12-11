@@ -159,10 +159,12 @@
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Keyboard reveal — a hidden fixed nav slides in while focus is inside it.
-   Pair with nav-hidden; the :focus-within rule outranks it by specificity. */
+/* Keyboard reveal — a hidden fixed nav slides in while keyboard focus is inside it. :focus-visible, not
+   :focus-within: after a mouse click or press the trigger can hold focus without a keyboard user being
+   there, and that must not keep the bar up once the page scrolls back.
+   Pair with nav-hidden; the :has(:focus-visible) rule outranks it by specificity. */
 @utility nav-focus-reveal {
-  &:focus-within {
+  &:has(:focus-visible) {
     transform: translateY(0);
   }
 }

@@ -360,6 +360,10 @@ Surface brief: `.impeccable/surfaces/src-app-components-sitenav-tsx.md` · Comps
 - [x] Flag retirement — the `siteNav` flag, `LegacySiteNav`, the `SiteNav` selector and the `HomePage.nav_*` strings are gone (`refactor/site-nav-flag-retirement`)
   - [x] review fixes: PageShell loses the contextRow prop
 - [x] PR 0 — design record (ADRs 030 and 031, comps, surface brief, plan, tickets 13 to 16 and 20, comps-structure ticket) (`docs/site-nav-design-record`)
+- [ ] Home page: the nav popovers close when scrolling back up hides the bar (`fix/site-nav-popover-closes-with-nav`)
+  - [x] reveal state shared by the scroll hook and the bar (no class toggled from outside, no DOM event)
+  - [x] bar reveals on `:focus-visible`, so a click-focused trigger no longer holds it open
+  - [x] popup fixed beside the fixed bar, so it no longer rides the scroll
 - [x] PR T — Cypress assertion sweep, last PR of the epic (`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`; rule in `.claude/rules/cypress-tests.md`)
   - [x] e2e specs
   - [x] homepage components (`src/app/_components`)
