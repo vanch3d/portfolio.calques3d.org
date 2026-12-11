@@ -63,13 +63,18 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
   const shown = revealed === true || scrolledPast
 
   // The popovers are portalled out of the bar, so they close when the fixed bar hides (scroll back up).
-  // Their open state is held here and reset while the bar is hidden: no imperative close(), which would
-  // also run returnFocus and put focus (so the bar) back on a trigger nobody is using.
+  // Their open state is held here and reset on the shown -> hidden change, not while hidden: a keyboard
+  // user can open one on the bar while it is only focus-revealed. No imperative close(), which would also
+  // run returnFocus and put focus (so the bar) back on a trigger nobody is using.
   const [readingOpen, setReadingOpen] = useState(false)
   const [panelOpen, setPanelOpen] = useState(false)
-  if (!inline && !shown && (readingOpen || panelOpen)) {
-    setReadingOpen(false)
-    setPanelOpen(false)
+  const [wasShown, setWasShown] = useState(shown)
+  if (wasShown !== shown) {
+    setWasShown(shown)
+    if (!shown && !inline) {
+      setReadingOpen(false)
+      setPanelOpen(false)
+    }
   }
 
   function closePanelOnLink(event: MouseEvent<HTMLUListElement>) {
@@ -89,7 +94,7 @@ export function SiteNavBar({ id, placement = 'fixed', revealed }: SiteNavBarProp
           : [
               'fixed inset-x-0 top-0 z-nav h-nav px-page', // pinned to the viewport
               'border-b-medium border-ink-ghost bg-ground', // rule
-              shown ? 'nav-visible' : 'nav-hidden nav-focus-reveal', // reveal
+              shown ? 'nav-visible' : 'nav-hidden has-[:focus-visible]:[transform:translateY(0)]', // reveal; :focus-visible, not :focus-within, so a click-focused trigger cannot hold it up
             ]
       )}
     >

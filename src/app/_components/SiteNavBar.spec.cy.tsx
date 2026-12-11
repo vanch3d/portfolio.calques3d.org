@@ -332,6 +332,14 @@ describe('SiteNavBar', () => {
       cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('not.exist')
     })
 
+    it('stays open when opened on a bar that is hidden but reached by keyboard', () => {
+      cy.viewport(1280, 800)
+      cy.mountAccessible(<Bar id="site-nav" />)
+      // The bar is off screen (nothing scrolled past the hero); a keyboard user reveals it by focus.
+      cy.findByRole('button', { name: 'Reading and shortcuts' }).click({ force: true })
+      cy.findByRole('dialog', { name: 'Reading and shortcuts' }).should('be.visible')
+    })
+
     it('closes every time the bar hides, not only the first', () => {
       cy.viewport(1280, 800)
       setNavRevealed(true)

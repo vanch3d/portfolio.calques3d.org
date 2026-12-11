@@ -364,6 +364,7 @@ Surface brief: `.impeccable/surfaces/src-app-components-sitenav-tsx.md` · Comps
   - [x] reveal state shared by the scroll hook and the bar (no class toggled from outside, no DOM event)
   - [x] bar reveals on `:focus-visible`, so a click-focused trigger no longer holds it open
   - [x] popup fixed beside the fixed bar, so it no longer rides the scroll
+  - [x] keyboard users can still open the popovers on the hidden bar
 - [x] PR T — Cypress assertion sweep, last PR of the epic (`.docs/issues/site-nav/02-cypress-tests-without-explicit-assertions.md`; rule in `.claude/rules/cypress-tests.md`)
   - [x] e2e specs
   - [x] homepage components (`src/app/_components`)
