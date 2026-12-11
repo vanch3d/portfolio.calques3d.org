@@ -2,7 +2,7 @@
  * Lists files in the ownCloud portfolio collection via WebDAV PROPFIND.
  * Verifies the PDF naming convention against Zotero archiveLocation values.
  *
- * Usage: node scripts/inspect-owncloud.mjs
+ * Usage: pnpm probe:owncloud
  * Requires: .env.local with OWNCLOUD_API, OWNCLOUD_USERNAME, OWNCLOUD_TOKEN, OWNCLOUD_COLLECTION
  */
 
@@ -10,7 +10,7 @@ import { readFileSync } from 'fs'
 import { join } from 'path'
 import { fileURLToPath } from 'url'
 
-const root = join(fileURLToPath(import.meta.url), '../..')
+const root = join(fileURLToPath(import.meta.url), '../../../..')
 const env = Object.fromEntries(
   readFileSync(join(root, '.env.local'), 'utf-8')
     .split('\n')

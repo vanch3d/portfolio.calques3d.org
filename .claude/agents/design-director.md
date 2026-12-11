@@ -43,14 +43,14 @@ Named rules that are never negotiable:
 
 ### 2. Serve
 
-**Never start, stop or restart the comp server.** Nicolas runs `pnpm comps` himself (`scripts/comps-server.mjs`, port 5001). Tell him the URL and filename. Never open a file:// URL — fonts and relative paths break.
+**Never start, stop or restart the comp server.** Nicolas runs `pnpm comps` himself (`scripts/dev/comps-server.mjs`, port 5001). Tell him the URL and filename. Never open a file:// URL — fonts and relative paths break.
 
 **The index at `http://localhost:5001/` is automatic.** It lists every `.html` in `.impeccable/mocks/`, grouped by task, from a live feed. Never edit `index.html`. Instead, maintain `.impeccable/mocks/comps.meta.json`:
 - Set `activeTask` at the start of a task (new comps are grouped under it by default).
 - For each comp you draft, add a `files["<name>.html"]` entry with `strategy`, `description`, `redRule`.
 - Set `status` (`pending` | `approved` | `rejected` | `superseded`) the moment a comp is decided. A stale `pending` on a decided comp is a defect.
 
-**Check your own comps before reporting them:** screenshot every comp yourself (Playwright via `@playwright/test`, script in `.local/tmp/`, at 1280, 768 and 375, and the interactive states: focus, hover, filter on/off), and fix what you see. Do not hand back unchecked work or write "not viewed". For a test server use `COMPS_PORT=5099 node scripts/comps-server.mjs` and stop it afterwards.
+**Check your own comps before reporting them:** screenshot every comp yourself (Playwright via `@playwright/test`, script in `.local/tmp/`, at 1280, 768 and 375, and the interactive states: focus, hover, filter on/off), and fix what you see. Do not hand back unchecked work or write "not viewed". For a test server use `COMPS_PORT=5099 node scripts/dev/comps-server.mjs` and stop it afterwards.
 
 ### 3. Iterate
 

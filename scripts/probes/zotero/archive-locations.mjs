@@ -3,7 +3,7 @@
  * Shows which items have it set, which don't, and cross-references
  * with known ownCloud filenames.
  *
- * Usage: node scripts/inspect-zotero-archive.mjs
+ * Usage: pnpm probe:zotero-archive
  * Requires: .env.local with ZOTERO_USER_ID, ZOTERO_API_KEY, ZOTERO_COLLECTION_ID
  */
 
@@ -11,7 +11,7 @@ import { readFileSync } from 'fs'
 import { join } from 'path'
 import { fileURLToPath } from 'url'
 
-const root = join(fileURLToPath(import.meta.url), '../..')
+const root = join(fileURLToPath(import.meta.url), '../../../..')
 const env = Object.fromEntries(
   readFileSync(join(root, '.env.local'), 'utf-8')
     .split('\n')

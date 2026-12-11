@@ -28,4 +28,4 @@ Which folder is source of truth; which metadata must be committed; public or pri
 
 ## Related
 
-`.claude/agents/design-director.md`, `.claude/commands/comp-approve.md`, `scripts/comps-server.mjs`, the missing v6 comp noted in `.docs/tasks/2026-12-07-site-nav.md`.
+`.claude/agents/design-director.md`, `.claude/commands/comp-approve.md`, `scripts/dev/comps-server.mjs`, the missing v6 comp noted in `.docs/tasks/2026-12-07-site-nav.md`.

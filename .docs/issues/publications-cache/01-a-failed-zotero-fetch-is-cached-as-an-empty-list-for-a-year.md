@@ -17,7 +17,7 @@ Evidence, from the dev server's cache:
 
 - `.next/dev/cache/fetch-cache/a86623b8095eab3dc6ef86cc6130eb866052cbba5749dcb53eb268425257ee35` held `{"body":"[]", ..., "revalidate":31536000, "tags":["publications","publications-ALL"]}`, written 2026-12-08 17:15:24 and still served two days later (the page answered in 0.15 s with "Records: 0").
 - The per-project entries are separate cache keys (`publications-<tag>`), rewritten later, so those lists were unaffected.
-- Zotero itself was reachable the whole time: `pnpm test:zotero` returned 45 items with the same credentials.
+- Zotero itself was reachable the whole time: `pnpm probe:zotero` returned 45 items with the same credentials.
 
 What made it hard to see:
 

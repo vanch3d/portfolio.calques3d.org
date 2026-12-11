@@ -2,7 +2,7 @@
  * Tests the Zotero API fetch and transformation.
  * Prints a sample of normalised Publication records.
  *
- * Usage: node scripts/test-zotero.mjs
+ * Usage: pnpm probe:zotero
  * Requires: .env.local with ZOTERO_USER_ID, ZOTERO_API_KEY, ZOTERO_COLLECTION_ID
  */
 
@@ -10,7 +10,7 @@ import { readFileSync } from 'fs'
 import { join } from 'path'
 import { fileURLToPath } from 'url'
 
-const root = join(fileURLToPath(import.meta.url), '../..')
+const root = join(fileURLToPath(import.meta.url), '../../../..')
 
 // Load .env.local
 const env = Object.fromEntries(
@@ -29,10 +29,10 @@ process.env.ZOTERO_COLLECTION_ID = env.ZOTERO_COLLECTION_ID
 
 // Import after env is set
 const { getAllPublications, getPublicationsByProject } =
-  await import('../src/lib/api/zotero.ts').catch(async () =>
+  await import('../../../src/lib/api/zotero.ts').catch(async () =>
     // Fallback: run via tsx if available, otherwise report
     {
-      console.error('Cannot import TS directly. Run: npx tsx scripts/test-zotero.mjs')
+      console.error('Cannot import TS directly. Run: pnpm probe:zotero')
       process.exit(1)
     }
   )
