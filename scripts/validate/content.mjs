@@ -6,9 +6,9 @@
 
 import Ajv from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
-import { existsSync, readFileSync, readdirSync } from 'fs'
-import { join, resolve } from 'path'
-import { fileURLToPath } from 'url'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))

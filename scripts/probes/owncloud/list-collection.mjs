@@ -6,22 +6,9 @@
  * Requires: .env.local with OWNCLOUD_API, OWNCLOUD_USERNAME, OWNCLOUD_TOKEN, OWNCLOUD_COLLECTION
  */
 
-import { readFileSync } from 'fs'
-import { join } from 'path'
-import { fileURLToPath } from 'url'
+import { loadEnv } from '../../_lib/env.mjs'
 
-const root = join(fileURLToPath(import.meta.url), '../../../..')
-const env = Object.fromEntries(
-  readFileSync(join(root, '.env.local'), 'utf-8')
-    .split('\n')
-    .filter((l) => l.includes('=') && !l.startsWith('#'))
-    .map((l) => {
-      const i = l.indexOf('=')
-      return [l.slice(0, i).trim(), l.slice(i + 1).trim()]
-    })
-)
-
-const { OWNCLOUD_API, OWNCLOUD_USERNAME, OWNCLOUD_TOKEN, OWNCLOUD_COLLECTION } = env
+const { OWNCLOUD_API, OWNCLOUD_USERNAME, OWNCLOUD_TOKEN, OWNCLOUD_COLLECTION } = loadEnv()
 
 if (!OWNCLOUD_API || !OWNCLOUD_USERNAME || !OWNCLOUD_TOKEN) {
   console.error('Missing ownCloud credentials in .env.local')
@@ -44,7 +31,7 @@ const res = await fetch(url, {
 console.log('Status:', res.status, res.statusText)
 
 const text = await res.text()
-const hrefs = [...text.matchAll(/<[^:]*:?href>([^<]+)<\/[^:]*:?href>/g)]
+const hrefs = [...text.matchAll(/<(?:[\w-]+:)?href>([^<]+)<\/(?:[\w-]+:)?href>/g)]
   .map((m) => decodeURIComponent(m[1]))
   .filter((h) => !h.endsWith(collection) && h !== collection)
 

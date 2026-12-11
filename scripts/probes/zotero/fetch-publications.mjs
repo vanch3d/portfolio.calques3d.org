@@ -6,22 +6,9 @@
  * Requires: .env.local with ZOTERO_USER_ID, ZOTERO_API_KEY, ZOTERO_COLLECTION_ID
  */
 
-import { readFileSync } from 'fs'
-import { join } from 'path'
-import { fileURLToPath } from 'url'
+import { loadEnv } from '../../_lib/env.mjs'
 
-const root = join(fileURLToPath(import.meta.url), '../../../..')
-
-// Load .env.local
-const env = Object.fromEntries(
-  readFileSync(join(root, '.env.local'), 'utf-8')
-    .split('\n')
-    .filter((l) => l.includes('=') && !l.startsWith('#'))
-    .map((l) => {
-      const idx = l.indexOf('=')
-      return [l.slice(0, idx).trim(), l.slice(idx + 1).trim()]
-    })
-)
+const env = loadEnv()
 
 process.env.ZOTERO_USER_ID = env.ZOTERO_USER_ID
 process.env.ZOTERO_API_KEY = env.ZOTERO_API_KEY

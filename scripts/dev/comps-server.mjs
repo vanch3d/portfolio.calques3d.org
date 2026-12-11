@@ -50,24 +50,25 @@ async function buildFeed() {
   const meta = await readMeta()
   const legacy = new Set(meta.legacy ?? [])
   const names = (await readdir(ROOT)).filter((n) => n.endsWith('.html') && n !== 'index.html')
-  const entries = []
-  for (const file of names) {
-    const [info, html] = await Promise.all([
-      stat(join(ROOT, file)),
-      readFile(join(ROOT, file), 'utf8'),
-    ])
-    const title = /<title>([^<]*)<\/title>/i.exec(html)?.[1]?.trim() ?? file
-    const own = meta.files?.[file] ?? {}
-    entries.push({
-      file,
-      title,
-      modified: info.mtime.toISOString(),
-      legacy: legacy.has(file),
-      task: meta.activeTask,
-      status: 'pending',
-      ...own,
+  const entries = await Promise.all(
+    names.map(async (file) => {
+      const [info, html] = await Promise.all([
+        stat(join(ROOT, file)),
+        readFile(join(ROOT, file), 'utf8'),
+      ])
+      const title = /<title>([^<]*)<\/title>/i.exec(html)?.[1]?.trim() ?? file
+      const own = meta.files?.[file] ?? {}
+      return {
+        file,
+        title,
+        modified: info.mtime.toISOString(),
+        legacy: legacy.has(file),
+        task: meta.activeTask,
+        status: 'pending',
+        ...own,
+      }
     })
-  }
+  )
   return { activeTask: meta.activeTask, entries }
 }
 
