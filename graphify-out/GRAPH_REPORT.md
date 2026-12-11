@@ -1,16 +1,16 @@
 # Graph Report - nextjs-vanch-website  (2026-12-11)
 
 ## Corpus Check
-- 563 files · ~1,464,759 words
+- 561 files · ~1,463,584 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3133 nodes · 4734 edges · 304 communities (251 shown, 45 thin omitted)
+- 3119 nodes · 4720 edges · 308 communities (254 shown, 46 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 73 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b36b3c14`
+- Built from commit: `c0b2428c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,7 +31,7 @@
 - commands/index.ts
 - SiteNav.tsx
 - scripts
-- SegmentedControl.tsx
+- utils.ts
 - citation.ts
 - ADR 026 — Cover Illustration Generation: Hand-Authored Compass Grammar vs. AI-Generated Content-Layer Specimens
 - Project Image Generation — Pipeline Proposal
@@ -42,14 +42,14 @@
 - ColorSwatch.tsx
 - CONTEXT.md Domain Vocabulary
 - SpecimenIllustration.tsx
-- ResourceBlockSection.tsx
-- routes.ts
+- next-intl
+- project-utils.ts
 - api/zotero.ts
 - Implementation plan
-- NavSettings.tsx
+- Button.tsx
 - compilerOptions
 - PR commits
-- arc-geometry.test.ts
+- SiteNavBar.tsx
 - Header and responsive-layout consistency review across routes
 - Project Surface — Design Investigation
 - ReadingControl.tsx
@@ -92,11 +92,11 @@
 - CareerArc.tsx
 - svg-compliance-summarize.mjs
 - Cover Illustrations Skill
-- vitest
+- app/page.tsx
 - Engineering handoff — ConstructionPanel becomes the reusable molecule; TagFilterDrawer consumes it
 - Graphify strict enforcement — handoff
 - validate-content.mjs
-- utils.ts
+- Tag.tsx
 - properties
 - properties
 - Steps
@@ -106,7 +106,7 @@
 - src-app-projects-slug-page-tsx.md
 - @playwright/test
 - Popover atom: focus return is untested and did not work in Cypress component tests
-- app/layout.tsx
+- SkipNav.tsx
 - CareerArc.responsive.spec.cy.tsx
 - PiwigoImagesResponse schema
 - site-nav-popover.spec.ts
@@ -133,7 +133,7 @@
 - File/Document Icon SVG
 - Brief
 - case-study-groups.ts
-- CareerArc.spec.cy.tsx
+- TagFilterDrawer.tsx
 - inspect-zotero-archive.mjs
 - TaxonomyPanel.tsx
 - Shared page shell and skip link for every route
@@ -143,7 +143,7 @@
 - skill-graphify-guard.mjs
 - PR #37 review flagged 3 more `ink-ghost` borders — scope contradicts the recorded design decision
 - Icon-scale cover illustrations are unreadable when naively shrunk — investigate a small-form-factor summary mark
-- case-studies/page.tsx
+- CaseStudiesLeadBody.tsx
 - Engineering handoff — TagFilterDrawer mobile toolbar fix
 - server-fetch
 - smoke-owncloud-proxy.mjs
@@ -227,14 +227,14 @@
 - request.ts
 - i18n.d.ts
 - react
-- PropsTable.spec.cy.tsx
-- useReadingPreference
+- FilterInput.tsx
+- ShortcutsControl.tsx
 - content/adr.ts
 - test-zotero.mjs
-- A failed Zotero fetch is cached as an empty list for a year
-- CaseStudyOutro.tsx
-- case-studies/index.mdx
-- ReadingPreferenceApplier.tsx
+- ArtefactsBlock.tsx
+- AdrIndexClient.spec.cy.tsx
+- insights.ts
+- app/layout.tsx
 - plugins
 - PageShell context row: follow-ups
 - Step 4 — Responsive layout
@@ -246,8 +246,9 @@
 - One theme for every component, and a visual identity for each canvas
 - Four routes hand-roll the breadcrumb bar instead of using Breadcrumb
 - Generalise Tag and Badge, and use them in TagFilterDrawer
+- adr/page.tsx
 - Brief: Dagre feedback-edge diagram (HiveMQ retrospective, plate 3)
-- caseStudyHref
+- routes.ts
 - Brief: OT-to-MQTT topology diagram (HiveMQ retrospective, "The Problem Class")
 - properties
 - CaseFigure.tsx
@@ -264,7 +265,8 @@
 - MyPlan: laying a learner's history and options out on a timeline
 - OpenEssayist: showing students what their draft essay says
 - page-shell.cy.ts
-- next-intl
+- AdrIndexClient.tsx
+- ExternalAnchor.tsx
 - Design System: Dr Nicolas Van Labeke — Portfolio
 - Axe `region` rule is disabled in the open-state specs of portalled popups
 - publications/page.tsx
@@ -279,7 +281,7 @@
 - Feature flag registry with build-time env override
 - ReadingGuide.tsx
 - src-app-components-sitenav-tsx.md
-- comps-server.mjs
+- AdrIndexClient
 - slug
 - summary
 - Portfolio_00_Thesis.md
@@ -287,6 +289,7 @@
 - Portfolio_07_Closing.md
 - App-wide site navigation: one nav in the root layout, two rows
 - Reading preference storage and application after hydration
+- CaseSectionHeading.tsx
 - Impeccable Motion Reviewer
 - 13 Motion switch, reader mode and browser support
 - 16 Narrow screens: the sticky bar and the Overview
@@ -298,6 +301,7 @@
 - src-app-case-studies-page-tsx.md
 - src-app-case-studies-project-slug-page-tsx.md
 - atoms/page.tsx
+- CaseWip.tsx
 - order
 - featured
 - mdx-components.tsx
@@ -353,7 +357,7 @@
 - **Zotero nvl.<projectSlug> tag convention linking publications API to research projects** — src_openapi_zotero_getcollectiontopitems, src_content_research_auditorygames_project, src_content_research_calques3d_project, src_content_research_demist_project, src_content_research_explabs_project, src_content_research_ilp_project, src_content_research_leactivemath_project, src_content_research_makingstuff_project, src_content_research_mypal_project, src_content_research_myplan_project, src_content_research_safesea_project [INFERRED 0.85]
 - **Next.js Engineer Quality Gates (validate, accessibility, i18n, component conventions, tailwind)** — _claude_rules_accessibility_md_accessibility_rules, _claude_rules_i18n_md_i18n_rules, _claude_rules_components_md_component_conventions, _claude_rules_tailwind_md_tailwind_rules, _claude_commands_validate_md_validate_command [INFERRED 0.95]
 
-## Communities (304 total, 45 thin omitted)
+## Communities (308 total, 46 thin omitted)
 
 ### Community 0 - "ADR Tag Taxonomy (canonical tags, merge history, authoring rules)"
 Cohesion: 0.07
@@ -364,8 +368,8 @@ Cohesion: 0.05
 Nodes (45): hivemq/hivemq-edge GitHub Repository, Spec-First Testing Approach, Testing Stack, cypress, typescript, Chapter 6: Where the Practice Is Now, HiveMQ Edge: A Design Retrospective, Chapter 5: How I Actually Build (+37 more)
 
 ### Community 2 - "ResourceAnnotationBar.tsx"
-Cohesion: 0.18
-Nodes (10): MESSAGE_KEY, RESOURCE_KEYS, ResourceAnnotationBar(), ResourceAnnotationBarProps, ZERO_COUNTS, buildResourceCounts(), ResourceCounts, ResourceCountsInput (+2 more)
+Cohesion: 0.15
+Nodes (12): MESSAGE_KEY, RESOURCE_KEYS, ResourceAnnotationBar(), ResourceAnnotationBarProps, ZERO_COUNTS, buildResourceCounts(), ResourceCounts, ResourceCountsInput (+4 more)
 
 ### Community 3 - "CLAUDE.md Project Constitution"
 Cohesion: 0.06
@@ -392,8 +396,8 @@ Cohesion: 0.06
 Nodes (31): additionalProperties, description, type, description, description, type, description, type (+23 more)
 
 ### Community 9 - "arc-geometry.ts"
-Cohesion: 0.16
-Nodes (15): avoidReservedRegions(), DEFAULT_RESERVED_REGIONS, ENGINEERING_SPRINKLE_YEARS, ERA_I_LABEL_REGION, ERA_II_LABEL_REGION, IDENTITY_BLOCK_REGION, LabelAlign, labelRect() (+7 more)
+Cohesion: 0.14
+Nodes (22): PROPS, ArcDefinition, avoidReservedRegions(), computeSprinkleGeometry(), CubicBezier, DEFAULT_RESERVED_REGIONS, ENGINEERING_ARC, ERA_I_LABEL_REGION (+14 more)
 
 ### Community 10 - "GET /users/{userId}/collections/{collectionId}/items/top — getCollectionTopItems operation"
 Cohesion: 0.08
@@ -404,8 +408,8 @@ Cohesion: 0.20
 Nodes (10): description, $ref, properties, project, status, tags, description, enum (+2 more)
 
 ### Community 12 - "reading-preference.ts"
-Cohesion: 0.14
-Nodes (22): ADR-0031, applyReading(), DEFAULT_LAYOUT, DEFAULT_SHORTCUTS, isShortcuts(), Layout, LAYOUT_KEY, Motion (+14 more)
+Cohesion: 0.12
+Nodes (27): change(), readSnapshot(), ADR-0031, applyReading(), DEFAULT_LAYOUT, DEFAULT_SHORTCUTS, isLayout(), isMotion() (+19 more)
 
 ### Community 13 - "commands/index.ts"
 Cohesion: 0.11
@@ -419,9 +423,9 @@ Nodes (20): HomepageScrollHandler(), RevealedProbe(), SiteNav(), SiteNavProps, A
 Cohesion: 0.08
 Nodes (24): scripts, build, comps, dev, generate:types, inspect:owncloud, inspect:zotero, inspect:zotero-archive (+16 more)
 
-### Community 16 - "SegmentedControl.tsx"
-Cohesion: 0.18
-Nodes (14): checkedFillClasses, disabledBorderClasses, disabledCheckedFillClasses, labelTypeClasses, restBorderClasses, SegmentedControl(), SegmentedControlOption, SegmentedControlProps (+6 more)
+### Community 16 - "utils.ts"
+Cohesion: 0.16
+Nodes (15): checkedFillClasses, disabledBorderClasses, disabledCheckedFillClasses, labelTypeClasses, restBorderClasses, SegmentedControl(), SegmentedControlOption, SegmentedControlProps (+7 more)
 
 ### Community 17 - "citation.ts"
 Cohesion: 0.17
@@ -445,11 +449,11 @@ Nodes (21): additionalProperties, description, $id, description, type, minLength
 
 ### Community 22 - "next"
 Cohesion: 0.06
-Nodes (32): next, CaseStudyBreadcrumbParams, labels, EraBlock(), EraBlockProps, ENGINEERING, RESEARCH, FeaturedCaseStudies() (+24 more)
+Nodes (34): next, CaseStudyProjectLink(), CaseStudyProjectLinkProps, EraBlock(), EraBlockProps, ENGINEERING, RESEARCH, FeaturedCaseStudies() (+26 more)
 
 ### Community 23 - "molecules/page.tsx"
-Cohesion: 0.06
-Nodes (27): DecisionRow, MoleculeFrame(), MoleculeFrameProps, DECISIONS, SAMPLE_TAGS, TagFilterDrawerDemo(), TagFilterDrawerDemoProps, ARCHIVED_DATUMS (+19 more)
+Cohesion: 0.08
+Nodes (25): DecisionRow, MoleculeFrame(), MoleculeFrameProps, DECISIONS, PropRow, PropsTable(), PropsTableProps, OPTIONAL_NO_DEFAULT (+17 more)
 
 ### Community 24 - "ColorSwatch.tsx"
 Cohesion: 0.16
@@ -460,16 +464,16 @@ Cohesion: 0.27
 Nodes (11): ADR (domain term), Case Study (domain term), Chapter (domain term), CV data (domain term), CONTEXT.md Domain Vocabulary, EngineeringProject (domain term), Forward Reference Convention, Position (domain term) (+3 more)
 
 ### Community 26 - "SpecimenIllustration.tsx"
+Cohesion: 0.20
+Nodes (8): MOUNT_CLASSES, ADR-0027, SpecimenIllustration(), SpecimenIllustrationProps, SpecimenImage(), SpecimenImageProps, SpecimenMountBandProps, SpecimenPlaceholder()
+
+### Community 27 - "next-intl"
+Cohesion: 0.23
+Nodes (7): next-intl, GalleryBlock(), GalleryBlockProps, ResourceBlockSection(), ResourceBlockSectionProps, SlidesBlock(), SlidesBlockProps
+
+### Community 28 - "project-utils.ts"
 Cohesion: 0.16
-Nodes (10): ProjectTitle(), ProjectTitleProps, MOUNT_CLASSES, ADR-0027, SpecimenIllustration(), SpecimenIllustrationProps, SpecimenImage(), SpecimenImageProps (+2 more)
-
-### Community 27 - "ResourceBlockSection.tsx"
-Cohesion: 0.11
-Nodes (16): ArtefactsBlock(), ArtefactsBlockProps, ExternalAnchor(), ExternalAnchorProps, ExternalLinksBlock(), ExternalLinksBlockProps, GalleryBlock(), GalleryBlockProps (+8 more)
-
-### Community 28 - "routes.ts"
-Cohesion: 0.14
-Nodes (17): ADR-0012, CaseStudyProjectLink(), CaseStudyProjectLinkProps, EraTimeline(), toEraEntry(), ProjectNav(), ProjectNavProps, NEXT (+9 more)
+Nodes (11): NEXT, PREV, ChronologicalNeighbours, getSpecimenPosition(), pickChronologicalNeighbours(), SpecimenPosition, TagSlice, ADR-0021 (+3 more)
 
 ### Community 29 - "api/zotero.ts"
 Cohesion: 0.17
@@ -479,9 +483,9 @@ Nodes (19): extractDoi(), extractProjectFromTag(), extractTags(), extractVenue()
 Cohesion: 0.20
 Nodes (10): Context for new sessions, Implementation plan, Specimen illustration — image notes, Step 0 — Schema change (prerequisite), Step 1 — Unified project resolver, Step 2 — Route file, Step 3 — Components, Step 5 — Content validation (+2 more)
 
-### Community 31 - "NavSettings.tsx"
-Cohesion: 0.15
-Nodes (12): ADR-0024, class-variance-authority, NavSettings(), NavSettingsProps, NavSettingsSection(), NavSettingsSectionProps, ShortcutsControlProps, ADR-0031 (+4 more)
+### Community 31 - "Button.tsx"
+Cohesion: 0.32
+Nodes (6): ADR-0024, class-variance-authority, Button(), ButtonProps, buttonVariants, ADR-0009
 
 ### Community 32 - "compilerOptions"
 Cohesion: 0.11
@@ -491,9 +495,9 @@ Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModu
 Cohesion: 0.17
 Nodes (11): 1. The approval gate (hard rule), 2. Process, 3. Message format (conventional commits), 4. What rides with a feature commit, 5. Ordering rules, 6. Hooks that shape the commits, 7. Formatting and graphify, 8. Pitfalls seen (+3 more)
 
-### Community 34 - "arc-geometry.test.ts"
-Cohesion: 0.21
-Nodes (10): ENGINEERING_SLOTS, RESEARCH_SLOTS, ArcDefinition, computeSprinkleGeometry(), CubicBezier, pointOnCubicBezier(), Rect, SprinkleGeometry (+2 more)
+### Community 34 - "SiteNavBar.tsx"
+Cohesion: 0.12
+Nodes (20): ADR-0030, NavSettings(), NavSettingsProps, NavSettingsSection(), NavSettingsSectionProps, OpenChangeDetails, PanelActions, SiteNavBarProps (+12 more)
 
 ### Community 35 - "Header and responsive-layout consistency review across routes"
 Cohesion: 0.29
@@ -504,8 +508,8 @@ Cohesion: 0.15
 Nodes (20): ADR Index Comp v1 — Blueprint Revision Sheet, Homepage Comp V4b R2 — Two Ascending Arcs, Lab Design System Comp v1, The Construction on Tracing Paper (thesis), Project Detail Comp — Natural History Specimen Record, Implementation Plan — Homepage Surface, Lab ADR Surface — Task Plan, Homepage Surface + Lab Design System — Progress Tracker (+12 more)
 
 ### Community 37 - "ReadingControl.tsx"
-Cohesion: 0.27
-Nodes (7): ReadingControl(), ADR-0031, ADR-0031, isLayout(), isMotion(), LAYOUT_VALUES, MOTION_VALUES
+Cohesion: 0.29
+Nodes (5): ReadingControl(), ADR-0031, ADR-0031, LAYOUT_VALUES, MOTION_VALUES
 
 ### Community 38 - "Publication"
 Cohesion: 0.13
@@ -516,8 +520,8 @@ Cohesion: 0.22
 Nodes (13): Agent Guidelines: Tailwind & Token Architecture, Rule 13: Three-tier token architecture, Rule 1: Never use var() inside className, Rule 3: Never hardcode a raw colour value, Rule 4: Always use line-weight tokens for border widths, Rule 5: Stay within the type scale, Tailwind CSS & Token Architecture Review, Architecture diagnosis: partial @theme exposure is root cause (+5 more)
 
 ### Community 40 - "projects/[slug]/page.tsx"
-Cohesion: 0.12
-Nodes (32): gray-matter, generateMetadata(), generateStaticParams(), ProjectPage(), ProjectPageParams, ProjectPageProps, ADR-0020, ChronologicalNeighbours (+24 more)
+Cohesion: 0.13
+Nodes (29): vitest, HomePage(), ProjectTitle(), ProjectTitleProps, generateMetadata(), generateStaticParams(), ProjectPage(), ProjectPageParams (+21 more)
 
 ### Community 41 - "Finding 1 — `--color-ink-ghost` is misused as a text colour, and the misuse is systemic"
 Cohesion: 0.12
@@ -556,8 +560,8 @@ Cohesion: 0.11
 Nodes (17): 1. Viewport crop — root cause confirmed, 2. Responsive breakpoints — none exist, 3. Label placement — root cause confirmed, with numbers, 4. `featured` property — already exists, already correct, A. Viewport crop fix, B. Responsive breakpoint rules (new), C. Deterministic sprinkle positioning (new, tested, documented), CareerArc — viewport crop, responsive breakpoints, label positioning (+9 more)
 
 ### Community 50 - "ShortcutProvider.tsx"
-Cohesion: 0.13
-Nodes (20): ShortcutProvider(), onKeyDown(), ShortcutProviderProps, ADR-0031, FixtureProps, ShortcutContext, ShortcutContextValue, hasOpenModal() (+12 more)
+Cohesion: 0.17
+Nodes (17): ShortcutProvider(), onKeyDown(), ShortcutProviderProps, ADR-0031, hasOpenModal(), isTypingTarget(), KeyEventLike, LIST_SHORTCUT_KEY (+9 more)
 
 ### Community 51 - "$defs"
 Cohesion: 0.13
@@ -572,8 +576,8 @@ Cohesion: 0.15
 Nodes (12): 1. Pin explicit `model:` on every agent — never `inherit`, 2. New agents to remove noisy tool output from orchestrator context, 3. Measure devx tooling impact instead of assuming it, 4. Enable graphify's existing strict (blocking) mode, ADR 022 — Constrain Agent Orchestration Cost via Model Tiering and Strict Tool Guards, Alternatives considered, Consequences, Context (+4 more)
 
 ### Community 54 - "period.ts"
-Cohesion: 0.10
-Nodes (26): EraColumn(), EraColumnProps, EraEntry, EraLink, ENGINEERING_PROJECTS, ENGINEERING_PROPS, EraColumnSpecProps, RESEARCH_PROJECTS (+18 more)
+Cohesion: 0.08
+Nodes (33): ArcSprinkleContent, EraColumn(), EraColumnProps, EraEntry, EraLink, ENGINEERING_PROJECTS, ENGINEERING_PROPS, EraColumnSpecProps (+25 more)
 
 ### Community 55 - "TypeSpecimen.tsx"
 Cohesion: 0.16
@@ -608,8 +612,8 @@ Cohesion: 0.27
 Nodes (6): msw, register(), ADR-0002, MOCK_ITEMS, zoteroHandlers, server
 
 ### Community 63 - "CaseStudyBody.tsx"
-Cohesion: 0.12
-Nodes (20): CaseSectionHeading(), CaseSectionHeadingProps, BlockViewProps, CaseBlockquote(), CaseH1(), CaseH2(), CaseH3(), CaseImage() (+12 more)
+Cohesion: 0.18
+Nodes (16): BlockViewProps, CaseBlockquote(), CaseH1(), CaseH2(), CaseH3(), CaseImage(), CaseLink(), CaseList() (+8 more)
 
 ### Community 64 - "publication.schema.json"
 Cohesion: 0.18
@@ -644,8 +648,8 @@ Cohesion: 0.20
 Nodes (9): Done criteria, Engineering handoff — Collapsible atom + ConstructionPanel/TagFilterDrawer retrofit, PR A — `Collapsible` atom, PR B — `ConstructionPanel` internals refactor, PR C — `TagFilterDrawer` retrofit, PR sequence, Read this first, What's already decided (do not re-litigate) (+1 more)
 
 ### Community 72 - "cn"
-Cohesion: 0.08
-Nodes (35): ADR-0030, OpenChangeDetails, PanelActions, SiteNavBarProps, boxedButtonClasses, DialogContent(), DialogContentProps, DialogRoot() (+27 more)
+Cohesion: 0.12
+Nodes (20): ShortcutGroupProps, boxedButtonClasses, DialogContent(), DialogContentProps, DialogRoot(), DialogRootProps, DialogTrigger(), DialogTriggerProps (+12 more)
 
 ### Community 73 - "Plan of action (proposed 2026-11-13, awaiting review)"
 Cohesion: 0.10
@@ -653,7 +657,7 @@ Nodes (20): Approval gate (binding — see `.claude/rules/feedback_impeccable_ap
 
 ### Community 74 - "CareerArc.tsx"
 Cohesion: 0.08
-Nodes (14): ArcGeometryProps, ArcLabel(), ArcLabelProps, arcPercent(), CareerArcProps, DURATION_ECHO_OFFSET, DurationIndicatorProps, ENGINEERING_SLOT_0_OFFSET (+6 more)
+Nodes (17): ArcGeometryProps, ArcLabel(), ArcLabelProps, arcPercent(), CareerArcProps, DURATION_ECHO_OFFSET, DurationIndicatorProps, ENGINEERING_SLOT_0_OFFSET (+9 more)
 
 ### Community 75 - "svg-compliance-summarize.mjs"
 Cohesion: 0.22
@@ -663,9 +667,9 @@ Nodes (7): byDistinct, byGradient, byPath, bySize, data, header, rows
 Cohesion: 0.22
 Nodes (8): Cover Illustrations Skill, Pipeline stage 1 — Generate, Pipeline stage 2 — Audit, Pipeline stage 3 — Normalize, Pipeline stage 4 — Review (not scriptable, requires real rendering), Pipeline stage 5 — Promote, Related, The Content Layer rules (enforced by this pipeline)
 
-### Community 77 - "vitest"
-Cohesion: 0.16
-Nodes (16): vitest, ArcSprinkleContent, IdentityBlock(), dynamic, HomePage(), buildSprinkle(), pickSprinkle(), Project (+8 more)
+### Community 77 - "app/page.tsx"
+Cohesion: 0.33
+Nodes (5): CareerArc(), IdentityBlock(), dynamic, ENGINEERING_SPRINKLE_YEARS, RESEARCH_SPRINKLE_YEARS
 
 ### Community 78 - "Engineering handoff — ConstructionPanel becomes the reusable molecule; TagFilterDrawer consumes it"
 Cohesion: 0.22
@@ -676,12 +680,12 @@ Cohesion: 0.22
 Nodes (8): Drafted, not wired in: `Skill`-tool guard, Graphify strict enforcement — handoff, Non-goals, Read this first, Related, The rule, stated once, unambiguously, What actually happened today (so this isn't abstract), What to actually do, every session
 
 ### Community 80 - "validate-content.mjs"
-Cohesion: 0.27
-Nodes (9): ajv-formats, ajv, __dirname, imageProblems(), loadSchema(), root, shared, validateDir() (+1 more)
+Cohesion: 0.24
+Nodes (10): ajv-formats, gray-matter, ajv, __dirname, imageProblems(), loadSchema(), root, shared (+2 more)
 
-### Community 81 - "utils.ts"
-Cohesion: 0.21
-Nodes (7): CaseStudyMarker(), CaseStudyMarkerProps, Badge(), BadgeProps, Tag(), TagProps, twMerge
+### Community 81 - "Tag.tsx"
+Cohesion: 0.27
+Nodes (6): CaseStudyMarker(), CaseStudyMarkerProps, Badge(), BadgeProps, Tag(), TagProps
 
 ### Community 82 - "properties"
 Cohesion: 0.22
@@ -719,9 +723,9 @@ Nodes (3): ADR-0002, @axe-core/playwright, @playwright/test
 Cohesion: 0.40
 Nodes (4): Acceptance, Options, Popover atom: focus return is untested and did not work in Cypress component tests, Problem
 
-### Community 91 - "app/layout.tsx"
-Cohesion: 0.17
-Nodes (11): metadata, RootLayoutProps, spaceMono, spectral, stixTwoText, MAIN_CONTENT_ID, getTarget(), makeTemporarilyFocusable() (+3 more)
+### Community 91 - "SkipNav.tsx"
+Cohesion: 0.36
+Nodes (6): MAIN_CONTENT_ID, getTarget(), makeTemporarilyFocusable(), SkipNav(), SkipNavProps, skipToTarget()
 
 ### Community 92 - "CareerArc.responsive.spec.cy.tsx"
 Cohesion: 0.20
@@ -824,20 +828,20 @@ Cohesion: 0.33
 Nodes (6): Brief, Content examples, Information architecture, Resources model, Route decisions (confirmed), Visual type flavour
 
 ### Community 117 - "case-study-groups.ts"
-Cohesion: 0.11
-Nodes (19): CaseStudyEntry(), CaseStudyEntryProps, BASE, CaseStudyGroup(), CaseStudyGroupProps, ENGINEERING, RESEARCH, CaseStudyEntry (+11 more)
+Cohesion: 0.08
+Nodes (30): CaseStudiesLead(), CaseStudiesLeadProps, CaseStudyEntry(), CaseStudyEntryProps, BASE, CaseStudyGroup(), CaseStudyGroupProps, ENGINEERING (+22 more)
 
-### Community 118 - "CareerArc.spec.cy.tsx"
-Cohesion: 0.40
-Nodes (4): CareerArc(), PROPS, ENGINEERING_ARC, RESEARCH_ARC
+### Community 118 - "TagFilterDrawer.tsx"
+Cohesion: 0.12
+Nodes (16): SAMPLE_TAGS, TagFilterDrawerDemo(), TagFilterDrawerDemoProps, ClearActiveTagsButton(), ClearActiveTagsButtonProps, sampleTags, TagFilterDrawer(), handleRemoveActiveChip() (+8 more)
 
 ### Community 119 - "inspect-zotero-archive.mjs"
 Cohesion: 0.33
 Nodes (5): env, root, withArchive, withChildren, without
 
 ### Community 120 - "TaxonomyPanel.tsx"
-Cohesion: 0.16
-Nodes (12): ClassificationHeader(), ClassificationHeaderProps, Field(), FieldProps, RoleOrFunding, BASE, TAG_LIMITS, TaxonomyPanel() (+4 more)
+Cohesion: 0.24
+Nodes (8): Field(), FieldProps, RoleOrFunding, BASE, TAG_LIMITS, TaxonomyPanel(), TaxonomyPanelProps, sliceTags()
 
 ### Community 121 - "Shared page shell and skip link for every route"
 Cohesion: 0.25
@@ -867,9 +871,9 @@ Nodes (4): Answer, PR #37 review flagged 3 more `ink-ghost` borders — scope co
 Cohesion: 0.40
 Nodes (4): Acceptance, Candidate approaches to evaluate (not a prescribed plan — compare and recommend), Context, Icon-scale cover illustrations are unreadable when naively shrunk — investigate a small-form-factor summary mark
 
-### Community 128 - "case-studies/page.tsx"
-Cohesion: 0.17
-Nodes (10): CaseStudiesLead(), CaseStudiesLeadProps, CaseStudiesLeadBody(), CaseStudiesLeadBodyProps, ChildrenProps, DroppedHeading(), LeadTitle(), Components (+2 more)
+### Community 128 - "CaseStudiesLeadBody.tsx"
+Cohesion: 0.31
+Nodes (6): CaseStudiesLeadBody(), CaseStudiesLeadBodyProps, ChildrenProps, DroppedHeading(), LeadTitle(), Components
 
 ### Community 129 - "Engineering handoff — TagFilterDrawer mobile toolbar fix"
 Cohesion: 0.40
@@ -928,8 +932,8 @@ Cohesion: 0.50
 Nodes (3): env, root, totalResults
 
 ### Community 154 - "[chapter]/page.tsx"
-Cohesion: 0.14
-Nodes (31): ChapterPage(), ChapterPageParams, ChapterPageProps, dynamicParams, generateMetadata(), generateStaticParams(), CaseStudyPage(), CaseStudyPageParams (+23 more)
+Cohesion: 0.11
+Nodes (34): CaseStudyOutro(), CaseStudyOutroProps, ChapterPage(), ChapterPageParams, ChapterPageProps, dynamicParams, generateMetadata(), generateStaticParams() (+26 more)
 
 ### Community 155 - "Review the One Red Rule across the whole app, starting with navigation"
 Cohesion: 0.40
@@ -1060,28 +1064,36 @@ Cohesion: 0.67
 Nodes (3): venue, description, type
 
 ### Community 215 - "react"
-Cohesion: 0.10
-Nodes (21): react, FilterInputDemo(), FilterInputDemoProps, CollapsiblePanel(), CollapsiblePanelProps, CollapsibleRoot(), CollapsibleRootProps, CollapsibleTrigger() (+13 more)
+Cohesion: 0.21
+Nodes (9): react, CollapsiblePanel(), CollapsiblePanelProps, CollapsibleRoot(), CollapsibleRootProps, CollapsibleTrigger(), CollapsibleTriggerProps, ConstructionPanel() (+1 more)
 
-### Community 217 - "PropsTable.spec.cy.tsx"
-Cohesion: 0.32
-Nodes (6): PropRow, PropsTable(), PropsTableProps, OPTIONAL_NO_DEFAULT, OPTIONAL_ROW, REQUIRED_ROW
+### Community 217 - "FilterInput.tsx"
+Cohesion: 0.20
+Nodes (6): AdrFilterBar(), AdrFilterBarProps, FilterInputDemo(), FilterInputDemoProps, FilterInput(), FilterInputProps
 
-### Community 218 - "useReadingPreference"
-Cohesion: 0.22
-Nodes (10): ShortcutList(), Surface(), SwitchOff(), ShortcutsControl(), change(), readSnapshot(), subscribe(), useReadingPreference() (+2 more)
+### Community 218 - "ShortcutsControl.tsx"
+Cohesion: 0.15
+Nodes (13): ShortcutList(), Surface(), SwitchOff(), ShortcutsControl(), ShortcutsControlProps, FixtureProps, ADR-0031, subscribe() (+5 more)
 
 ### Community 219 - "content/adr.ts"
-Cohesion: 0.06
-Nodes (43): AdrIndexClient(), ADR_AUTH, ADR_DEPLOYMENT, ADR_I18N, ADR_TESTING, make(), MANY_ADRS, SAMPLE_ADRS (+35 more)
+Cohesion: 0.18
+Nodes (15): InsightCalloutStrip(), InsightCalloutStripProps, Adr, ADR_DIR, AdrFrontmatter, adrSlugFromNumber(), getAdr(), getAdrFilenames() (+7 more)
 
-### Community 221 - "A failed Zotero fetch is cached as an empty list for a year"
+### Community 221 - "ArtefactsBlock.tsx"
+Cohesion: 0.26
+Nodes (6): ArtefactsBlock(), ArtefactsBlockProps, RepositoryBlock(), RepositoryBlockProps, RestrictedBlock(), ProjectVisibility
+
+### Community 223 - "AdrIndexClient.spec.cy.tsx"
+Cohesion: 0.20
+Nodes (8): ADR_AUTH, ADR_DEPLOYMENT, ADR_I18N, ADR_TESTING, make(), MANY_ADRS, SAMPLE_ADRS, TAGS
+
+### Community 224 - "insights.ts"
 Cohesion: 0.33
-Nodes (5): A failed Zotero fetch is cached as an empty list for a year, Acceptance, Options, Problem, Why no test failed
+Nodes (10): getAllInsights(), getAllInsightTags(), getInsight(), getInsightFilenames(), getInsightSlugs(), getMostRecentInsightNumber(), InsightFrontmatter, INSIGHTS_DIR (+2 more)
 
-### Community 225 - "ReadingPreferenceApplier.tsx"
-Cohesion: 0.31
-Nodes (4): ReadingPreferenceApplier(), ADR-0031, commitReading(), loadReading()
+### Community 225 - "app/layout.tsx"
+Cohesion: 0.16
+Nodes (8): ReadingPreferenceApplier(), ADR-0031, metadata, RootLayoutProps, spaceMono, spectral, stixTwoText, commitReading()
 
 ### Community 228 - "PageShell context row: follow-ups"
 Cohesion: 0.29
@@ -1123,13 +1135,17 @@ Nodes (5): Four routes hand-roll the breadcrumb bar instead of using Breadcrumb,
 Cohesion: 0.50
 Nodes (3): Context, Generalise Tag and Badge, and use them in TagFilterDrawer, Scope
 
+### Community 238 - "adr/page.tsx"
+Cohesion: 0.33
+Nodes (8): AdrRegisterHeader(), AdrRegisterHeaderProps, AdrIndexPage(), dynamic, metadata, getAllAdrs(), getAllAdrTags(), getMostRecentAcceptedAdrNumber()
+
 ### Community 239 - "Brief: Dagre feedback-edge diagram (HiveMQ retrospective, plate 3)"
 Cohesion: 0.20
 Nodes (9): Brief: Dagre feedback-edge diagram (HiveMQ retrospective, plate 3), Colour (open decision: edit here), Content (what the figure says), Deliverables, Design constraints (non-negotiable, from DESIGN.md), Goal, Launcher (paste to retrigger), Self-review before reporting (read the PNG, do not assume) (+1 more)
 
-### Community 240 - "caseStudyHref"
-Cohesion: 0.12
-Nodes (16): ChapterNav(), ChapterNavProps, PagerLinkProps, NEXT, PREV, ChapterRail(), nodeClass(), ChapterRailProps (+8 more)
+### Community 240 - "routes.ts"
+Cohesion: 0.09
+Nodes (23): ADR-0012, ChapterNav(), ChapterNavProps, PagerLinkProps, NEXT, PREV, ChapterRail(), nodeClass() (+15 more)
 
 ### Community 241 - "Brief: OT-to-MQTT topology diagram (HiveMQ retrospective, "The Problem Class")"
 Cohesion: 0.22
@@ -1191,9 +1207,13 @@ Nodes (5): A career as a sequence, for people who are not sure what comes next, 
 Cohesion: 0.33
 Nodes (5): A working prototype instead of wireframes, How I work, Mature students, a 1500-word essay, and nobody to read the draft, OpenEssayist: showing students what their draft essay says, What students' words and use changed
 
-### Community 257 - "next-intl"
-Cohesion: 0.16
-Nodes (12): next-intl, AdrFilterBar(), AdrFilterBarProps, AdrIndexClientProps, AdrRegisterTable(), AdrRegisterTableProps, ADR_001, ADR_017 (+4 more)
+### Community 257 - "AdrIndexClient.tsx"
+Cohesion: 0.21
+Nodes (10): AdrIndexClientProps, AdrRegisterTable(), AdrRegisterTableProps, ADR_001, ADR_017, ADR_018, ADR_DEPRECATED, SAMPLE_ADRS (+2 more)
+
+### Community 258 - "ExternalAnchor.tsx"
+Cohesion: 0.36
+Nodes (4): ExternalAnchor(), ExternalAnchorProps, ExternalLinksBlock(), ExternalLinksBlockProps
 
 ### Community 259 - "Design System: Dr Nicolas Van Labeke — Portfolio"
 Cohesion: 0.10
@@ -1224,8 +1244,8 @@ Cohesion: 0.33
 Nodes (5): Acceptance, Answer, CT specs for the flag-off path fail when `.env.local` turns the siteNav flag on, Options, Problem
 
 ### Community 267 - "durationEchoPath"
-Cohesion: 0.47
-Nodes (6): DurationIndicator(), bezierToPathD(), durationEchoPath(), durationSegmentBezier(), durationSegmentPath(), translateBezier()
+Cohesion: 0.38
+Nodes (7): DurationIndicator(), bezierToPathD(), durationEchoPath(), durationSegmentBezier(), durationSegmentPath(), translateBezier(), trimBezier()
 
 ### Community 268 - "Site-wide top navigation"
 Cohesion: 0.17
@@ -1250,10 +1270,6 @@ Nodes (4): Aside(), AsideProps, ReadingGuide(), ReadingGuideProps
 ### Community 273 - "src-app-components-sitenav-tsx.md"
 Cohesion: 0.18
 Nodes (10): Anti-goals, Approved decisions (Nicolas, 2026-12-07), Constraints, Direction Contract, Job / Task / Proof, Open decisions for the comps, Responsive (designed from the outset, not retrofitted), States and ranges (+2 more)
-
-### Community 274 - "comps-server.mjs"
-Cohesion: 0.32
-Nodes (7): buildFeed(), META, MIME, PORT, readMeta(), ROOT, server
 
 ### Community 275 - "slug"
 Cohesion: 0.67
@@ -1308,8 +1324,8 @@ Cohesion: 0.40
 Nodes (4): Constraints, Direction Contract, Job / Task / Proof, Surface
 
 ### Community 293 - "atoms/page.tsx"
-Cohesion: 0.07
-Nodes (28): ShortcutGroupProps, NavigationAtomsSpecimens(), metadata, NamedRuleCard(), NamedRuleCardProps, FLAT, NO_DECORATION, ONE_RED (+20 more)
+Cohesion: 0.08
+Nodes (27): NavigationAtomsSpecimens(), metadata, NamedRuleCard(), NamedRuleCardProps, FLAT, NO_DECORATION, ONE_RED, COLOR_STRIP (+19 more)
 
 ### Community 295 - "order"
 Cohesion: 0.50
@@ -1352,8 +1368,8 @@ Cohesion: 0.36
 Nodes (7): ADR-0028, FlagDefinition, FlagKey, FLAGS, isFlagEnabled(), parseFlagValue(), readEnv()
 
 ### Community 314 - "content.ts"
-Cohesion: 0.10
-Nodes (27): CV_DIR, getEducation(), getSkills(), ENGINEERING_POSITION_TYPES, getAllPositions(), getEngineeringPositions(), getPositionBySlug(), getPositionMap() (+19 more)
+Cohesion: 0.08
+Nodes (31): ClassificationHeader(), ClassificationHeaderProps, CV_DIR, getEducation(), getSkills(), ENGINEERING_POSITION_TYPES, getAllPositions(), getEngineeringPositions() (+23 more)
 
 ### Community 318 - "The nav settings panel grows too tall for phones and small viewports"
 Cohesion: 0.40
@@ -1364,23 +1380,23 @@ Nodes (4): Acceptance, Options to weigh, Problem, The nav settings panel grows t
   .docs/tasks/2026-09-07-homepage-v2-surface.md · relation: rationale_for
 
 ## Knowledge Gaps
-- **1550 isolated node(s):** `SECTION_ORDER`, `PanelActions`, `OpenChangeDetails`, `SiteNavBarProps`, `ADR-0030` (+1545 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1820 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **45 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1542 isolated node(s):** `Context and Problem Statement`, `Decision`, `Consequences`, `Verification`, `Problem` (+1537 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1811 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **46 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **What is the exact relationship between `Homepage Implementation Plan — V4b R2` and `P3: Below-fold era cards lack hover/construction continuity`?**
   _Edge tagged AMBIGUOUS (relation: rationale_for) - confidence is low._
-- **Why does `react` connect `react` to `case-studies/page.tsx`, `next-intl`, `package.json`, `reading-preference.ts`, `commands/index.ts`, `SiteNav.tsx`, `SegmentedControl.tsx`, `next`, `molecules/page.tsx`, `ResourceBlockSection.tsx`, `NavSettings.tsx`, `CaseStudyBody.spec.cy.tsx`, `atoms/page.tsx`, `Publication`, `projects/[slug]/page.tsx`, `mdx-components.tsx`, `case-study-blocks.ts`, `ProjectNarrative.tsx`, `ShortcutProvider.tsx`, `period.ts`, `CaseStudyBody.tsx`, `cn`, `CareerArc.tsx`, `utils.ts`, `useReadingPreference`, `app/layout.tsx`, `ReadingPreferenceApplier.tsx`, `CaseFigure.tsx`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
-- **Why does `cn()` connect `cn` to `next-intl`, `SiteNav.tsx`, `SegmentedControl.tsx`, `next`, `molecules/page.tsx`, `ColorSwatch.tsx`, `SpecimenIllustration.tsx`, `ResourceBlockSection.tsx`, `NavSettings.tsx`, `atoms/page.tsx`, `Publication`, `period.ts`, `TypeSpecimen.tsx`, `CaseStudyBody.tsx`, `CareerArc.tsx`, `utils.ts`, `react`, `app/layout.tsx`, `caseStudyHref`, `CaseFigure.tsx`, `TaxonomyPanel.tsx`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
-- **Why does `next-intl` connect `next-intl` to `case-studies/page.tsx`, `ResourceAnnotationBar.tsx`, `package.json`, `publications/page.tsx`, `commands/index.ts`, `ReadingGuide.tsx`, `SegmentedControl.tsx`, `next`, `molecules/page.tsx`, `SpecimenIllustration.tsx`, `ResourceBlockSection.tsx`, `routes.ts`, `NavSettings.tsx`, `ReadingControl.tsx`, `atoms/page.tsx`, `Publication`, `CaseTitleBlock.tsx`, `ProjectNarrative.tsx`, `ShortcutProvider.tsx`, `period.ts`, `CaseStudyBody.tsx`, `cn`, `utils.ts`, `react`, `app/layout.tsx`, `CaseStudyOutro.tsx`, `caseStudyHref`, `CaseFigure.tsx`, `case-study-groups.ts`, `TaxonomyPanel.tsx`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
-- **What connects `SECTION_ORDER`, `PanelActions`, `OpenChangeDetails` to the rest of the system?**
-  _1550 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `react` connect `react` to `CaseStudiesLeadBody.tsx`, `AdrIndexClient.tsx`, `ExternalAnchor.tsx`, `package.json`, `reading-preference.ts`, `commands/index.ts`, `SiteNav.tsx`, `utils.ts`, `next`, `next-intl`, `Button.tsx`, `CaseStudyBody.spec.cy.tsx`, `SiteNavBar.tsx`, `atoms/page.tsx`, `Publication`, `projects/[slug]/page.tsx`, `mdx-components.tsx`, `case-study-blocks.ts`, `ProjectNarrative.tsx`, `ShortcutProvider.tsx`, `period.ts`, `CaseStudyBody.tsx`, `cn`, `CareerArc.tsx`, `Tag.tsx`, `FilterInput.tsx`, `ShortcutsControl.tsx`, `SkipNav.tsx`, `ArtefactsBlock.tsx`, `app/layout.tsx`, `CaseFigure.tsx`, `TagFilterDrawer.tsx`?**
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
+- **Why does `next-intl` connect `next-intl` to `AdrIndexClient.tsx`, `ExternalAnchor.tsx`, `ResourceAnnotationBar.tsx`, `package.json`, `publications/page.tsx`, `commands/index.ts`, `ReadingGuide.tsx`, `utils.ts`, `next`, `molecules/page.tsx`, `[chapter]/page.tsx`, `SpecimenIllustration.tsx`, `SiteNavBar.tsx`, `ReadingControl.tsx`, `CaseWip.tsx`, `Publication`, `CaseTitleBlock.tsx`, `ProjectNarrative.tsx`, `ShortcutProvider.tsx`, `period.ts`, `content.ts`, `cn`, `Tag.tsx`, `FilterInput.tsx`, `ShortcutsControl.tsx`, `SkipNav.tsx`, `ArtefactsBlock.tsx`, `app/layout.tsx`, `routes.ts`, `CaseFigure.tsx`, `case-study-groups.ts`, `TagFilterDrawer.tsx`, `TaxonomyPanel.tsx`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `AdrIndexClient.tsx`, `ExternalAnchor.tsx`, `SiteNav.tsx`, `utils.ts`, `next`, `molecules/page.tsx`, `ColorSwatch.tsx`, `SpecimenIllustration.tsx`, `CaseSectionHeading.tsx`, `next-intl`, `Button.tsx`, `SiteNavBar.tsx`, `atoms/page.tsx`, `Publication`, `projects/[slug]/page.tsx`, `period.ts`, `TypeSpecimen.tsx`, `content.ts`, `CareerArc.tsx`, `Tag.tsx`, `react`, `FilterInput.tsx`, `SkipNav.tsx`, `routes.ts`, `CaseFigure.tsx`, `TagFilterDrawer.tsx`, `TaxonomyPanel.tsx`?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **What connects `Context and Problem Statement`, `Decision`, `Consequences` to the rest of the system?**
+  _1542 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ADR Tag Taxonomy (canonical tags, merge history, authoring rules)` be split into smaller, more focused modules?**
   _Cohesion score 0.06502816180235535 - nodes in this community are weakly interconnected._
 - **Should `HiveMQ Edge — Frontend Architecture for Industrial IoT` be split into smaller, more focused modules?**
