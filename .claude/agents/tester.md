@@ -17,7 +17,7 @@ You receive a test file and its implementation. Your job: make the tests pass. Y
 ## Input
 
 You will be given:
-- `test_file` — path to the test file (`.cy.tsx` or `.test.ts`)
+- `test_file` — path to the test file (`*.spec.cy.tsx` or `*.test.ts`)
 - `impl_file` — path to the implementation file
 - `context` — what the component does and what the tests should verify
 - `max_iterations` — the loop cap (default: 5)

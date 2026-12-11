@@ -55,10 +55,7 @@ type RuleVariant = "one_red" | "no_decoration" | "flat_by_construction";
 ## Variant mechanism
 
 `PRODUCT.md` requires component variants to be "defined via CVA or equivalent." This
-project's accepted mechanism is `class-variance-authority` (ADR 024 — supersedes an
-earlier same-day `cn()`-class-map convention, rejected on review: single 180–250
-character unstructured strings per variant, no reuse, no grouping, no Tailwind CSS
-IntelliSense).
+project's accepted mechanism is `class-variance-authority` (ADR 024).
 
 **The structural requirement, not just the library, is binding.** A `cva()` call whose
 variant values are single long strings reproduces the exact defect this convention
@@ -119,9 +116,8 @@ full decision record.
 
 ## Styling: className vs style
 
-Use `className` for values that exist in the Tailwind theme (`@theme` in `globals.css`)
-or as named utility classes. Use `style` only for dynamic values or CSS token values
-not yet registered in `@theme`.
+Use `className` for every value that exists in the Tailwind theme (`@theme`) or as a
+named utility class. Use `style` only for dynamic values computed at runtime.
 
 ### Currently in `@theme` (use className)
 
@@ -138,22 +134,20 @@ not yet registered in `@theme`.
 | `.active-mark` | color-active |
 | `.tabular` | font-variant-numeric: tabular-nums |
 
-### Not in `@theme` yet (use style)
+### Everything else is a token class too
 
-Type scale (`--text-*`), spacing (`--space-*`), leading (`--leading-*`),
-line weights (`--line-*`), measure (`--measure-body`), tracking (`--tracking-label`),
-layout (`--page-margin`) — these must use `style={{ ... }}`.
-
-To reduce `style` usage, add these to the `@theme` block in `globals.css`.
+Type scale, spacing, leading, line weights and tracking are token classes
+(`text-label`, `p-md`, `leading-body`, `border-t-medium`). Use `style` only for a
+value computed at runtime. See `tailwind.md`.
 
 ### Examples
 
 ```tsx
-// ✅ font and color from @theme via className; spacing stays in style
-<p className="font-label text-ink-secondary" style={{ marginBottom: "var(--space-sm)" }}>
+// ✅ font, color and spacing via className
+<p className="font-label text-ink-secondary mb-sm">
 
 // ✅ .label utility covers the full label pattern
-<p className="label" style={{ marginBottom: "var(--space-sm)" }}>
+<p className="label mb-sm">
 
 // ✅ dynamic value must be style (computed at runtime)
 <div style={{ backgroundColor: `var(--${token})` }} />

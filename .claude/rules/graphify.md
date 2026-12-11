@@ -32,13 +32,10 @@ redirect you — is the entire point of this rule. Leading with `Read`/`Grep`
 and getting blocked into compliance is the failure mode this file exists to
 close out.
 
-Note on the hook's actual limits (learned the hard way — don't re-litigate
-this): it hard-blocks at most once per session, only for `Read` of a real,
-graph-indexed, non-stale file, and downgrades to an advisory nudge whenever
-*any* `graphify query/explain/path` ran within the last 30 minutes (a global
-timestamp, not per-session). In normal use that TTL is almost always
-satisfied, so the hard block is rare by design, not broken. It is a backstop
-for the worst case, not the primary enforcement mechanism — that's still you,
+The hook hard-blocks at most once per session, only for `Read` of a graph-indexed,
+non-stale file, and downgrades to an advisory nudge whenever any
+`graphify query/explain/path` ran within the last 30 minutes (a global timestamp,
+not per-session). The hard block is therefore rare by design. Enforcement is you,
 leading with graphify by habit.
 
 ---
@@ -78,32 +75,10 @@ If the subagent genuinely does no code exploration (pure writing, formatting,
 or data-transform work), say so explicitly as the first line instead of
 omitting graphify silently.
 
----
+Every spawn, by any mechanism, carries the instruction explicitly. A `Skill`-tool
+call has no separate prompt field, so put the graphify instruction in its `args`.
+Don't rely on an `Agent`-tool fork exemption without checking that the fork
+followed the context it inherited.
 
-## Why this exists
-
-Prior enforcement here went through several rounds: three overlapping,
-inconsistent hooks bolted on reactively across separate sessions (only 3 of
-the project's agent definitions mentioned graphify at all); a 2026-09-21
-consolidation that replaced the built-in strict-mode hook with a custom
-per-turn freshness guard, based on a mistaken belief that strict mode never
-blocked; and a 2026-09-26 correction that restored strict mode as the single
-enforcement mechanism (per ADR 022) once direct testing showed the custom
-guard's own query traffic was what made strict mode look inert — and that
-adding yet another custom hook layer to close that gap would repeat the exact
-mistake being corrected, not fix it. The deeper problem was never a hook gap —
-it was defaulting to `Read`/`Grep` and treating a hook block as the signal to
-reconsider, instead of making "graphify first" the obvious, unmissable default
-everywhere code exploration happens. See
-`.docs/tasks/2026-09-21-graphify-rules-of-engagement-plan.md` and ADR 022 for
-the full history.
-
-A 2026-09-27 incident during the same session added two concrete failure
-modes not previously documented: a bare `Skill`-tool invocation with no
-graphify instruction in `args` (the tool has no separate prompt field to
-carry one), and reliance on `Agent`-tool fork exemption without verifying a
-fork actually followed the context it inherited. See
-`.docs/tasks/2026-09-27-graphify-strict-enforcement-handoff.md` for the full
-incident and the resulting binding instructions — no new hook was added; the
-fix is that every spawn, by any mechanism, carries the instruction
-explicitly, checked, not assumed.
+The history of this rule is in ADR 022 and
+`.docs/tasks/2026-09-21-graphify-rules-of-engagement-plan.md`.

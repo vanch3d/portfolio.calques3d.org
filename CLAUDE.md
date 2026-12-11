@@ -111,7 +111,7 @@ npm run test:zotero      # test live Zotero API fetch + transformation
   `cy.mountAccessible()` provides the i18n context in CT automatically.
   See @.claude/rules/i18n.md · ADR 006.
 - **Components:** `_components/` prefix inside App Router dirs; Props suffix on all prop types;
-  only export types imported by other files; className for `@theme` values, style for the rest.
+  only export types imported by other files; styling through token classes, `style` only for runtime-computed values.
   See @.claude/rules/components.md · ADR 004.
 - **Tailwind & tokens:** every style value must trace back to a design token — no raw hex, no
   magic numbers, no `var()` inside className. Three-tier architecture: primitive → semantic →
@@ -144,7 +144,7 @@ Three project agents defined in `.claude/agents/`:
 
 Two commands in `.claude/commands/`:
 
-- `/comp-server [start|stop|status]` — manage the comp preview server at port 5001
+- `/comp-server [status]` — check the comp preview server at port 5001 (agents never start or stop it)
 - `/comp-approve <filename>` — approve a draft comp, commit it, update the surface brief
 
 ### Pull requests

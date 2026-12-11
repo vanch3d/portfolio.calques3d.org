@@ -309,7 +309,7 @@ className="bg-ink/8"      /* ❌ opacity modifier on a non-alpha token */
 |---------------------------------------------|------------------------------------------|
 | `@tailwind base/components/utilities`       | `@import "tailwindcss"`                  |
 | `tailwind.config.js`                        | `@theme` blocks in CSS                   |
-| `bg-opacity-50` / `text-opacity-75`         | `bg-ink/50` / `text-ink/75`              |
+| `bg-opacity-50` / `text-opacity-75`         | a named semi-transparent token (above)   |
 | `bg-gradient-to-r`                          | `bg-linear-to-r`                         |
 | `shadow-sm` (smallest shadow)               | `shadow-xs`                              |
 | `@layer utilities { .x { } }`               | `@utility x { }`                         |

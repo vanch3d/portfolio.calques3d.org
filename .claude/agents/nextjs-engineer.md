@@ -59,18 +59,20 @@ Types: `feat` / `fix` / `refactor` / `chore` / `docs`
 
 ```
 src/
-  app/                    — routes only (page.tsx, layout.tsx, loading.tsx)
-  components/
-    <domain>/             — UI components + co-located .cy.tsx tests
-  lib/                    — pure functions, utils, data loaders + .test.ts tests
+  app/<route>/
+    page.tsx              — thin shell
+    _components/          — route-local components + co-located .spec.cy.tsx
+    _utils/               — route-scoped utilities + co-located .test.ts
+  components/             — shared components (src/components/ui/ for primitives) + .spec.cy.tsx
+  lib/                    — shared pure functions, data loaders + .test.ts
   types/                  — TypeScript types only
 messages/
   en.json                 — all i18n strings
 ```
 
-Utility functions go in `src/lib/`. Never co-locate logic with JSX. Server-only filesystem access uses `import 'server-only'` in its own module.
+Search `src/app/**/_utils/` and `src/lib/` before creating a utility. Route-scoped helpers go in `_utils/` beside `_components/`; helpers used by several routes go in `src/lib/`. A component used by more than one route moves to `src/components/` with its spec. Keep logic out of JSX: extract it to a utility. Server-only filesystem access uses `import 'server-only'` in its own module.
 
-## Component rules (non-negotiable)
+## Component rules
 
 **One component per file.** Private render-only helpers may be unexported in the same file. Any helper that needs its own test gets its own file.
 
@@ -93,26 +95,18 @@ Utility functions go in `src/lib/`. Never co-locate logic with JSX. Server-only 
 
 ## Design tokens and CSS
 
-**All design tokens via CSS custom properties.** Never hardcode hex or pixel values that are in the token set.
+**Use token classes.** Never hardcode hex or pixel values that are in the token set, and never put `var()` inside `className` (`.claude/rules/tailwind.md`).
 
 **Interactive states in `className`, never `style={{}}`:**
 ```tsx
-// CORRECT — Tailwind variants work
-className="text-[var(--color-ink)] hover:text-[var(--color-active)] focus-visible:outline-[var(--color-active)]"
+// CORRECT — token classes; the global focus ring (reset.css) already covers focus-visible
+className="text-ink hover:text-active"
 
 // WRONG — hover: cannot target inline styles
 style={{ color: 'var(--color-ink)' }}
 ```
 
-Token reference (from DESIGN.md):
-- Ground: `var(--color-ground)` — every surface
-- Ink: `var(--color-ink)` — primary text and lines
-- Ink secondary: `var(--color-ink-secondary)` — annotations, dates
-- Ink ghost: `var(--color-ink-ghost)` — grid lines, guides
-- Active: `var(--color-active)` — ONE active element per surface only (The One Red Rule)
-- Font display: `var(--font-display)` — STIX Two Text italic
-- Font body: `var(--font-body)` — Spectral
-- Font label: `var(--font-label)` — Departure Mono
+Token classes: `bg-ground` (every surface), `text-ink` (primary text and lines), `text-ink-secondary` (annotations, dates), `border-ink-ghost` (grid lines, guides), `text-active` (ONE active element per surface, the One Red Rule), `font-display`, `font-body`, `font-label`. The full scales are in `src/styles/tokens/`.
 
 ## Test co-location
 
@@ -129,10 +123,6 @@ describe('MyComponent', () => {
   it('renders the primary content', () => {
     cy.mountAccessible(<MyComponent prop="value" />)
     cy.findByTestId('expected-element').should('be.visible')
-  })
-
-  it('has no axe accessibility violations', () => {
-    cy.mountAccessible(<MyComponent prop="value" />)
     cy.checkA11y()
   })
 })
@@ -140,7 +130,7 @@ describe('MyComponent', () => {
 
 Rules:
 - Always `cy.mountAccessible()` — it provides the i18n context, the router and axe injection in one call. Never bare `cy.mount()`.
-- Always include the axe check as the last `it` block
+- Run `cy.checkA11y()` after an assertion on the state under test. An axe-only `it` has no assertion (`.claude/rules/cypress-tests.md`). Cover each variant that changes the markup.
 - Use `data-testid` for element selection — never `data-cy`
 - Import the component under test by relative path. Types and shared modules may use the `@/` alias, as the existing specs do.
 - Spec files are named `*.spec.cy.tsx`: the Cypress `specPattern` only picks those up.
@@ -165,7 +155,7 @@ describe('myFunction', () => {
 - Never use CSS `opacity` to dim text — use semantic token values
 - Scrollable regions need `tabIndex={0}` and `role="region"` with `aria-label`
 - Use `focus-visible` not `focus` for keyboard rings
-- Every interactive element has a visible focus indicator using `--color-active`
+- Every interactive element keeps the global focus ring; do not add per-component `focus-visible:outline-*` classes
 
 ## Done criteria — not done until all of these pass
 
@@ -185,7 +175,7 @@ When a component and its spec are written:
 
 ```
 Spawn tester agent with:
-- test_file: src/components/<domain>/<Component>.cy.tsx
+- test_file: src/components/<domain>/<Component>.spec.cy.tsx
 - impl_file: src/components/<domain>/<Component>.tsx
 - context: <one paragraph — what this component does, what the tests verify>
 - max_iterations: 5
