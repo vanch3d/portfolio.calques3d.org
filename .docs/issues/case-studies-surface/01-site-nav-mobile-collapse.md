@@ -17,7 +17,7 @@ Spec: `.docs/tasks/2026-11-13-case-studies-surface.md` (Stage 3).
 ## Related, not in scope
 
 - The nav's contact link is red, and the home page's 2018 ticks are red. The nav is scroll-revealed over the home page, so two reds can show together. The era NavLinks also turn red on hover.
-- The real nav has no current-page state.
+- The real nav had no current-page state. It has one now (see the Answer).
 
 ## Answer
 

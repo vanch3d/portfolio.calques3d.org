@@ -1,4 +1,6 @@
-Status: open (raised 2026-12-10; do it after the `epic/site-nav` merge, as its own small `docs` PR)
+Status: open
+
+Raised 2026-12-10. To be done after the `epic/site-nav` merge, as its own small `docs` PR. Spec: ADR 025 (`.docs/adr/025-adopt-spec-ticket-index-model-for-engineering-progress-tracking.md`) and `.docs/agents/issue-tracker.md`.
 
 # Tickets should carry frontmatter instead of a bare `Status:` line
 

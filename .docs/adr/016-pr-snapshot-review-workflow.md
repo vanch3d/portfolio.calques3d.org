@@ -62,9 +62,9 @@ orchestrator sequences them and manages the PR lifecycle.
 6. gh pr create --draft --body-file .local/tmp/pr-body.md
 7. Run mattpocock/code-review (base branch as fixed point)
 8. Post review as gh pr review <number> --comment (see Review identity below)
-9. Check the PR's CI and SonarQube analysis (read-only, see below)
-10. Inform user: PR is draft pending their review of the findings, with the
-    CI and SonarQube results. User runs `gh pr ready <number>` once satisfied
+8b. Check the PR's CI and SonarQube analysis (read-only, see below)
+9. Inform user: PR is draft pending their review of the findings, with the
+   CI and SonarQube results. User runs `gh pr ready <number>` once satisfied
 ```
 
 Steps 3 and 4 can run in parallel (screenshots and description generation
