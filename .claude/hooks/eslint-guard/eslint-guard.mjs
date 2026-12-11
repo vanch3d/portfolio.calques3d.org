@@ -15,7 +15,10 @@
  * Skips: non-JS/TS files, node_modules / .next / dist, test files.
  */
 
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
+
+const JS_EXTENSIONS = /\.(ts|tsx|js|jsx|mjs|cjs)$/;
+const SKIP_DIRS = /[\\/](node_modules|\.next|dist|build|coverage)[\\/]/;
 
 async function readStdin() {
   const chunks = [];
@@ -29,10 +32,13 @@ try { data = JSON.parse(raw); } catch { process.exit(0); }
 
 const filePath = data?.tool_input?.file_path ?? '';
 
-if (!filePath) process.exit(0);
+if (!filePath || !JS_EXTENSIONS.test(filePath) || SKIP_DIRS.test(filePath)) {
+  process.exit(0);
+}
 
 try {
-  execSync(`pnpm run lint -- "${filePath}"`, {
+  // Call eslint directly (no shell, so no quoting of the path, and no pnpm startup).
+  execFileSync(process.execPath, ['node_modules/eslint/bin/eslint.js', filePath], {
     encoding: 'utf-8',
     stdio: ['pipe', 'pipe', 'pipe'],
     timeout: 30_000,
