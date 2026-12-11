@@ -12,6 +12,7 @@ A ticket starts with one `Status:` line (`.docs/agents/issue-tracker.md`, ADR 02
 - `Blocked by:` and `Type:` are separate loose lines, written only by `/wayfinder`.
 - There is no field for the epic or feature, the resolving PR, or the date it was resolved.
 - Nothing can list the open tickets of an epic without reading every file. The `00-index` files are written by hand.
+- A resolved ticket has no place to go. It stays among the open ones, marked `Status: resolved` with an `## Answer` section (`site-nav/05`, raised 2026-12-08 and resolved by the `siteNav` flag retirement, was still sitting there at the `epic/site-nav` review, 2026-12-11), and a reader has to open each file to tell which are done. Decide whether resolved tickets move to a `resolved/` subfolder or just carry `status: resolved` and are filtered by the listing script.
 
 ADRs already use frontmatter checked by a JSON schema (`src/schemas/adr.schema.json`), and editors, GitHub's renderer and tools such as Obsidian understand it. The repo has 10 ticket directories and 26 ticket files. No script, hook or app code parses a ticket today, so the change is cheap now and gets dearer as tickets accumulate.
 

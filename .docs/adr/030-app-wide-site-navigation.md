@@ -41,7 +41,7 @@ Non-goals: moving the breadcrumb trail into a layout (it is page data); a site-w
 
 ## Implementation Plan
 
-- **Affected paths**: `src/app/layout.tsx`, `src/app/_components/SiteNav.tsx` (and its relocation), `src/components/ui/PageShell.tsx`, `Breadcrumb.tsx`, `NavLink.tsx`, new atoms in `src/components/ui/`, `src/app/lab/design-system/layout.tsx`, `src/app/case-studies/**`, `src/lib/flags.ts`, `messages/en.json`, `cypress/e2e/homepage.cy.ts`, `cypress/e2e/page-shell.cy.ts`.
+- **Affected paths**: `src/app/layout.tsx`, `src/app/_components/SiteNav.tsx` (and its relocation), `src/components/ui/PageShell.tsx`, `Breadcrumb.tsx`, `NavLink.tsx`, new atoms in `src/components/ui/`, `src/app/lab/design-system/layout.tsx`, `src/app/case-studies/**`, `messages/en.json`, `cypress/e2e/homepage.cy.ts`, `cypress/e2e/page-shell.cy.ts`.
 - **Dependencies**: `@base-ui/react` (already installed).
 - **Patterns to follow**: new routes use `PageShell` and pass their local controls to the context row; shortcut entries and widget sections go through the slot.
 - **Patterns to avoid**: a second nav instance or surface-specific nav variants; raw `<a>`, `<button>` or copied class chains in nav code; a sixth primary item; red in the nav; hiding an item by width alone.
