@@ -159,14 +159,6 @@
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Keyboard reveal — a hidden fixed nav slides in while focus is inside it.
-   Pair with nav-hidden; the :focus-within rule outranks it by specificity. */
-@utility nav-focus-reveal {
-  &:focus-within {
-    transform: translateY(0);
-  }
-}
-
 /* Top safe-area inset for full-height sheets on notched phones. */
 @utility pt-safe {
   padding-top: env(safe-area-inset-top);
