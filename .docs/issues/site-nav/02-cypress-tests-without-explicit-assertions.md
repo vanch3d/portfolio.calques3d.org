@@ -1,4 +1,9 @@
-Status: resolved (raised 2026-12-07 from SonarCloud on PR #49; fixed by the sweep, the last PR of the `epic/site-nav` epic)
+---
+status: resolved
+raised: 2026-12-07
+source: SonarCloud, PR #49
+resolved-by: the epic/site-nav sweep
+---
 
 # Cypress tests without an explicit assertion (SonarCloud S2699)
 

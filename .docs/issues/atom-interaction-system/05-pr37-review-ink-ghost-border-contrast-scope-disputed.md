@@ -1,5 +1,7 @@
-Status: open
-Type: task
+---
+status: open
+type: task
+---
 
 # PR #37 review flagged 3 more `ink-ghost` borders — scope contradicts the recorded design decision
 

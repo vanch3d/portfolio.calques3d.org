@@ -1,5 +1,7 @@
-Status: open
-Type: research
+---
+status: open
+type: research
+---
 
 # Icon-scale cover illustrations are unreadable when naively shrunk — investigate a small-form-factor summary mark
 

@@ -1,4 +1,10 @@
-Status: resolved
+---
+status: resolved
+raised: 2026-12-11
+source: prompt audit
+resolved: 2026-12-11
+resolved-by: canary check, second attempt
+---
 
 # Does `@.claude/rules/graphify.md` resolve inside agent definition files?
 

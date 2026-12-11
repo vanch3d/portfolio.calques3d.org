@@ -1,4 +1,7 @@
-Status: open
+---
+status: open
+raised: 2026-12-10
+---
 
 # A failed Zotero fetch is cached as an empty list for a year
 

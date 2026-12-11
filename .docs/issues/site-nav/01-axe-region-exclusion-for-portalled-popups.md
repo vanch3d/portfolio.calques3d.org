@@ -1,4 +1,7 @@
-Status: open
+---
+status: open
+raised: 2026-12-07
+---
 
 # Axe `region` rule is disabled in the open-state specs of portalled popups
 

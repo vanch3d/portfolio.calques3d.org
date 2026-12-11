@@ -1,4 +1,6 @@
-Status: open
+---
+status: open
+---
 
 # Rethink comp storage and persistence; consider a home inside the app (design / lab)
 

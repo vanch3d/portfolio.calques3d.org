@@ -1,4 +1,6 @@
-Status: open
+---
+status: open
+---
 
 # Review the One Red Rule across the whole app, starting with navigation
 

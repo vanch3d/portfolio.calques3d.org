@@ -1,5 +1,7 @@
-Status: open
-Type: task
+---
+status: open
+type: task
+---
 
 # `Button`'s `text-action` classes are duplicated in `ConstructionPanel`
 

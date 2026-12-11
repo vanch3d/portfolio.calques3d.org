@@ -1,4 +1,6 @@
-Status: open
+---
+status: open
+---
 
 # Generalise Tag and Badge, and use them in TagFilterDrawer
 

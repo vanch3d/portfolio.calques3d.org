@@ -1,4 +1,6 @@
-Status: resolved
+---
+status: resolved
+---
 
 # Expand a case-study figure and its caption to the full screen, on demand
 

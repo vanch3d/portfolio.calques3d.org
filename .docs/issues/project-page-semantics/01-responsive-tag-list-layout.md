@@ -1,4 +1,6 @@
-Status: open
+---
+status: open
+---
 
 # Investigate a responsive layout for the project tag list that does not hide tags
 
