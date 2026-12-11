@@ -1,4 +1,4 @@
-Status: open
+Status: resolved
 
 # Site nav has no mobile pattern; needs a collapse
 
@@ -17,4 +17,8 @@ Spec: `.docs/tasks/2026-11-13-case-studies-surface.md` (Stage 3).
 ## Related, not in scope
 
 - The nav's contact link is red, and the home page's 2018 ticks are red. The nav is scroll-revealed over the home page, so two reds can show together. The era NavLinks also turn red on hover.
-- The real nav has no current-page state.
+- The real nav had no current-page state. It has one now (see the Answer).
+
+## Answer
+
+Resolved by the site-nav epic (`epic/site-nav`, ADR 030). Below the `md` breakpoint `SiteNavBar` shows the site name and a "Menu" button; the panel under the bar lists the five sections as full-width rows with ghost dividers and a heavy bottom rule, and the current section carries `aria-current` and a heavy bar on its left edge. Checked at 375 × 667 on `/research`, closed and open. The "Case studies" link is one of the five sections. Not covered here: the panel is taller than the viewport once the Reading and Shortcuts sections are added, which is `.docs/issues/site-nav/06-nav-settings-panel-too-tall-on-small-viewports.md`.
